@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-a1c21fbceeaf/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-a1c21fbceeaf/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -134,7 +134,7 @@
 </blockquote>
 <h2 id="section-1">23.1 最小生成树</h2>
 <h3 id="section-2">23.1.1 基本概念</h3>
-<h5 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91">#最小生成树</a> <a class="note-concept-tag" href="/en/notes/?tag=%23MST">#MST</a></h5>
+<h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91">#最小生成树</a> <a class="note-concept-tag" href="/en/notes/?tag=%23MST">#MST</a></h4>
 <blockquote>
 <p>描述：对于一个<strong>带权连通无向图</strong> $G=(V,E)$，它的生成树中，边权值之和最小的那一棵称为最小生成树（Minimum Spanning Tree，MST）。</p>
 </blockquote>
@@ -143,7 +143,7 @@
 w(T)=\sum_{e\in T}w(e)
 $$</p>
 <p>若对任意生成树 $T'$ 都有 $w(T)\le w(T')$，则 $T$ 是 $G$ 的最小生成树。</p>
-<h5 id="section-4"><strong>前提与性质</strong>：</h5>
+<h4 id="section-4"><strong>前提与性质</strong>：</h4>
 <ul>
 <li>MST 的对象是<strong>带权、连通、无向图</strong>；无向图不连通时只有生成森林，没有覆盖全图的一棵生成树。</li>
 <li>含 $n=\lvert V\rvert$ 个顶点的任意生成树都恰有：</li>
@@ -159,13 +159,13 @@ $$</p>
 <li>若所有边权互不相同，则 MST 唯一。</li>
 <li>边权可以为 $0$ 或负数；MST 不要求边权非负。&quot;所有边权互不相同&quot;只是 MST 唯一的<strong>充分条件</strong>，不是必要条件。</li>
 </ul>
-<h5 id="section-5"><strong>切分性质与避环原则</strong>：</h5>
+<h4 id="section-5"><strong>切分性质与避环原则</strong>：</h4>
 <ul>
 <li>将顶点集分为两个非空部分 $S$ 与 $V-S$，连接两部分的边称为该割的横切边。</li>
 <li>对任意割，权值最小的横切边可以安全加入某棵 MST；这是 Prim 算法每轮选边的依据。</li>
 <li>按边权从小到大尝试加入，只要加入后形成回路就舍弃；这是 Kruskal 算法的依据。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/2e729c6ffc5e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-MST生成树对比.png"><img class="note-image" src="/assets/408/images/2e729c6ffc5e.png" alt="DS-L23-MST生成树对比.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/2e729c6ffc5e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-MST生成树对比.png"><img class="note-image" src="/assets/408/images/2e729c6ffc5e.png" alt="DS-L23-MST生成树对比.png" width="654" height="188" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>同一个连通图可以有多棵生成树。它们都含 $n-1$ 条边，但总权值未必相同；MST 是其中总权值最小者。</p>
 </blockquote>
@@ -181,25 +181,25 @@ GENERIC_MST(G) {
 }
 </code></pre>
 <p>这段只表示“选安全边直至连通”的贪心框架，并非可直接编译的 C 程序。若每轮在所有连接不同连通块的边中选最小者，就是 Kruskal 式选边；Prim 则只考虑当前树与树外之间的横切边。</p>
-<h5 id="section-7"><strong>读代码时要抓住的条件</strong>：</h5>
+<h4 id="section-7"><strong>读代码时要抓住的条件</strong>：</h4>
 <ul>
 <li>最终不是选满所有边，而是选到 $n-1$ 条边。</li>
 <li>每次新增的边必须连接当前不同的连通块，不能让 $T$ 出现回路。</li>
 <li>“最小”不是不加条件地选全图最小边，而是在当前安全候选边中选最小者。</li>
 </ul>
 <h3 id="section-8">23.1.3 Prim 算法</h3>
-<h5 id="section-9"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23Prim%E7%AE%97%E6%B3%95">#Prim算法</a></h5>
+<h4 id="section-9"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23Prim%E7%AE%97%E6%B3%95">#Prim算法</a></h4>
 <blockquote>
 <p>描述：Prim 算法从任意一个顶点出发，维护已经纳入生成树的顶点集合 $U$；每轮选择一条连接 $U$ 与 $V-U$、且权值最小的边，把该边的另一个端点并入 $U$。</p>
 </blockquote>
-<h5 id="section-10"><strong>过程</strong>：</h5>
+<h4 id="section-10"><strong>过程</strong>：</h4>
 <ol>
 <li>任选起点 $s$，令 $U={s}$。</li>
 <li>在所有一端属于 $U$、另一端不属于 $U$ 的边中，选权值最小的一条 $(u,v)$。</li>
 <li>把 $v$ 和边 $(u,v)$ 加入生成树，更新 $U$。</li>
 <li>重复，直到 $\lvert U\rvert=n$。</li>
 </ol>
-<h5 id="section-11"><strong>数组含义</strong>：</h5>
+<h4 id="section-11"><strong>数组含义</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -222,7 +222,7 @@ GENERIC_MST(G) {
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-12"><strong>邻接矩阵版核心</strong>：</h5>
+<h4 id="section-12"><strong>邻接矩阵版核心</strong>：</h4>
 <pre><code class="language-c">bool Prim(MGraph G, int s) {
     for (int v = 0; v &lt; G.vexnum; ++v) {
         lowcost[v] = INF;
@@ -252,7 +252,7 @@ GENERIC_MST(G) {
     return true;
 }
 </code></pre>
-<h5 id="section-13"><strong>复杂度与适用场景</strong>：</h5>
+<h4 id="section-13"><strong>复杂度与适用场景</strong>：</h4>
 <p>$$
 O(\lvert V\rvert^2)
 $$</p>
@@ -262,24 +262,24 @@ $$</p>
 <li>若改用邻接表和二叉堆，复杂度为 $O((\lvert V\rvert+\lvert E\rvert)\log\lvert V\rvert)$，常简写为 $O(\lvert E\rvert\log\lvert V\rvert)$。</li>
 <li>起点不同、并列最小边的处理次序不同，得到的 MST 边集可能不同；最小总权值不变。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/300a97f83863.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Prim初始化.png"><img class="note-image" src="/assets/408/images/300a97f83863.png" alt="DS-L23-Prim初始化.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/300a97f83863.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Prim初始化.png"><img class="note-image" src="/assets/408/images/300a97f83863.png" alt="DS-L23-Prim初始化.png" width="1480" height="603" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>从 $V_0$ 开始时，<code>lowcost[]</code> 记录当前树到各树外顶点的最低代价；之后每轮选最小值对应的顶点，再用新顶点的邻边更新数组。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/7bca0a5abcf4.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Prim结果.png"><img class="note-image" src="/assets/408/images/7bca0a5abcf4.png" alt="DS-L23-Prim结果.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/7bca0a5abcf4.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Prim结果.png"><img class="note-image" src="/assets/408/images/7bca0a5abcf4.png" alt="DS-L23-Prim结果.png" width="793" height="377" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图中红边构成一棵总权值为 $15$ 的 MST。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/0173b138c883.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-多棵MST同权.png"><img class="note-image" src="/assets/408/images/0173b138c883.png" alt="DS-L23-多棵MST同权.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/0173b138c883.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-多棵MST同权.png"><img class="note-image" src="/assets/408/images/0173b138c883.png" alt="DS-L23-多棵MST同权.png" width="773" height="380" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>并列最小边可能产生不同的 MST 边集，但它们的总权值都等于全局最小值。本例两棵 MST 的总权值均为 $15$。</p>
 </blockquote>
 <h3 id="section-14">23.1.4 Kruskal 算法</h3>
-<h5 id="section-15"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23Kruskal%E7%AE%97%E6%B3%95">#Kruskal算法</a></h5>
+<h4 id="section-15"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23Kruskal%E7%AE%97%E6%B3%95">#Kruskal算法</a></h4>
 <blockquote>
 <p>描述：Kruskal 算法不固定起点，而是将所有边按权值从小到大排序，依次检查；若当前边的两个端点属于不同连通块就选中，否则跳过，直到选出 $n-1$ 条边。</p>
 </blockquote>
-<h5 id="section-16"><strong>并查集判断回路</strong>：</h5>
+<h4 id="section-16"><strong>并查集判断回路</strong>：</h4>
 <pre><code class="language-c">// edges 已按 w 从小到大排序
 int count = 0;
 InitUnionFind(parent, n);
@@ -297,13 +297,13 @@ for (int i = 0; i &lt; edgeCount &amp;&amp; count &lt; n - 1; ++i) {
 if (count != n - 1)
     ReportDisconnected();  // 只能得到最小生成森林
 </code></pre>
-<h5 id="section-17"><strong>为什么不会成环</strong>：</h5>
+<h4 id="section-17"><strong>为什么不会成环</strong>：</h4>
 <ul>
 <li><code>Find(u)==Find(v)</code>：两端已有路径连通，再加这条边必形成回路，跳过。</li>
 <li><code>Find(u)!=Find(v)</code>：这条边连接两个不同连通块，可安全加入。</li>
 <li>选满 $n-1$ 条边时，应已经把全部顶点连成一棵树；若仍未选满，原图不连通。</li>
 </ul>
-<h5 id="section-18"><strong>复杂度与适用场景</strong>：</h5>
+<h4 id="section-18"><strong>复杂度与适用场景</strong>：</h4>
 <p>$$
 O(\lvert E\rvert\log\lvert E\rvert)
 $$</p>
@@ -338,7 +338,7 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<p><a class="note-image-link" href="/assets/408/images/e7ee206810f6.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Kruskal选边.png"><img class="note-image" src="/assets/408/images/e7ee206810f6.png" alt="DS-L23-Kruskal选边.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/e7ee206810f6.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Kruskal选边.png"><img class="note-image" src="/assets/408/images/e7ee206810f6.png" alt="DS-L23-Kruskal选边.png" width="786" height="723" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图中按标号 $1\to2\to3\to4\to5$ 依次选入安全边。若某条候选边的两个端点已经属于同一连通块，就跳过它，直至选满 $n-1$ 条边。</p>
 </blockquote>
@@ -366,7 +366,7 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-21"><strong>路径长度</strong>：</h5>
+<h4 id="section-21"><strong>路径长度</strong>：</h4>
 <ul>
 <li>无权图通常以路径经过的<strong>边数</strong>作为长度。</li>
 <li>带权图的一条路径 $P$ 的长度为边权之和：</li>
@@ -378,12 +378,12 @@ $$</p>
 <li>不可达顶点的距离记作 $\infty$；不要把它当成一个可参与普通加法的有限数。</li>
 </ul>
 <h3 id="section-22">23.2.2 BFS 求无权图单源最短路径</h3>
-<h5 id="section-23"><strong>结论</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BFS%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84">#BFS最短路径</a></h5>
+<h4 id="section-23"><strong>结论</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BFS%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84">#BFS最短路径</a></h4>
 <blockquote>
 <p>在无权图中，BFS 首次访问顶点 $w$ 时经过的边数，就是从源点到 $w$ 的最短路径长度。若每条边都是相同的正权值 $c$，则带权最短距离为 $c\cdot d[w]$。</p>
 </blockquote>
 <p>原因是 BFS 按距离从小到大分层扩展：第 $k$ 层所有顶点都先于第 $k+1$ 层顶点出队。</p>
-<h5 id="section-24"><strong>辅助数组</strong>：</h5>
+<h4 id="section-24"><strong>辅助数组</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -436,24 +436,24 @@ $$</p>
     }
 }
 </code></pre>
-<h5 id="section-25"><strong>还原路径</strong>：</h5>
+<h4 id="section-25"><strong>还原路径</strong>：</h4>
 <ul>
 <li>从终点 $t$ 开始不断令 $t=\texttt{path}[t]$，直到到达源点或 $-1$。</li>
 <li>该过程得到的是逆序路径，输出时再反转即可。</li>
 <li>若 <code>d[t] == INF</code>，则源点到 $t$ 不可达，不能沿 <code>path[]</code> 强行回溯。</li>
 <li>对有向图，BFS 只沿弧方向扩展；对无向图，沿无向边扩展。两种情况下邻接表实现的时间复杂度都是 $O(\lvert V\rvert+\lvert E\rvert)$。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/adbf2ce8021a.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-BFS示例图.png"><img class="note-image" src="/assets/408/images/adbf2ce8021a.png" alt="DS-L23-BFS示例图.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/adbf2ce8021a.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-BFS示例图.png"><img class="note-image" src="/assets/408/images/adbf2ce8021a.png" alt="DS-L23-BFS示例图.png" width="644" height="280" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>从顶点 $2$ 出发时，BFS 按层发现 $1,6$，再发现 $5,3,7$，最后发现 $4,8$。实际同层次序受邻接点枚举顺序影响，但 <code>d[]</code> 的最短距离不受影响。</p>
 </blockquote>
 <h3 id="section-26">23.2.3 Dijkstra 算法</h3>
-<h5 id="section-27"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23Dijkstra%E7%AE%97%E6%B3%95">#Dijkstra算法</a></h5>
+<h4 id="section-27"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23Dijkstra%E7%AE%97%E6%B3%95">#Dijkstra算法</a></h4>
 <blockquote>
 <p>描述：Dijkstra 算法用于<strong>边权非负</strong>的有向图或无向图的单源最短路径。每轮从尚未确定的顶点中选取当前 <code>dist</code> 最小者，将其最短距离永久确定，再用该顶点松弛相邻顶点。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/ca5d96fd56c7.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Dijkstra示例图.png"><img class="note-image" src="/assets/408/images/ca5d96fd56c7.png" alt="DS-L23-Dijkstra示例图.png" loading="lazy" decoding="async"></a></p>
-<h5 id="section-28"><strong>数组含义</strong>：</h5>
+<p><a class="note-image-link" href="/assets/408/images/ca5d96fd56c7.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Dijkstra示例图.png"><img class="note-image" src="/assets/408/images/ca5d96fd56c7.png" alt="DS-L23-Dijkstra示例图.png" width="433" height="321" loading="lazy" decoding="async"></a></p>
+<h4 id="section-28"><strong>数组含义</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -476,7 +476,7 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-29"><strong>松弛条件</strong>：</h5>
+<h4 id="section-29"><strong>松弛条件</strong>：</h4>
 <p>若已选定顶点 $u$，且经过 $u$ 到 $v$ 更短，则更新：</p>
 <p>$$
 \text{dist}[u]+w(u,v)&lt;\text{dist}[v]
@@ -509,7 +509,7 @@ $$</p>
     }
 }
 </code></pre>
-<h5 id="section-30"><strong>复杂度与限制</strong>：</h5>
+<h4 id="section-30"><strong>复杂度与限制</strong>：</h4>
 <p>$$
 O(\lvert V\rvert^2)
 $$</p>
@@ -521,13 +521,13 @@ $$</p>
 <li>同一顶点可以有多条最短路径；<code>path[]</code> 只记录本次算法按扫描次序保留下来的其中一条。</li>
 <li>不可达顶点会一直保持 <code>dist[v]=INF</code>、<code>path[v]=-1</code>；当选不出有限距离的顶点时即可提前结束。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/270838b05eae.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Dijkstra数组更新.png"><img class="note-image" src="/assets/408/images/270838b05eae.png" alt="DS-L23-Dijkstra数组更新.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/270838b05eae.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Dijkstra数组更新.png"><img class="note-image" src="/assets/408/images/270838b05eae.png" alt="DS-L23-Dijkstra数组更新.png" width="466" height="387" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>每轮只把一个 <code>dist</code> 最小的未确定顶点标为 <code>final</code>，再通过它松弛邻接边；手写推演时必须同步更新 <code>dist[]</code> 与 <code>path[]</code>。</p>
 </blockquote>
 <p>原图从 $V_0$ 出发到 $V_2$ 的结果为 <code>dist[2]=9</code>。沿 <code>path[]</code> 逆向回溯得到 $V_2\leftarrow V_1\leftarrow V_4\leftarrow V_0$，正向路径为 $V_0\to V_4\to V_1\to V_2$，权值核对为 $5+3+1=9$。</p>
 <h3 id="section-31">23.2.4 Floyd 算法</h3>
-<h5 id="section-32"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23Floyd%E7%AE%97%E6%B3%95">#Floyd算法</a></h5>
+<h4 id="section-32"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23Floyd%E7%AE%97%E6%B3%95">#Floyd算法</a></h4>
 <blockquote>
 <p>描述：Floyd 算法使用动态规划求任意两顶点之间的最短路径。它按顶点编号逐个开放中转点，逐步允许更大的中转点集合。</p>
 </blockquote>
@@ -535,7 +535,7 @@ $$</p>
 <p>$$
 A^{(k)}[i][j]=\min\left(A^{(k-1)}[i][j],\ A^{(k-1)}[i][k]+A^{(k-1)}[k][j]\right)
 $$</p>
-<p><a class="note-image-link" href="/assets/408/images/dd5d5b4b01bb.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Floyd矩阵初始化.png"><img class="note-image" src="/assets/408/images/dd5d5b4b01bb.png" alt="DS-L23-Floyd矩阵初始化.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/dd5d5b4b01bb.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-Floyd矩阵初始化.png"><img class="note-image" src="/assets/408/images/dd5d5b4b01bb.png" alt="DS-L23-Floyd矩阵初始化.png" width="1658" height="301" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>初始距离矩阵直接记录边权：通常主对角线为 $0$，无直接边的位置为 $\infty$。若允许负权自环，须保留该自环的负权值，否则会漏检负权回路。<code>path[i][j]</code> 初始为 $-1$，表示当前路径没有中转点。</p>
 </blockquote>
@@ -552,7 +552,7 @@ $$</p>
     }
 }
 </code></pre>
-<h5 id="section-33"><strong>根据 <code>path[][]</code> 还原路径</strong>：</h5>
+<h4 id="section-33"><strong>根据 <code>path[][]</code> 还原路径</strong>：</h4>
 <p>若 <code>path[i][j]=k</code>，说明当前记录的 $i\to j$ 最短路在本轮被拆成 $i\to k$ 与 $k\to j$。递归展开两个子区间即可得到全部中转点：</p>
 <pre><code class="language-c">void PrintMid(int i, int j) {
     int k = path[i][j];
@@ -566,12 +566,12 @@ $$</p>
 // 先输出 Vi，再调用 PrintMid(i, j)，最后输出 Vj。
 </code></pre>
 <p>这里的 <code>path[i][j]</code> 存的是<strong>中转点</strong>，不是 Dijkstra、BFS 中的直接前驱，二者不能用同一种回溯方式。</p>
-<h5 id="section-34"><strong>复杂度</strong>：</h5>
+<h4 id="section-34"><strong>复杂度</strong>：</h4>
 <p>$$
 \text{时间复杂度}=O(\lvert V\rvert^3),\qquad
 \text{空间复杂度}=O(\lvert V\rvert^2)
 $$</p>
-<h5 id="section-35"><strong>适用范围与易错点</strong>：</h5>
+<h4 id="section-35"><strong>适用范围与易错点</strong>：</h4>
 <ul>
 <li>可以处理负权边；若存在负权回路，则某些顶点对之间不存在有限最短路，因为可以反复绕环使路径权值无限减小。</li>
 <li>无负权自环时，初始化 <code>A[i][i] = 0</code>；若有自环，取 <code>A[i][i] = min(0, w(i,i))</code>。不同顶点间无边的位置置为 <code>INF</code>。</li>
@@ -579,7 +579,7 @@ $$</p>
 <li>Floyd 完成后，只要存在某个 $k$ 满足 $A[k][k]&lt;0$，就能判定图中存在负权回路；这意味着存在从 $k$ 出发又能回到 $k$ 的负权闭合游走，不能仅凭“$k$ 能到达某负环”下结论。</li>
 <li>对任意顶点对 $(i,j)$，若存在这样的 $k$，且 $i$ 可达 $k$、$k$ 可达 $j$，那么 $i\to j$ 会受负环影响，不存在有限最短路径。</li>
 </ul>
-<h5 id="section-36"><strong>三顶点更新示例</strong>：</h5>
+<h4 id="section-36"><strong>三顶点更新示例</strong>：</h4>
 <p>初始有 $V_0\to V_1=1$、$V_0\to V_2=7$、$V_1\to V_2=-5$。当允许 $V_1$ 作为中转点时：</p>
 <p>$$
 A[0][2]=\min(7,\ 1+(-5))=-4,
@@ -627,7 +627,7 @@ $$</p>
 <hr>
 <h2 id="section-38">23.3 DAG 与拓扑排序</h2>
 <h3 id="section-39">23.3.1 DAG 描述表达式</h3>
-<h5 id="section-40"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23DAG">#DAG</a></h5>
+<h4 id="section-40"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23DAG">#DAG</a></h4>
 <blockquote>
 <p>描述：有向无环图（Directed Acyclic Graph，DAG）是没有任何有向环的有向图。</p>
 </blockquote>
@@ -636,11 +636,11 @@ $$</p>
 <li>图中同一个操作数或中间结果应只对应一个顶点；多个运算可共享它。</li>
 <li>有向环意味着一个结果依赖自己，无法形成合法的计算先后关系。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/f9c7407b9570.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-DAG判定.png"><img class="note-image" src="/assets/408/images/f9c7407b9570.png" alt="DS-L23-DAG判定.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/f9c7407b9570.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-DAG判定.png"><img class="note-image" src="/assets/408/images/f9c7407b9570.png" alt="DS-L23-DAG判定.png" width="1355" height="557" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>左图无有向环，是 DAG；右图存在有向回路，不是 DAG。判断时看箭头方向，不能把底图的无向轮廓误当成环。</p>
 </blockquote>
-<h5 id="section-41"><strong>构造表达式 DAG 的方法</strong>：</h5>
+<h4 id="section-41"><strong>构造表达式 DAG 的方法</strong>：</h4>
 <ol>
 <li>将不同的操作数各放一个叶子顶点；相同操作数不重复建点。</li>
 <li>先按括号和运算优先级确定运算生效顺序。</li>
@@ -649,7 +649,7 @@ $$</p>
 </ol>
 <p>对二元运算，孩子按左右次序组成有序对 $(left,right)$。减法、除法等非交换运算必须区分左右孩子；即使是加法、乘法，也只有在题目明确允许按交换律做代数优化时，才可把交换后的孩子视为同一表达式。</p>
 <p>例如 $(x+y)((x+y)/x)$ 中，$x+y$ 只需计算一次，两个父运算都可指向这同一个 <code>+</code> 顶点。</p>
-<p><a class="note-image-link" href="/assets/408/images/afe394278778.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-表达式DAG.png"><img class="note-image" src="/assets/408/images/afe394278778.png" alt="DS-L23-表达式DAG.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/afe394278778.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L23-表达式DAG.png"><img class="note-image" src="/assets/408/images/afe394278778.png" alt="DS-L23-表达式DAG.png" width="1393" height="585" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>根结点 <code>*</code> 的两个孩子分别是共享的 <code>+</code> 结点和 <code>/</code> 结点；<code>/</code> 的左孩子再次指向同一个 <code>+</code> 结点。图中的共享是“复用同一顶点”，不是把相同子表达式复制两份。</p>
 </blockquote>
@@ -663,7 +663,7 @@ $$</p>
 表达式 DAG 常画成“运算 $\to$ 操作数”，表示语法组成关系；下面 AOV 网的边则画成“前驱活动 $\to$ 后继活动”，表示执行约束。两者都是 DAG，但箭头语义不同。</p>
 </blockquote>
 <h3 id="section-42">23.3.2 AOV 网</h3>
-<h5 id="section-43"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23AOV%E7%BD%91">#AOV网</a></h5>
+<h4 id="section-43"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23AOV%E7%BD%91">#AOV网</a></h4>
 <blockquote>
 <p>描述：AOV 网（Activity On Vertex Network）用 DAG 表示活动的先后约束：顶点表示活动；弧 $\langle V_i,V_j\rangle$ 表示活动 $V_i$ 完成后，活动 $V_j$ 才能开始。</p>
 </blockquote>
@@ -673,11 +673,11 @@ $$</p>
 <li>AOV 网必须是 DAG；有环时一组活动互相等待，工程无法按依赖关系排出完整顺序。</li>
 </ul>
 <h3 id="section-44">23.3.3 拓扑排序</h3>
-<h5 id="section-45"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F">#拓扑排序</a></h5>
+<h4 id="section-45"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F">#拓扑排序</a></h4>
 <blockquote>
 <p>描述：拓扑排序是 DAG 顶点的一个线性序列，满足每个顶点恰好出现一次；若存在从 $A$ 到 $B$ 的路径，则 $A$ 必须出现在 $B$ 之前。</p>
 </blockquote>
-<h5 id="section-46"><strong>入度法（Kahn 思想）</strong>：</h5>
+<h4 id="section-46"><strong>入度法（Kahn 思想）</strong>：</h4>
 <ol>
 <li>找到一个当前入度为 $0$ 的顶点并输出。</li>
 <li>删除该顶点及从它出发的所有弧；其各后继的入度相应减 $1$。</li>
@@ -702,7 +702,7 @@ $$</p>
     return count == G.vexnum;
 }
 </code></pre>
-<h5 id="section-47"><strong>判环与复杂度</strong>：</h5>
+<h4 id="section-47"><strong>判环与复杂度</strong>：</h4>
 <ul>
 <li>若 <code>count &lt; G.vexnum</code>，剩余顶点全部存在前驱，说明图中有环，拓扑排序失败。</li>
 <li>邻接表中每个顶点和每条弧至多处理一次：</li>
@@ -716,7 +716,7 @@ $$</p>
 <li>代码会原地减少 <code>indegree[]</code>；若后续还要使用原入度，应先复制一份数组。</li>
 </ul>
 <h3 id="section-48">23.3.4 逆拓扑排序</h3>
-<h5 id="section-49"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%80%86%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F">#逆拓扑排序</a></h5>
+<h4 id="section-49"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%80%86%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F">#逆拓扑排序</a></h4>
 <blockquote>
 <p>描述：逆拓扑排序每轮输出一个出度为 $0$ 的顶点，删除该顶点及所有指向它的弧。输出序列与某个拓扑序的反向相容。</p>
 </blockquote>
@@ -757,7 +757,7 @@ bool ReverseTopologicalSort(Graph G) {
 <hr>
 <h2 id="section-50">23.4 关键路径</h2>
 <h3 id="section-51">23.4.1 AOE 网</h3>
-<h5 id="section-52"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23AOE%E7%BD%91">#AOE网</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E5%85%B3%E9%94%AE%E8%B7%AF%E5%BE%84">#关键路径</a></h5>
+<h4 id="section-52"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23AOE%E7%BD%91">#AOE网</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E5%85%B3%E9%94%AE%E8%B7%AF%E5%BE%84">#关键路径</a></h4>
 <blockquote>
 <p>描述：AOE 网（Activity On Edge Network）是带权 DAG：顶点表示事件，边表示活动，边权表示完成该活动所需时间或开销。</p>
 </blockquote>
@@ -785,7 +785,7 @@ bool ReverseTopologicalSort(Graph G) {
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-53"><strong>基本约束</strong>：</h5>
+<h4 id="section-53"><strong>基本约束</strong>：</h4>
 <ul>
 <li>标准 AOE 网通常规范化为一个入度为 $0$ 的源点和一个出度为 $0$ 的汇点。若原网络有多个源点，可由新增超级源点向各原源点连 $0$ 权边；若有多个汇点，可由各原汇点向新增超级汇点连 $0$ 权边。</li>
 <li>活动持续时间应为非负值，且网络必须无环；拓扑排序失败时不能继续套关键路径公式。</li>
@@ -802,7 +802,7 @@ bool ReverseTopologicalSort(Graph G) {
 | $e(i)$ | 活动 $a_i$ 的最早开始时间 | 起点事件最早发生时即可开工 | $e(i)=ve(j)$ |
 | $l(i)$ | 活动 $a_i$ 的最迟开始时间 | 不拖延工期的最晚开工时刻 | $l(i)=vl(k)-w(j,k)$ |
 | $d(i)$ | 活动 $a_i$ 的时间余量 | 可延误但不影响总工期的时间 | $d(i)=l(i)-e(i)$ |</p>
-<h5 id="section-55"><strong>关键活动与关键路径</strong>：</h5>
+<h4 id="section-55"><strong>关键活动与关键路径</strong>：</h4>
 <p>$$
 d(i)=0\iff e(i)=l(i)
 $$</p>
@@ -813,7 +813,7 @@ $$</p>
 <li>关键路径可以有多条；不能只因一条路径上的某条边是关键活动，就不检查它是否能和其它关键活动连成完整路径。</li>
 </ul>
 <h3 id="section-56">23.4.3 求关键路径步骤</h3>
-<h5 id="section-57"><strong>第一步：正向求 $ve$</strong></h5>
+<h4 id="section-57"><strong>第一步：正向求 $ve$</strong></h4>
 <ul>
 <li>初始令各事件的 $ve=0$，源点自然为 $ve(\text{source})=0$。</li>
 <li>按拓扑序扫描每条活动弧 $\langle v_j,v_k\rangle$：</li>
@@ -824,7 +824,7 @@ $$</p>
 <ul>
 <li>汇点的 $ve$ 即工程最短完成时间。</li>
 </ul>
-<h5 id="section-58"><strong>第二步：逆向求 $vl$</strong></h5>
+<h4 id="section-58"><strong>第二步：逆向求 $vl$</strong></h4>
 <ul>
 <li>初始令所有事件的 $vl$ 等于工程总工期，即汇点的 $ve$。</li>
 <li>按逆拓扑序扫描活动弧：</li>
@@ -832,7 +832,7 @@ $$</p>
 <p>$$
 vl(j)=\min\bigl(vl(j),\ vl(k)-w(j,k)\bigr)
 $$</p>
-<h5 id="section-59"><strong>第三步：逐活动求 $e,l,d$</strong></h5>
+<h4 id="section-59"><strong>第三步：逐活动求 $e,l,d$</strong></h4>
 <p>对每条活动弧 $\langle v_j,v_k\rangle$：</p>
 <p>$$
 \begin{aligned}
@@ -842,7 +842,7 @@ d(i)&amp;=l(i)-e(i)
 \end{aligned}
 $$</p>
 <p>最后标记 $d(i)=0$ 的活动，并从源点到汇点连接它们，得到全部关键路径。</p>
-<h5 id="section-60"><strong>数值例题：完整计算 $ve/vl/e/l/d$</strong></h5>
+<h4 id="section-60"><strong>数值例题：完整计算 $ve/vl/e/l/d$</strong></h4>
 <pre class="mermaid">flowchart LR
     v0((v0)) --&gt;|a1=3| v1((v1))
     v0 --&gt;|a2=2| v2((v2))
@@ -994,7 +994,7 @@ $$</p>
 v_0\to v_2\to v_3\to v_4\to v_5,
 \qquad 2+4+2+3=11
 $$</p>
-<h5 id="section-61"><strong>题型：求关键路径</strong></h5>
+<h4 id="section-61"><strong>题型：求关键路径</strong></h4>
 <h4 id="section-62">第一部分：解题模板</h4>
 <ol>
 <li>先检查网络是 AOE 网，边权是活动时间，顶点是事件；不要与 AOV 网混淆。</li>
@@ -1048,6 +1048,6 @@ Mermaid 图负责展示 AOE 网络结构和关键边，表格保留全部可检�
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

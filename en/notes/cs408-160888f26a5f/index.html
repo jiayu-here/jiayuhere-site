@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-160888f26a5f/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-160888f26a5f/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -239,7 +239,7 @@
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-2"><strong>读表注意</strong>：</h5>
+<h3 id="section-2"><strong>读表注意</strong>：</h3>
 <ul>
 <li>折半插入在每趟都做折半定位，因此最好情况下比较总量仍为 $\Theta(n\log n)$；平均和最坏情况下，$\Theta(n^2)$ 的记录移动占主导。</li>
 <li>快排只有在划分较均衡时递归深度才为 $\Theta(\log n)$；连续产生规模为 $0$ 与 $n-1$ 的子问题时，时间和栈深分别退化为 $\Theta(n^2)$ 与 $\Theta(n)$。</li>
@@ -327,7 +327,7 @@ $$</p>
 <hr>
 <h2 id="section-8">35.3 排序过程辨识</h2>
 <h3 id="section-9">35.3.1 直接插入与折半插入</h3>
-<p><a class="note-image-link" href="/assets/408/images/05fca2a0ea48.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-直接与折半插入.png"><img class="note-image" src="/assets/408/images/05fca2a0ea48.png" alt="DS-L35-直接与折半插入.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/05fca2a0ea48.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-直接与折半插入.png"><img class="note-image" src="/assets/408/images/05fca2a0ea48.png" alt="DS-L35-直接与折半插入.png" width="1027" height="341" loading="lazy" decoding="async"></a></p>
 <ul>
 <li>两者都维护有序前缀，并把当前记录插入其中；区别只在于<strong>如何寻找插入位置</strong>。</li>
 <li>直接插入从后向前顺序比较；折半插入用二分查找位置，但定位后仍要整体后移后缀。</li>
@@ -376,24 +376,24 @@ $$</p>
 <li>记录本身很大且交换代价高时，简单选择的交换次数至多 $n-1$，但它的比较次数仍为 $\Theta(n^2)$。</li>
 </ul>
 <h3 id="section-11">35.3.3 希尔与冒泡</h3>
-<p><a class="note-image-link" href="/assets/408/images/edbde0d3eed2.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-希尔分组过程.png"><img class="note-image" src="/assets/408/images/edbde0d3eed2.png" alt="DS-L35-希尔分组过程.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/edbde0d3eed2.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-希尔分组过程.png"><img class="note-image" src="/assets/408/images/edbde0d3eed2.png" alt="DS-L35-希尔分组过程.png" width="468" height="331" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>希尔排序按增量 $h$ 把间隔为 $h$ 的元素看作同一子表，各子表分别做直接插入；最终必须取 $h=1$。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/d1442de79b62.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-冒泡过程.png"><img class="note-image" src="/assets/408/images/d1442de79b62.png" alt="DS-L35-冒泡过程.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/d1442de79b62.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-冒泡过程.png"><img class="note-image" src="/assets/408/images/d1442de79b62.png" alt="DS-L35-冒泡过程.png" width="514" height="462" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>冒泡排序每趟扫描当前无序区，通过相邻交换把一个极值送到边界。带交换标志时，已有序输入只需一趟，时间为 $\Theta(n)$。</p>
 </blockquote>
 <h3 id="section-12">35.3.4 快速、堆与归并</h3>
-<p><a class="note-image-link" href="/assets/408/images/2667ca8dacc3.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-快速排序递归.png"><img class="note-image" src="/assets/408/images/2667ca8dacc3.png" alt="DS-L35-快速排序递归.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/2667ca8dacc3.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-快速排序递归.png"><img class="note-image" src="/assets/408/images/2667ca8dacc3.png" alt="DS-L35-快速排序递归.png" width="587" height="420" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>快排每次划分使枢轴到达最终位置。图中的 $\log n$ 层只对应较均衡划分；极端不平衡时递归深度可达 $n$。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/f8e3037d5033.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-堆排序过程.png"><img class="note-image" src="/assets/408/images/f8e3037d5033.png" alt="DS-L35-堆排序过程.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/f8e3037d5033.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-堆排序过程.png"><img class="note-image" src="/assets/408/images/f8e3037d5033.png" alt="DS-L35-堆排序过程.png" width="747" height="336" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>堆只保证父结点不小于（或不大于）孩子，并非全局有序。建堆为 $\Theta(n)$；每次交换堆顶后下坠为 $O(\log n)$，完整排序为 $\Theta(n\log n)$。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/f229e70fe37b.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-归并排序过程.png"><img class="note-image" src="/assets/408/images/f229e70fe37b.png" alt="DS-L35-归并排序过程.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/f229e70fe37b.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L35-归并排序过程.png"><img class="note-image" src="/assets/408/images/f229e70fe37b.png" alt="DS-L35-归并排序过程.png" width="681" height="348" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>二路归并共有 $\Theta(\log n)$ 层，每层处理全部 $n$ 个元素，故总时间为 $\Theta(n\log n)$；数组实现通常需要 $O(n)$ 辅助空间。</p>
 </blockquote>
@@ -480,7 +480,7 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-15"><strong>高频陷阱</strong>：</h5>
+<h3 id="section-15"><strong>高频陷阱</strong>：</h3>
 <ul>
 <li>折半插入减少比较，不会把最坏记录移动量降到 $O(n\log n)$。</li>
 <li>简单选择的比较次数与初始有序度无关；冒泡和直接插入则具有一定自适应性。</li>
@@ -572,6 +572,6 @@ $$</p>
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

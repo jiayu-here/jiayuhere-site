@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-6c1306ad31ad/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-6c1306ad31ad/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -202,7 +202,7 @@
 <p>10BaseT 使用曼彻斯特编码。按码元中点观察，8 个中点的跳变方向依次为：</p>
 <blockquote>
 <p><strong>FIGURE</strong> · 原 PDF 第 1 页：2013 年题目波形
-<a class="note-image-link" href="/assets/408/images/3e16fe4277fa.png" target="_blank" rel="noreferrer" aria-label="Open original image: P093-2013-10BaseT波形.png"><img class="note-image" src="/assets/408/images/3e16fe4277fa.png" alt="P093-2013-10BaseT波形.png" loading="lazy" decoding="async"></a></p>
+<a class="note-image-link" href="/assets/408/images/3e16fe4277fa.png" target="_blank" rel="noreferrer" aria-label="Open original image: P093-2013-10BaseT波形.png"><img class="note-image" src="/assets/408/images/3e16fe4277fa.png" alt="P093-2013-10BaseT波形.png" width="760" height="140" loading="lazy" decoding="async"></a></p>
 <p>虚线给出码元中点/边界的判读位置；下文按每个码元中点的跳变方向译码。</p>
 </blockquote>
 <p>$$上、上、下、下、上、下、下、上$$</p>
@@ -214,7 +214,7 @@
 <p>题目给定比特流 <code>01100111</code> 及两条编码波形。</p>
 <blockquote>
 <p><strong>FIGURE</strong> · 原 PDF 第 1 页：2015 年两种编码波形
-<a class="note-image-link" href="/assets/408/images/f076e5b2a86b.png" target="_blank" rel="noreferrer" aria-label="Open original image: P093-2015-两种编码波形.png"><img class="note-image" src="/assets/408/images/f076e5b2a86b.png" alt="P093-2015-两种编码波形.png" loading="lazy" decoding="async"></a></p>
+<a class="note-image-link" href="/assets/408/images/f076e5b2a86b.png" target="_blank" rel="noreferrer" aria-label="Open original image: P093-2015-两种编码波形.png"><img class="note-image" src="/assets/408/images/f076e5b2a86b.png" alt="P093-2015-两种编码波形.png" width="900" height="350" loading="lazy" decoding="async"></a></p>
 <p>上方是给定比特流，中间与下方分别是编码 1、编码 2；虚线为码元边界。</p>
 </blockquote>
 <p><strong>编码 1</strong>：每个码元保持一个固定电平，只有数据变化时才改变电平，中点没有用于同步的强制跳变，因此是 <strong>NRZ 编码</strong>。</p>
@@ -225,7 +225,7 @@
 <p>材料规定“码元开始处跳变表示 0，不跳变表示 1”。由于题图没有给出第一个码元之前的电平，第一位不能只靠局部波形确定；从第二位开始读取，可得到：</p>
 <blockquote>
 <p><strong>FIGURE</strong> · 原 PDF 第 2 页：2021 年题目波形
-<a class="note-image-link" href="/assets/408/images/07e16b8dd3cc.png" target="_blank" rel="noreferrer" aria-label="Open original image: P093-2021-差分曼彻斯特波形.png"><img class="note-image" src="/assets/408/images/07e16b8dd3cc.png" alt="P093-2021-差分曼彻斯特波形.png" loading="lazy" decoding="async"></a></p>
+<a class="note-image-link" href="/assets/408/images/07e16b8dd3cc.png" target="_blank" rel="noreferrer" aria-label="Open original image: P093-2021-差分曼彻斯特波形.png"><img class="note-image" src="/assets/408/images/07e16b8dd3cc.png" alt="P093-2021-差分曼彻斯特波形.png" width="840" height="130" loading="lazy" decoding="async"></a></p>
 <p>虚线分隔码元；每码元中点的跳变用于同步，码元开始处的有无跳变才决定本题位值。</p>
 </blockquote>
 <p>$$X0111001$$</p>
@@ -268,6 +268,6 @@
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

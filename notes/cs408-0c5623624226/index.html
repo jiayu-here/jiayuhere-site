@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-0c5623624226/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-0c5623624226/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -134,7 +134,7 @@
 </blockquote>
 <h2 id="section-1">32.1 简单选择排序</h2>
 <h3 id="section-2">32.1.1 过程与性质</h3>
-<h5 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E7%AE%80%E5%8D%95%E9%80%89%E6%8B%A9%E6%8E%92%E5%BA%8F">#简单选择排序</a></h5>
+<h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E7%AE%80%E5%8D%95%E9%80%89%E6%8B%A9%E6%8E%92%E5%BA%8F">#简单选择排序</a></h4>
 <blockquote>
 <p>描述：第 $i$ 趟从未排序区 <code>A[i..n-1]</code> 中选出最小关键字，与 <code>A[i]</code> 交换，使有序区长度增加一个。</p>
 </blockquote>
@@ -163,7 +163,7 @@ $$</p>
 <hr>
 <h2 id="section-4">32.2 堆与堆排序</h2>
 <h3 id="section-5">32.2.1 堆的定义与顺序存储</h3>
-<h5 id="section-6"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%A4%A7%E6%A0%B9%E5%A0%86">#大根堆</a> <a class="note-concept-tag" href="/notes/?tag=%23%E5%B0%8F%E6%A0%B9%E5%A0%86">#小根堆</a></h5>
+<h4 id="section-6"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%A4%A7%E6%A0%B9%E5%A0%86">#大根堆</a> <a class="note-concept-tag" href="/notes/?tag=%23%E5%B0%8F%E6%A0%B9%E5%A0%86">#小根堆</a></h4>
 <blockquote>
 <p>描述：堆是用顺序表存储的完全二叉树。大根堆中每个父结点关键字不小于孩子，小根堆中每个父结点关键字不大于孩子。</p>
 </blockquote>
@@ -189,12 +189,12 @@ $$</p>
 <p>大根堆的堆顶为全表最大值，小根堆的堆顶为全表最小值。</p>
 </li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/c636db1fb31f.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L32-堆数组映射.png"><img class="note-image" src="/assets/408/images/c636db1fb31f.png" alt="DS-L32-堆数组映射.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/c636db1fb31f.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L32-堆数组映射.png"><img class="note-image" src="/assets/408/images/c636db1fb31f.png" alt="DS-L32-堆数组映射.png" width="1635" height="560" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>顺序表下标与完全二叉树位置一一对应。图中大根堆只要求每条父子边满足“父不小于子”，例如左右子树之间不要求整体大小关系。</p>
 </blockquote>
 <h3 id="section-7">32.2.2 建堆与下坠调整</h3>
-<h5 id="section-8"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%90%91%E4%B8%8B%E8%B0%83%E6%95%B4">#向下调整</a> <a class="note-concept-tag" href="/notes/?tag=%23%E7%AD%9B%E9%80%89">#筛选</a></h5>
+<h4 id="section-8"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%90%91%E4%B8%8B%E8%B0%83%E6%95%B4">#向下调整</a> <a class="note-concept-tag" href="/notes/?tag=%23%E7%AD%9B%E9%80%89">#筛选</a></h4>
 <blockquote>
 <p>描述：若以结点 $k$ 为根的左右子树已是大根堆，而 $A[k]$ 可能较小，则将它沿关键字较大的孩子方向不断下移，直到重新满足堆序。</p>
 </blockquote>
@@ -228,7 +228,7 @@ void BuildMaxHeap(int A[], int len) {
 \end{aligned}
 $$</p>
 <h3 id="section-9">32.2.3 堆排序、插入与删除</h3>
-<h5 id="section-10"><strong>堆排序</strong>：</h5>
+<h4 id="section-10"><strong>堆排序</strong>：</h4>
 <ol>
 <li>建立大根堆。</li>
 <li>将堆顶最大值与当前无序区末尾交换；末尾成为最终有序区。</li>
@@ -247,24 +247,24 @@ $$</p>
 <li>建堆为 $O(n)$，后续 $n-1$ 次调整各为 $O(\log n)$，总时间为 $O(n\log n)$。</li>
 <li>辅助空间为 $O(1)$，但堆排序不稳定，堆顶与末尾的交换可能改变相等记录相对次序。</li>
 </ul>
-<h5 id="section-11"><strong>堆插入</strong>：</h5>
+<h4 id="section-11"><strong>堆插入</strong>：</h4>
 <ol>
 <li>把新元素放到完全二叉树的表尾，结构仍然完全。</li>
 <li>大根堆中，若新元素大于父结点便交换并继续向上；小根堆中，若新元素小于父结点便交换并继续向上。</li>
 <li>到达根或与父结点满足堆序时停止，最多上升树高，时间为 $O(\log n)$。</li>
 </ol>
-<p><a class="note-image-link" href="/assets/408/images/4aa8e984dd82.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L32-小根堆插入前.png"><img class="note-image" src="/assets/408/images/4aa8e984dd82.png" alt="DS-L32-小根堆插入前.png" loading="lazy" decoding="async"></a></p>
-<p><a class="note-image-link" href="/assets/408/images/b77eeeadb64c.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L32-小根堆插入后.png"><img class="note-image" src="/assets/408/images/b77eeeadb64c.png" alt="DS-L32-小根堆插入后.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/4aa8e984dd82.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L32-小根堆插入前.png"><img class="note-image" src="/assets/408/images/4aa8e984dd82.png" alt="DS-L32-小根堆插入前.png" width="1633" height="810" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/b77eeeadb64c.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L32-小根堆插入后.png"><img class="note-image" src="/assets/408/images/b77eeeadb64c.png" alt="DS-L32-小根堆插入后.png" width="1646" height="824" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>原稿小根堆示例把 $13$ 追加到表尾后，先与父结点 $32$ 交换；此时 $13&lt;17$，还必须继续与 $17$ 交换，最终得到 $09,13,65,17,45,78,87,53,32$。图中第二幅只是一次上升后的中间状态，不是最终堆。</p>
 </blockquote>
-<h5 id="section-12"><strong>删除堆中元素</strong>：</h5>
+<h4 id="section-12"><strong>删除堆中元素</strong>：</h4>
 <ol>
 <li>用当前堆底元素覆盖待删位置，再把堆长减 $1$，保持完全二叉树形状。</li>
 <li>若替换元素破坏了与父结点的堆序，就向上调整；否则若破坏了与孩子的堆序，就向下调整。</li>
 <li>删除堆顶是上述过程的特例：根没有父结点，只需用堆底替换后向下调整。单次删除为 $O(\log n)$。</li>
 </ol>
-<p><a class="note-image-link" href="/assets/408/images/a90bf13a379b.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L32-小根堆删除.png"><img class="note-image" src="/assets/408/images/a90bf13a379b.png" alt="DS-L32-小根堆删除.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/a90bf13a379b.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L32-小根堆删除.png"><img class="note-image" src="/assets/408/images/a90bf13a379b.png" alt="DS-L32-小根堆删除.png" width="1579" height="816" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p><strong>WARNING</strong> · 原稿删除图的前提错误
 图上把原结构标成“小根堆”，但 $46$ 的孩子是 $17,45$，已经违反 $46\le17,45$，所以它不能作为一棵合法小根堆的标准删除起点。若只把红色 $46$ 视为待删位置，用堆底 $32$ 覆盖并与较小孩子 $17$ 交换，确实可得到合法结果 $09,17,65,32,45,78,87,53$；做题时仍应先检查输入是否真满足堆序，不能照图盲目下坠。</p>
@@ -296,6 +296,6 @@ $$</p>
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

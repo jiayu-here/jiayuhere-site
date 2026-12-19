@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-6b01fbe86253/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-6b01fbe86253/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -265,8 +265,8 @@ $$</p>
 <p>重叠区域会相加。例如中心元素 $4$ 来自两份局部结果的叠加，而不是简单复制某个输入像素。</p>
 <h2 id="section-8">7.4 输出尺寸</h2>
 <p>对于一维尺寸，设输入长度为 $H_{\mathrm{in}}$、卷积核大小为 $k$、步幅为 $s$、padding 为 $p$、膨胀率为 $d$、额外输出补偿为 $o$，转置卷积输出长度为：</p>
-<h1 id="section-9">$$
-H_{\mathrm{out}}</h1>
+<h2 id="section-9">$$
+H_{\mathrm{out}}</h2>
 <p>(H_{\mathrm{in}}-1)s-2p+d(k-1)+o+1.
 $$</p>
 <p>二维情形对高、宽分别使用该公式。</p>
@@ -284,8 +284,8 @@ $$</p>
 H_{\mathrm{out}}=(2-1)\times1+2=3,
 $$</p>
 <p>最终输出为 $3\times3$。</p>
-<h2 id="section-10">7.5 为什么叫“转置”卷积</h2>
-<h3 id="section-11">7.5.1 卷积可以写成矩阵乘法</h3>
+<h3 id="section-10">7.5 为什么叫“转置”卷积</h3>
+<h4 id="section-11">7.5.1 卷积可以写成矩阵乘法</h4>
 <p>把输入和输出展平成向量后，一次普通卷积可以写为：</p>
 <p>$$
 \boldsymbol y=W\boldsymbol x.
@@ -303,7 +303,7 @@ $$</p>
 \tilde{\boldsymbol x}=W^{\mathrm T}\boldsymbol y.
 $$</p>
 <p>深度学习框架通过重新安排输入、卷积核与步幅位置，高效实现这个转置线性算子，不需要显式构造巨大矩阵 $W$。</p>
-<h3 id="section-12">7.5.2 转置不等于求逆</h3>
+<h4 id="section-12">7.5.2 转置不等于求逆</h4>
 <p>转置卷积不是普通卷积的严格逆运算：</p>
 <p>$$
 W^{\mathrm T}\neq W^{-1}
@@ -314,7 +314,7 @@ $$</p>
 <p><strong>WARNING</strong> · 易错点
 “转置卷积”名称来自卷积线性算子的转置，不表示把卷积核矩阵简单做二维转置，也不表示一定能逆转原卷积。</p>
 </blockquote>
-<h2 id="section-13">7.6 转置卷积与其他上采样</h2>
+<h3 id="section-13">7.6 转置卷积与其他上采样</h3>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -342,11 +342,11 @@ $$</p>
 </tbody>
 </table></div>
 <p>转置卷积“通常用于上采样”，但并非语义分割唯一的上采样方式。</p>
-<h2 id="section-14">7.7 全卷积网络 FCN</h2>
-<h3 id="section-15">7.7.1 名称与核心思想</h3>
+<h3 id="section-14">7.7 全卷积网络 FCN</h3>
+<h4 id="section-15">7.7.1 名称与核心思想</h4>
 <p>FCN 的全称是 <strong>Fully Convolutional Network</strong>，应译为<strong>全卷积网络</strong>，不是“全连接卷积神经网络”。</p>
 <p>FCN 是使用深度网络进行语义分割的奠基性工作。它把分类 CNN 改造成可以接收图像并输出空间类别分数图的网络，实现端到端逐像素预测。</p>
-<h3 id="section-16">7.7.2 分类 CNN 为什么不能直接输出分割图</h3>
+<h4 id="section-16">7.7.2 分类 CNN 为什么不能直接输出分割图</h4>
 <p>传统分类 CNN 最后常使用全连接层或全局汇聚，把空间特征压成单个类别向量：</p>
 <p>$$
 H'\times W'\times D
@@ -359,7 +359,7 @@ $$</p>
 H'\times W'\times K,
 $$</p>
 <p>其中每个空间位置都有 $K$ 个类别分数。</p>
-<h3 id="section-17">7.7.3 全连接层、$1\times1$ 卷积与转置卷积的分工</h3>
+<h4 id="section-17">7.7.3 全连接层、$1\times1$ 卷积与转置卷积的分工</h4>
 <p>课件把几个步骤压缩在一句话中，准确关系如下：</p>
 <ol>
 <li>去掉固定长度分类输出；原始 FCN 可把分类网络的全连接层改写为卷积层。</li>
@@ -372,7 +372,7 @@ $$</p>
 <li><strong>转置卷积</strong>负责恢复空间分辨率。</li>
 </ul>
 <p>不能简单说“转置卷积替换了全连接层”。</p>
-<h2 id="section-18">7.8 FCN 架构流程</h2>
+<h3 id="section-18">7.8 FCN 架构流程</h3>
 <p>课件第三页给出的主流程可以整理为：</p>
 <pre><code class="language-text">输入图像
    ↓
@@ -396,10 +396,10 @@ H\times W\times K.
 $$</p>
 <p>课件网络图最后标出的 <code>21</code> 表示 21 个类别分数通道。在经典 PASCAL VOC 设置中，这通常对应 20 个前景类别加 1 个背景类别。</p>
 <p>推理时沿类别维取最大值，得到最终分割图；训练时则把预测分数与逐像素标注比较，并通过反向传播同时学习 CNN、$1\times1$ 卷积和上采样层的参数。</p>
-<h2 id="section-19">7.9 像素级训练目标</h2>
+<h3 id="section-19">7.9 像素级训练目标</h3>
 <p>对像素 $(i,j)$，先对 $K$ 个类别分数做 Softmax：</p>
-<h1 id="section-20">$$
-p_{ijk}</h1>
+<h2 id="section-20">$$
+p_{ijk}</h2>
 <p>\frac{e^{Z_{ijk}}}
 {\sum_{c=1}^{K}e^{Z_{ijc}}}.
 $$</p>
@@ -408,13 +408,13 @@ $$</p>
 \ell_{ij}=-\log p_{ij,y_{ij}}.
 $$</p>
 <p>整张图的损失通常对有效标注像素求平均：</p>
-<h1 id="section-21">$$
-\mathcal L</h1>
+<h2 id="section-21">$$
+\mathcal L</h2>
 <p>\frac{1}{|\Omega|}
 \sum_{(i,j)\in\Omega}\ell_{ij},
 $$</p>
 <p>其中 $\Omega$ 是参与训练的像素集合；无效标签或需要忽略的像素不计入损失。</p>
-<h2 id="section-22">7.10 分辨率与细节恢复</h2>
+<h3 id="section-22">7.10 分辨率与细节恢复</h3>
 <p>只对最深层特征一次性上采样，虽然语义强，但边界可能较粗，因为编码阶段已经丢失很多细节。</p>
 <p>FCN 的经典改进会融合浅层与深层信息：</p>
 <ul>
@@ -423,7 +423,7 @@ $$</p>
 <li>跳跃连接：把不同尺度的分数或特征融合后再上采样。</li>
 </ul>
 <p>这形成了 FCN-32s、FCN-16s、FCN-8s 等逐步细化的思路。数字表示最终预测相对输入的有效步幅；步幅越小，通常空间细节越好，但计算量也更大。</p>
-<h2 id="section-23">7.11 易错点</h2>
+<h3 id="section-23">7.11 易错点</h3>
 <ul>
 <li>语义分割对每个像素分类，但不区分同类的不同实例；实例分割才区分 <code>Dog 1</code>、<code>Dog 2</code>。</li>
 <li>普通卷积不一定下采样，输出尺寸由卷积核、步幅、padding 和膨胀率共同决定。</li>
@@ -435,13 +435,13 @@ $$</p>
 <li>上采样只恢复尺寸，不保证自动恢复全部边缘细节；融合浅层特征可以改善定位。</li>
 <li>分割输出通常包含背景类，因此课件图中的 21 通道可理解为 20 个目标类加背景类的经典设置。</li>
 </ul>
-<h2 id="section-24">相关知识</h2>
+<h3 id="section-24">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/notes/cs408-7b66c3b26ed2/">上一篇：目标检测</a> · <a href="/notes/cs408-b37e35e60de6/">下一篇：循环神经网络与 LSTM</a></li>
 <li><strong>关联专题</strong>：<a href="/notes/cs408-f43cdf74b38c/">卷积神经网络</a></li>
 </ul>
-<h2 id="section-25">7.12 本节复盘</h2>
+<h3 id="section-25">7.12 本节复盘</h3>
 <ul>
 <li>语义分割输出逐像素语义标签，同类实例共享标签；实例分割还要区分每个对象。</li>
 <li>CNN 下采样得到低分辨率语义特征，分割网络再通过上采样恢复像素级输出。</li>
@@ -467,6 +467,6 @@ $$</p>
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

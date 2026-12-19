@@ -1,6 +1,6 @@
-import { mkdir, readFile, readdir, rm, writeFile as writeFileOnce } from "node:fs/promises";
+import { mkdir, open, readFile, readdir, rm, writeFile as writeFileOnce } from "node:fs/promises";
 import path from "node:path";
-import { conceptTagsFor408, render408Markdown, set408ImagePreviews } from "./render-408.mjs";
+import { conceptTagsFor408, imageSizeAttributes, render408Markdown } from "./render-408.mjs";
 
 const root = process.cwd();
 const writeFile = async (...args) => {
@@ -18,7 +18,7 @@ const socialImageUrl = `${siteUrl}/assets/images/og.png`;
 const socialImageType = "image/png";
 const socialImageWidth = 1200;
 const socialImageHeight = 630;
-const assetVersion = "20261025a";
+const assetVersion = "20261220a";
 const lightThemeColor = "#f7f8fb";
 const darkThemeColor = "#0d1117";
 const githubUser = "jiayu-here";
@@ -169,25 +169,38 @@ const normalizeLastmod = (value, fallback = "2026-08-01") => {
   return fallback;
 };
 
-const loadNoteImageManifest = async () => {
-  const sourceDir = path.join(root, "assets/notes");
-  const previewDir = path.join(root, "assets/note-previews");
+const sitemapLastmod = (value) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return "";
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : "";
+};
+
+const loadNoteImageManifest = async (sourceFolder, previewFolder) => {
+  const sourceDir = path.join(root, sourceFolder);
   const sourceFiles = (await readdir(sourceDir)).filter((file) => /\.(?:png|svg)$/i.test(file));
-  const previewFiles = new Set(await readdir(previewDir).catch((error) => {
+  const previewFiles = new Set(previewFolder ? await readdir(path.join(root, previewFolder)).catch((error) => {
     if (error.code === "ENOENT") return [];
     throw error;
-  }));
+  }) : []);
 
   for (const file of sourceFiles) {
     const sourcePath = path.join(sourceDir, file);
-    const buffer = await readFile(sourcePath);
     let width = 0;
     let height = 0;
-    if (/\.png$/i.test(file) && buffer.length >= 24 && buffer.toString("ascii", 1, 4) === "PNG") {
-      width = buffer.readUInt32BE(16);
-      height = buffer.readUInt32BE(20);
-    } else if (/\.svg$/i.test(file)) {
-      const source = buffer.toString("utf8");
+    if (/\.png$/i.test(file)) {
+      const header = Buffer.alloc(24);
+      const imageFile = await open(sourcePath, "r");
+      try {
+        const { bytesRead } = await imageFile.read(header);
+        if (bytesRead === header.length && header.toString("hex", 0, 8) === "89504e470d0a1a0a" && header.toString("ascii", 12, 16) === "IHDR") {
+          width = header.readUInt32BE(16);
+          height = header.readUInt32BE(20);
+        }
+      } finally {
+        await imageFile.close();
+      }
+    } else {
+      const source = await readFile(sourcePath, "utf8");
       const widthMatch = source.match(/\bwidth=["']([\d.]+)(?:px)?["']/i);
       const heightMatch = source.match(/\bheight=["']([\d.]+)(?:px)?["']/i);
       const viewBoxMatch = source.match(/\bviewBox=["'][\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)["']/i);
@@ -196,10 +209,10 @@ const loadNoteImageManifest = async () => {
     }
 
     const previewName = file.replace(/\.png$/i, ".webp");
-    noteImageManifest.set(`/assets/notes/${file}`, {
+    noteImageManifest.set(`/${sourceFolder}/${file}`, {
       width: Math.round(width),
       height: Math.round(height),
-      preview: previewFiles.has(previewName) ? `/assets/note-previews/${previewName}` : ""
+      preview: previewFiles.has(previewName) ? `/${previewFolder}/${previewName}` : ""
     });
   }
 };
@@ -410,7 +423,7 @@ const renderNoteImage = ({ alt, src, locale, heading }) => {
       ? `Study-note illustration: ${heading || "related topic"}`
       : `学习笔记插图：${heading || "相关内容"}`
     : alt;
-  const dimensions = image?.width && image?.height ? ` width="${image.width}" height="${image.height}"` : "";
+  const dimensions = imageSizeAttributes(image);
   const img = `<img class="note-image" src="${escapeHtml(src)}" alt="${escapeHtml(contextualAlt)}"${dimensions} loading="lazy" decoding="async">`;
   const picture = image?.preview
     ? `<picture><source srcset="${escapeHtml(image.preview)}" type="image/webp">${img}</picture>`
@@ -1204,12 +1217,14 @@ const cardFor = (item, section, locale, prefix, noteHierarchy) => {
   const searchText = [item.meta.title, item.meta.description, item.meta.category, ...(item.meta.tags || []), ...conceptTags].join(" ");
   const categoryLabel = noteHierarchy ? `${noteHierarchy.course} · ${noteHierarchy.chapter}` : (item.meta.category || config.label);
   const headingTag = noteHierarchy ? "h5" : "h2";
+  const detailLabel = isEnglish ? "View details" : "查看详情";
+  const titleLang = item.meta.contentLanguage ? ` lang="${escapeHtml(item.meta.contentLanguage)}"` : "";
   return `<article class="content-card" data-content-card data-category="${escapeHtml(item.meta.category || (isEnglish ? "All" : "全部"))}" data-search="${escapeHtml(searchText.toLowerCase())}">
     <div class="card-topline"><span class="card-category">${escapeHtml(categoryLabel)}</span>${cardRecordMeta(item, locale)}</div>
-    <${headingTag}${item.meta.contentLanguage ? ` lang="${escapeHtml(item.meta.contentLanguage)}"` : ""}><a href="${href}">${escapeHtml(item.meta.title)}</a></${headingTag}>
+    <${headingTag}${titleLang}><a href="${href}">${escapeHtml(item.meta.title)}</a></${headingTag}>
     <p>${escapeHtml(item.meta.description)}</p>
     ${tagList(item.meta.tags || [], locale)}
-    <a class="text-link" href="${href}">${isEnglish ? "View details" : "查看详情"} <span aria-hidden="true">→</span></a>
+    <a class="text-link" href="${href}">${detailLabel}<span class="visually-hidden"${titleLang}>${isEnglish ? ": " : "："}${escapeHtml(item.meta.title)}</span> <span aria-hidden="true">→</span></a>
   </article>`;
 };
 
@@ -1368,7 +1383,9 @@ const buildIndex = async (section, items, locale) => {
 const buildDetail = async (section, item, index, items, catalog, locale) => {
   const config = localizedSections[locale][section];
   const isEnglish = locale === "en";
-  const rendered = item.meta.contentFormat === "obsidian408" ? render408Markdown(item.body, locale) : markdownToHtml(item.body, locale);
+  const rendered = item.meta.contentFormat === "obsidian408"
+    ? render408Markdown(item.body, locale, noteImageManifest)
+    : markdownToHtml(item.body, locale);
   const toc = rendered.headings.filter((heading) => heading.sourceLevel <= 2).map((heading) => `<a href="#${heading.id}">${escapeHtml(heading.text)}</a>`).join("");
   const recordDate = recordDateFor(item);
   const recordDateLabel = item.meta.updated
@@ -1391,16 +1408,20 @@ const buildDetail = async (section, item, index, items, catalog, locale) => {
       </div>` : "";
   const sourceAsset = item.meta.sourceAsset || "";
   const sourcePreview = item.meta.sourcePreview || "";
+  const canvasDimensions = imageSizeAttributes(noteImageManifest.get(sourcePreview));
   const sourceIsPdf = sourceAsset.endsWith(".pdf");
   const sourceIsImage = sourceAsset.endsWith(".png");
   const sourceControls = sourceAsset ? `<div class="button-row note-source-controls">
         <a class="button secondary-button" href="${escapeHtml(sourcePreview || sourceAsset)}" target="_blank" rel="noreferrer">${sourcePreview ? (isEnglish ? "View canvas diagram" : "查看画布图") : (isEnglish ? `View original ${sourceIsPdf ? "PDF" : sourceIsImage ? "image" : "canvas source"}` : `查看原始${sourceIsPdf ? " PDF" : sourceIsImage ? "图片" : "画布源文件"}`)}</a>
         <a class="button secondary-button" href="${escapeHtml(sourceAsset)}" download="${escapeHtml(item.meta.sourceName || "source")}">${isEnglish ? "Download original" : "下载原件"}</a>
       </div>` : "";
-  const canvasPreview = sourcePreview ? `<figure class="note-canvas-preview"><a class="note-image-link" href="${escapeHtml(sourcePreview)}" target="_blank" rel="noreferrer" aria-label="${isEnglish ? "Open full-size canvas diagram" : "打开画布大图"}"><img class="note-image" src="${escapeHtml(sourcePreview)}" alt="${isEnglish ? "Original network layer knowledge map, with Chinese labels" : "网络层原始知识框架画布"}" loading="lazy" decoding="async"></a><figcaption>${isEnglish ? "Open the diagram for a full-size view. The original canvas file is available above." : "点击图片查看大图；上方可下载原始画布文件。"}</figcaption></figure>` : "";
+  const canvasPreview = sourcePreview ? `<figure class="note-canvas-preview"><a class="note-image-link" href="${escapeHtml(sourcePreview)}" target="_blank" rel="noreferrer" aria-label="${isEnglish ? "Open full-size canvas diagram" : "打开画布大图"}"><img class="note-image" src="${escapeHtml(sourcePreview)}" alt="${isEnglish ? "Original network layer knowledge map, with Chinese labels" : "网络层原始知识框架画布"}"${canvasDimensions} loading="lazy" decoding="async"></a><figcaption>${isEnglish ? "Open the diagram for a full-size view. The original canvas file is available above." : "点击图片查看大图；上方可下载原始画布文件。"}</figcaption></figure>` : "";
   const languageNotice = item.meta.contentLanguage === "zh-CN" && isEnglish
     ? `<p class="note-language-notice">This note is currently available in Chinese. The original wording, formulas and diagrams are preserved to avoid an unverified technical translation.</p>`
     : "";
+  const backLink = item.meta.parentSlug
+    ? `<a class="back-link" href="../${escapeHtml(item.meta.parentSlug)}/">← ${isEnglish ? "Back to chapter index" : "返回章节索引"}</a>`
+    : `<a class="back-link" href="../index.html"${section === "notes" ? " data-notes-back-link" : ""}>← ${isEnglish ? `Back to ${config.label}` : `返回${config.label}`}</a>`;
   const previous = items[index - 1];
   const next = items[index + 1];
   const previousLabel = isEnglish ? (section === "articles" ? "Previous article" : "Previous item") : (section === "articles" ? "上一篇" : "上一项");
@@ -1411,7 +1432,7 @@ ${next ? `    <a class="article-pagination-next" rel="next" href="../${escapeHtm
   </nav>` : "";
   const content = `
     <article class="article-page">
-      <header class="article-header container"><a class="back-link" href="../index.html"${section === "notes" ? " data-notes-back-link" : ""}>← ${isEnglish ? `Back to ${config.label}` : `返回${config.label}`}</a><h1${item.meta.contentLanguage ? ` lang="${escapeHtml(item.meta.contentLanguage)}"` : ""}>${escapeHtml(item.meta.title)}</h1><p class="article-lead">${escapeHtml(item.meta.description)}</p><div class="article-meta">${recordMeta ? `<span class="record-meta">${recordMeta}</span>` : ""}<span>${isEnglish ? `${readingMinutes(item.body)} min read` : `约 ${readingMinutes(item.body)} 分钟阅读`}</span>${tagList(item.meta.tags || [], locale)}</div>${repository}${sourceControls}</header>
+      <header class="article-header container">${backLink}<h1${item.meta.contentLanguage ? ` lang="${escapeHtml(item.meta.contentLanguage)}"` : ""}>${escapeHtml(item.meta.title)}</h1><p class="article-lead">${escapeHtml(item.meta.description)}</p><div class="article-meta">${recordMeta ? `<span class="record-meta">${recordMeta}</span>` : ""}<span>${isEnglish ? `${readingMinutes(item.body)} min read` : `约 ${readingMinutes(item.body)} 分钟阅读`}</span>${tagList(item.meta.tags || [], locale)}</div>${repository}${sourceControls}</header>
       <div class="article-layout container"><details class="article-toc" open><summary>${isEnglish ? "On this page" : "本页目录"}</summary><nav aria-label="${isEnglish ? "On this page" : "本页目录"}"${item.meta.contentLanguage ? ` lang="${escapeHtml(item.meta.contentLanguage)}"` : ""}>${toc}</nav></details><div class="prose">${languageNotice}${canvasPreview}${item.meta.contentLanguage ? `<div lang="${escapeHtml(item.meta.contentLanguage)}">${rendered.html}</div>` : rendered.html}${pagination}</div></div>
 ${relatedContentFor(item, section, catalog, locale)}
     </article>`;
@@ -1662,9 +1683,9 @@ const staticSearchEntries = async (locale) => {
 };
 
 const build = async () => {
-  await loadNoteImageManifest();
-  const previewFiles408 = await readdir(path.join(root, "assets/408/previews")).catch(() => []);
-  set408ImagePreviews(previewFiles408.map((file) => `/assets/408/previews/${file}`));
+  await loadNoteImageManifest("assets/notes", "assets/note-previews");
+  await loadNoteImageManifest("assets/408/images", "assets/408/previews");
+  await loadNoteImageManifest("assets/408/diagrams");
   const authoredContent = await loadPairedContent();
   const authoredLogs = await loadPairedLogs();
   const publicRepositories = await fetchPublicRepositories();
@@ -1719,7 +1740,7 @@ const build = async () => {
         searchIndex.push(searchEntry);
         sitemapEntries.push({
           url: searchEntry.url.replace(/^\//, ""),
-          lastmod: normalizeLastmod(item.meta.updated || item.meta.date)
+          lastmod: sitemapLastmod(item.meta.updated || item.meta.date)
         });
       }
       sectionCounts[section] = items.length;
@@ -1733,7 +1754,7 @@ const build = async () => {
       searchIndex.push(searchEntryFor(item, "logs", logConfig.output, locale));
       sitemapEntries.push({
         url: `${localeConfig[locale].routeRoot}${logConfig.output}/${item.meta.slug}/`,
-        lastmod: normalizeLastmod(item.meta.updated || item.meta.date)
+        lastmod: sitemapLastmod(item.meta.updated || item.meta.date)
       });
     }
     await buildLabIndex(authoredLogs[locale], locale);
@@ -1778,7 +1799,7 @@ const build = async () => {
 
   const staticUrls = ["", "about/", "resume/", "projects/", "blog/", "notes/", "toolbox/", "resources/", "lab/", "contact/", "wechat/", "privacy/"];
   const englishStaticUrls = staticUrls.map((url) => `en/${url}`);
-  const sitemapByUrl = new Map([...staticUrls, ...englishStaticUrls].map((url) => [url, lastUpdated]));
+  const sitemapByUrl = new Map([...staticUrls, ...englishStaticUrls].map((url) => [url, ""]));
   for (const { sitemapEntries } of Object.values(localeBuilds)) {
     for (const entry of sitemapEntries) sitemapByUrl.set(entry.url, entry.lastmod);
   }
@@ -1800,7 +1821,8 @@ const build = async () => {
     const alternates = sitemapByUrl.has(chineseUrl) && sitemapByUrl.has(englishUrl)
       ? `<xhtml:link rel="alternate" hreflang="zh-CN" href="${siteUrl}/${chineseUrl}"/><xhtml:link rel="alternate" hreflang="en" href="${siteUrl}/${englishUrl}"/><xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/${chineseUrl}"/>`
       : "";
-    return `  <url><loc>${escapeXml(`${siteUrl}/${url}`)}</loc><lastmod>${escapeXml(lastmod)}</lastmod>${alternates}</url>`;
+    const modificationDate = lastmod ? `<lastmod>${escapeXml(lastmod)}</lastmod>` : "";
+    return `  <url><loc>${escapeXml(`${siteUrl}/${url}`)}</loc>${modificationDate}${alternates}</url>`;
   }).join("\n");
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapEntries}\n</urlset>\n`;
   await writeFile(path.join(root, "sitemap.xml"), sitemap);

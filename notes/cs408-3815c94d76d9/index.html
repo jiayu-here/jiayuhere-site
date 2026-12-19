@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-3815c94d76d9/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-3815c94d76d9/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -148,8 +148,8 @@ f(\boldsymbol{x})</a><a href="#section-20">6.9 使用层次</a><a href="#section
 \boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b=0.
 $$</p>
 <p>点 $\boldsymbol{x}$ 到超平面的几何距离为</p>
-<h1 id="section-2">$$
-r</h1>
+<h2 id="section-2">$$
+r</h2>
 <p>\frac{
 \left|\boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b\right|
 }{
@@ -179,7 +179,7 @@ $$</p>
 <li>落在间隔边界上的训练样本称为支持向量。</li>
 <li>间隔越大，分类边界对样本小扰动越不敏感。</li>
 </ul>
-<h2 id="section-3">6.2 硬间隔 SVM 原始问题</h2>
+<h3 id="section-3">6.2 硬间隔 SVM 原始问题</h3>
 <p>最大化</p>
 <p>$$
 \frac{2}{|\boldsymbol{w}|}
@@ -205,11 +205,11 @@ $$</p>
 <li>这是凸二次规划问题。</li>
 <li>硬间隔要求训练样本线性可分；若存在噪声或错分，需要软间隔等扩展。</li>
 </ul>
-<h2 id="section-4">6.3 拉格朗日对偶</h2>
-<h3 id="section-5">6.3.1 构造拉格朗日函数</h3>
+<h3 id="section-4">6.3 拉格朗日对偶</h3>
+<h4 id="section-5">6.3.1 构造拉格朗日函数</h4>
 <p>为每个约束引入拉格朗日乘子 $\alpha_i\geq0$：</p>
-<h1 id="section-6">$$
-L(\boldsymbol{w},b,\boldsymbol{\alpha})</h1>
+<h2 id="section-6">$$
+L(\boldsymbol{w},b,\boldsymbol{\alpha})</h2>
 <p>\frac{1}{2}|\boldsymbol{w}|^2
 +\sum_{i=1}^{m}
 \alpha_i
@@ -246,9 +246,9 @@ $$</p>
 \end{aligned}
 $$</p>
 <p>最终判别函数为</p>
-<h1 id="section-8">$$
+<h2 id="section-8">$$
 f(\boldsymbol{x})
-=\boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b</h1>
+=\boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b</h2>
 <p>\sum_{i=1}^{m}
 \alpha_i y_i
 \boldsymbol{x}_i^{\mathrm T}\boldsymbol{x}
@@ -258,7 +258,7 @@ $$</p>
 <p>$$
 \operatorname{sign}(f(\boldsymbol{x})).
 $$</p>
-<h2 id="section-9">6.4 KKT 条件与稀疏性</h2>
+<h3 id="section-9">6.4 KKT 条件与稀疏性</h3>
 <p>硬间隔问题的互补松弛条件为</p>
 <p>$$
 \alpha_i
@@ -298,7 +298,7 @@ $$</p>
 <ul>
 <li>为提高数值鲁棒性，通常对多个支持向量得到的 $b$ 取平均。</li>
 </ul>
-<h2 id="section-10">6.5 SMO 求解</h2>
+<h3 id="section-10">6.5 SMO 求解</h3>
 <p>序列最小最优化（SMO）反复执行：</p>
 <ol>
 <li>选择一对需要更新的变量 $\alpha_i,\alpha_j$。</li>
@@ -317,14 +317,14 @@ $$</p>
 <ul>
 <li>对偶约束使单独更新一个 $\alpha_i$ 通常无法保持等式成立，因此 SMO 每次至少联合更新两个变量。</li>
 </ul>
-<h2 id="section-11">6.6 特征空间映射</h2>
+<h3 id="section-11">6.6 特征空间映射</h3>
 <p>若原始空间中样本不能被线性超平面正确分开，可使用映射</p>
 <p>$$
 \phi:\mathcal X\rightarrow\mathcal H
 $$</p>
 <p>把输入映射到更高维特征空间，在该空间中构造线性分类器：</p>
-<h1 id="section-12">$$
-f(\boldsymbol{x})</h1>
+<h2 id="section-12">$$
+f(\boldsymbol{x})</h2>
 <p>\boldsymbol{w}^{\mathrm T}
 \phi(\boldsymbol{x})+b.
 $$</p>
@@ -349,10 +349,10 @@ $$</p>
 <ul>
 <li>高维特征空间可能维数极高甚至无限，显式构造 $\phi(\boldsymbol{x})$ 会带来巨大计算和存储开销。</li>
 </ul>
-<h2 id="section-13">6.7 核函数</h2>
+<h3 id="section-13">6.7 核函数</h3>
 <p>核技巧直接在原空间计算高维特征内积：</p>
-<h1 id="section-14">$$
-\kappa(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+<h2 id="section-14">$$
+\kappa(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\phi(\boldsymbol{x}_i)^\mathrm T
 \phi(\boldsymbol{x}_j).
 $$</p>
@@ -366,8 +366,8 @@ $$</p>
 $$</p>
 <p>无需显式求出 $\phi$。</p>
 <p>核化后的判别函数为</p>
-<h1 id="section-15">$$
-f(\boldsymbol{x})</h1>
+<h2 id="section-15">$$
+f(\boldsymbol{x})</h2>
 <p>\sum_{i=1}^{m}
 \alpha_i y_i
 \kappa(\boldsymbol{x}_i,\boldsymbol{x})
@@ -398,11 +398,11 @@ $$</p>
 <ul>
 <li>不同核函数对应不同特征空间与归纳偏好，核函数选择是 SVM 模型选择的关键。</li>
 </ul>
-<h2 id="section-17">6.8 支持向量回归</h2>
+<h3 id="section-17">6.8 支持向量回归</h3>
 <p>支持向量回归（SVR）允许预测与真实输出之间存在宽度为 $2\epsilon$ 的无损失间隔带。</p>
 <p>$\epsilon$-不敏感损失为</p>
-<h1 id="section-18">$$
-\ell_\epsilon(z)</h1>
+<h2 id="section-18">$$
+\ell_\epsilon(z)</h2>
 <p>\begin{cases}
 0,&amp;|z|\leq\epsilon,\
 |z|-\epsilon,&amp;|z|&gt;\epsilon.
@@ -452,8 +452,8 @@ y_i(\hat\alpha_i-\alpha_i)
 \end{aligned}
 $$</p>
 <p>预测函数为</p>
-<h1 id="section-19">$$
-f(\boldsymbol{x})</h1>
+<h2 id="section-19">$$
+f(\boldsymbol{x})</h2>
 <p>\sum_{i=1}^{m}
 (\hat\alpha_i-\alpha_i)
 \boldsymbol{x}_i^\mathrm T\boldsymbol{x}
@@ -463,14 +463,14 @@ $$</p>
 <li>核化 SVR 只需把内积替换为核函数。</li>
 <li>$C$ 控制模型平坦程度与带外误差的权衡；$\epsilon$ 控制无损失间隔带宽。</li>
 </ul>
-<h2 id="section-20">6.9 使用层次</h2>
+<h3 id="section-20">6.9 使用层次</h3>
 <p>源资料把 SVM 的使用概括为三个层次：</p>
 <ul>
 <li>入门：能够调用和实现常见 SVM 版本。</li>
 <li>进阶：理解并尝试选择、组合核函数。</li>
 <li>深入：根据具体问题设计目标函数、替代损失和约束。</li>
 </ul>
-<h2 id="section-21">6.10 易错点</h2>
+<h3 id="section-21">6.10 易错点</h3>
 <ul>
 <li>支持向量到分类超平面的单侧距离是 $1/|\boldsymbol{w}|$，两条间隔边界的总宽度才是 $2/|\boldsymbol{w}|$。</li>
 <li>最大化间隔等价于最小化 $\frac12|\boldsymbol{w}|^2$，不是最小化间隔本身。</li>
@@ -483,12 +483,12 @@ $$</p>
 <li>硬间隔 SVM 要求线性可分；现实数据通常还需软间隔参数 $C$。</li>
 <li>SVR 的 $2\epsilon$ 间隔带内损失为 $0$，带外损失为 $|z|-\epsilon$。</li>
 </ul>
-<h2 id="section-22">相关知识</h2>
+<h3 id="section-22">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/notes/cs408-5b39b66a185c/">上一篇：神经网络模型</a> · <a href="/notes/cs408-ad7ab8f32e2a/">下一篇：贝叶斯决策论</a></li>
 </ul>
-<h2 id="section-23">6.11 本节复盘</h2>
+<h3 id="section-23">6.11 本节复盘</h3>
 <ul>
 <li>硬间隔 SVM 的支持向量位于 $\boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b=\pm1$ 上，总间隔为 $2/|\boldsymbol{w}|$；软间隔支持向量还可位于间隔内或错误一侧。</li>
 <li>硬间隔原始问题最小化 $\frac12|\boldsymbol{w}|^2$，对偶问题只依赖样本内积。</li>
@@ -513,6 +513,6 @@ $$</p>
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

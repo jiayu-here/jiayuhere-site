@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-e503e71568f6/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-e503e71568f6/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -271,7 +271,7 @@
 <p>材料中的 2021 年例题采用“码元开始处无跳变为 1、有跳变为 0”的约定：先忽略每个码元中点必有的同步跳变，再逐一检查码元边界，题图可译为 <code>10111001</code>。若题目改用相反约定，则必须随题设改变映射。</p>
 <blockquote>
 <p><strong>FIGURE</strong> · 原 PDF 波形（第 4 页）
-<a class="note-image-link" href="/assets/408/images/41444c31e1bb.png" target="_blank" rel="noreferrer" aria-label="打开原图: Lecture 6：差分曼彻斯特波形（原 PDF 第4页）.png"><img class="note-image" src="/assets/408/images/41444c31e1bb.png" alt="Lecture 6：差分曼彻斯特波形（原 PDF 第4页）.png" loading="lazy" decoding="async"></a></p>
+<a class="note-image-link" href="/assets/408/images/41444c31e1bb.png" target="_blank" rel="noreferrer" aria-label="打开原图: Lecture 6：差分曼彻斯特波形（原 PDF 第4页）.png"><img class="note-image" src="/assets/408/images/41444c31e1bb.png" alt="Lecture 6：差分曼彻斯特波形（原 PDF 第4页）.png" width="1120" height="585" loading="lazy" decoding="async"></a></p>
 <p>图中虚线分隔码元，中点跳变用于同步，码元开始处的有无跳变才承载本题数据。该图采用“无跳变为 1、有跳变为 0”的约定，不应推广成所有标准唯一的位值约定。</p>
 </blockquote>
 <h3 id="section-8">2.2.6 AMI、伪三进制与扰码</h3>
@@ -383,7 +383,7 @@
 <p>基本二元 ASK/FSK/PSK 通常只用两种可区分状态，故一个码元只能表示 1 bit。信道噪声、衰落与接收机判决能力会限制可可靠区分的状态数。</p>
 <blockquote>
 <p><strong>FIGURE</strong> · 原 PDF 波形（第 4 页）
-<a class="note-image-link" href="/assets/408/images/1bcfe17336c2.png" target="_blank" rel="noreferrer" aria-label="打开原图: Lecture 6：ASK-FSK-PSK 波形（原 PDF 第4页）.png"><img class="note-image" src="/assets/408/images/1bcfe17336c2.png" alt="Lecture 6：ASK-FSK-PSK 波形（原 PDF 第4页）.png" loading="lazy" decoding="async"></a></p>
+<a class="note-image-link" href="/assets/408/images/1bcfe17336c2.png" target="_blank" rel="noreferrer" aria-label="打开原图: Lecture 6：ASK-FSK-PSK 波形（原 PDF 第4页）.png"><img class="note-image" src="/assets/408/images/1bcfe17336c2.png" alt="Lecture 6：ASK-FSK-PSK 波形（原 PDF 第4页）.png" width="1120" height="760" loading="lazy" decoding="async"></a></p>
 <p>原图用“调幅 AM、调频 FM、调相 PM”作简写；由于输入是离散的 <code>0/1</code> 码元、载波只在有限状态间切换，更精确的名称是二进制 ASK、FSK、PSK。图中重点是辨认究竟改变了振幅、频率还是相位。</p>
 </blockquote>
 <h2 id="section-12">2.4 混合调制与 QAM</h2>
@@ -402,7 +402,7 @@
 </ul>
 <blockquote>
 <p><strong>FIGURE</strong> · 原 PDF 16-QAM 星座图（第 7 页）
-<a class="note-image-link" href="/assets/408/images/ab0a819e534b.png" target="_blank" rel="noreferrer" aria-label="打开原图: Lecture 6：16-QAM 星座图（原 PDF 第7页）.png"><img class="note-image" src="/assets/408/images/ab0a819e534b.png" alt="Lecture 6：16-QAM 星座图（原 PDF 第7页）.png" loading="lazy" decoding="async"></a></p>
+<a class="note-image-link" href="/assets/408/images/ab0a819e534b.png" target="_blank" rel="noreferrer" aria-label="打开原图: Lecture 6：16-QAM 星座图（原 PDF 第7页）.png"><img class="note-image" src="/assets/408/images/ab0a819e534b.png" alt="Lecture 6：16-QAM 星座图（原 PDF 第7页）.png" width="1060" height="820" loading="lazy" decoding="async"></a></p>
 <p>这是 16 个星座点与 4 bit 标签的一种具体映射；红框是原资料的讲解标注，不是判决边界或星座定义的一部分。不同系统的旋转、缩放和标签排列可以不同，不能死记某一点必须对应哪组比特。计算信息量看点数 $M=16$，判断格雷映射则检查最近邻标签是否只差 1 bit。</p>
 </blockquote>
 <h2 id="section-14">2.5 模拟数据数字化：PCM</h2>
@@ -511,6 +511,6 @@
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

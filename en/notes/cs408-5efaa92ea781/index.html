@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-5efaa92ea781/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-5efaa92ea781/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -134,7 +134,7 @@
 </blockquote>
 <h2 id="section-1">22.1 广度优先遍历</h2>
 <h3 id="section-2">22.1.1 基本概念</h3>
-<h5 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E9%81%8D%E5%8E%86">#广度优先遍历</a> <a class="note-concept-tag" href="/en/notes/?tag=%23BFS">#BFS</a></h5>
+<h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E9%81%8D%E5%8E%86">#广度优先遍历</a> <a class="note-concept-tag" href="/en/notes/?tag=%23BFS">#BFS</a></h4>
 <blockquote>
 <p>描述：广度优先遍历（Breadth-First Search，BFS）从起始顶点 $v$ 出发，先依次访问 $v$ 的所有未访问邻接顶点，再依次访问这些邻接顶点的所有未访问邻接顶点，按“由近到远、逐层扩展”的方式直至不能继续。</p>
 </blockquote>
@@ -146,13 +146,13 @@ $$</p>
 <p>$$
 v\longrightarrow {w_1,w_2,\cdots,w_n}\longrightarrow \text{这些顶点的未访问邻接点}\longrightarrow\cdots
 $$</p>
-<h5 id="section-4"><strong>三个关键动作</strong>：</h5>
+<h4 id="section-4"><strong>三个关键动作</strong>：</h4>
 <ol>
 <li>找到当前顶点的所有邻接顶点。</li>
 <li>只处理尚未访问过的邻接顶点。</li>
 <li>使用一个<strong>辅助队列</strong>保存“已经发现但还没有展开邻接点”的顶点。</li>
 </ol>
-<h5 id="section-5"><strong>队列含义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BFS%E9%98%9F%E5%88%97">#BFS队列</a></h5>
+<h4 id="section-5"><strong>队列含义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BFS%E9%98%9F%E5%88%97">#BFS队列</a></h4>
 <ul>
 <li>顶点被首次访问时，立刻标记并入队。</li>
 <li>队头顶点出队后，扫描它的所有邻接点。</li>
@@ -214,18 +214,18 @@ $$</p>
 </tbody>
 </table></div>
 <h3 id="section-6">22.1.2 BFS 遍历序列是否唯一</h3>
-<h5 id="section-7"><strong>邻接矩阵</strong>：</h5>
+<h4 id="section-7"><strong>邻接矩阵</strong>：</h4>
 <p>在<strong>顶点编号顺序固定、起始顶点固定、按固定列序扫描邻接点</strong>的条件下，邻接矩阵确定，因此 BFS 访问序列唯一。若改变顶点编号或扫描顺序，序列仍可能改变。</p>
-<h5 id="section-8"><strong>邻接表</strong>：</h5>
+<h4 id="section-8"><strong>邻接表</strong>：</h4>
 <p>同一个图的邻接表表示通常不唯一：同一顶点边表中邻接点的链接次序可以不同。因此即使起点相同，BFS 访问序列也可能不同。</p>
-<h5 id="section-9"><strong>易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BFS%E5%BA%8F%E5%88%97">#BFS序列</a></h5>
+<h4 id="section-9"><strong>易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BFS%E5%BA%8F%E5%88%97">#BFS序列</a></h4>
 <ul>
 <li>图本身固定并不自动保证遍历序列唯一。</li>
 <li>题目若给邻接表，应严格按边表给出的次序访问。</li>
 <li>题目若只给图而未规定邻接点访问次序，多个合法遍历序列都可能成立。</li>
 </ul>
 <h3 id="section-10">22.1.3 性能分析</h3>
-<h5 id="section-11"><strong>空间复杂度</strong>：</h5>
+<h4 id="section-11"><strong>空间复杂度</strong>：</h4>
 <p>$$
 O(\lvert V\rvert)
 $$</p>
@@ -234,7 +234,7 @@ $$</p>
 <li>辅助队列最多可保存 $O(\lvert V\rvert)$ 个顶点。</li>
 <li>队列达到最大长度的典型情况是：当前访问顶点连接着大量尚未访问的顶点。</li>
 </ul>
-<h5 id="section-12"><strong>时间复杂度</strong>：</h5>
+<h4 id="section-12"><strong>时间复杂度</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -256,12 +256,12 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<p><a class="note-image-link" href="/assets/408/images/fc319b438b5d.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L22-存储复杂度对比.png"><img class="note-image" src="/assets/408/images/fc319b438b5d.png" alt="DS-L22-存储复杂度对比.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/fc319b438b5d.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L22-存储复杂度对比.png"><img class="note-image" src="/assets/408/images/fc319b438b5d.png" alt="DS-L22-存储复杂度对比.png" width="1233" height="560" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>无向邻接表实际会扫描 $2\lvert E\rvert$ 个边表结点，有向邻接表扫描 $\lvert E\rvert$ 个弧结点；二者在渐近复杂度中都写成 $O(\lvert V\rvert+\lvert E\rvert)$。图中右侧邻接表的链内次序只是其中一种合法排列。</p>
 </blockquote>
 <h3 id="section-13">22.1.4 算法实现</h3>
-<h5 id="section-14"><strong>从单一起点开始的 BFS</strong>：</h5>
+<h4 id="section-14"><strong>从单一起点开始的 BFS</strong>：</h4>
 <pre><code class="language-c">bool visited[MAX_VERTEX_NUM];
 
 void BFS(Graph G, int v) {
@@ -283,7 +283,7 @@ void BFS(Graph G, int v) {
     }
 }
 </code></pre>
-<h5 id="section-15"><strong>逐行理解</strong>：</h5>
+<h4 id="section-15"><strong>逐行理解</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -318,7 +318,7 @@ void BFS(Graph G, int v) {
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-16"><strong>代码易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BFS%E4%BB%A3%E7%A0%81">#BFS代码</a></h5>
+<h4 id="section-16"><strong>代码易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BFS%E4%BB%A3%E7%A0%81">#BFS代码</a></h4>
 <ul>
 <li>课件中 <code>TREUE</code> 是拼写错误，应为 <code>TRUE</code>。</li>
 <li><code>w &gt;= 0</code> 与前一讲 <code>FirstNeighbor</code> 返回 $-1$ 的约定匹配。</li>
@@ -327,7 +327,7 @@ void BFS(Graph G, int v) {
 <li>代码是沿用课件抽象 <code>Graph</code>、队列 <code>Q</code> 与邻接点接口的算法片段；调用 <code>BFS</code> 前须先初始化队列，<code>EnQueue/DeQueue</code> 的具体实现及容量失败处理也须由所用队列接口提供。</li>
 </ul>
 <h3 id="section-17">22.1.5 非连通图的处理</h3>
-<h5 id="section-18"><strong>遍历框架</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%9D%9E%E8%BF%9E%E9%80%9A%E5%9B%BEBFS">#非连通图BFS</a></h5>
+<h4 id="section-18"><strong>遍历框架</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%9D%9E%E8%BF%9E%E9%80%9A%E5%9B%BEBFS">#非连通图BFS</a></h4>
 <blockquote>
 <p>描述：先将所有顶点标记为未访问，再按顶点编号逐一检查。每遇到一个未访问顶点，就以它为起点执行一次 BFS。</p>
 </blockquote>
@@ -345,7 +345,7 @@ void BFS(Graph G, int v) {
     }
 }
 </code></pre>
-<h5 id="section-19"><strong>连通分量结论</strong>：</h5>
+<h4 id="section-19"><strong>连通分量结论</strong>：</h4>
 <ul>
 <li>对<strong>无向图</strong>，外层循环中实际调用 <code>BFS</code> 的次数等于图的连通分量个数。</li>
 <li>因而可用 BFS 确定无向图的连通分量。</li>
@@ -353,7 +353,7 @@ void BFS(Graph G, int v) {
 <li>对有向图，调用次数取决于起点及弧方向，不能直接等同于强连通分量个数。</li>
 </ul>
 <h3 id="section-20">22.1.6 广度优先生成树</h3>
-<h5 id="section-21"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E7%94%9F%E6%88%90%E6%A0%91">#广度优先生成树</a></h5>
+<h4 id="section-21"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E7%94%9F%E6%88%90%E6%A0%91">#广度优先生成树</a></h4>
 <blockquote>
 <p>描述：在 BFS 过程中，每当首次访问一个新顶点 $w$ 时，把“发现 $w$ 的顶点”记为其双亲，并把对应边记为树边。</p>
 </blockquote>
@@ -364,18 +364,18 @@ void BFS(Graph G, int v) {
 <li>BFS 生成树体现起点到各顶点的“最少边数层次”。</li>
 <li>在无权图中，BFS 首次到达一个可达顶点所处的层数，等于从起点到它的最短路径边数；双亲链给出其中一条最短路径，但最短路径本身可能不唯一。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/71451526c0e6.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L22-BFS生成树对比.png"><img class="note-image" src="/assets/408/images/71451526c0e6.png" alt="DS-L22-BFS生成树对比.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/71451526c0e6.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L22-BFS生成树对比.png"><img class="note-image" src="/assets/408/images/71451526c0e6.png" alt="DS-L22-BFS生成树对比.png" width="1148" height="648" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>两张图从同一顶点 $2$ 出发，但顶点 $6$ 的邻接点次序不同，导致 $3$、$7$ 的发现先后和最终 BFS 树不同；各顶点的层次仍保持最短路层次。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/cb62e0d660c8.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L22-BFS生成森林.png"><img class="note-image" src="/assets/408/images/cb62e0d660c8.png" alt="DS-L22-BFS生成森林.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/cb62e0d660c8.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L22-BFS生成森林.png"><img class="note-image" src="/assets/408/images/cb62e0d660c8.png" alt="DS-L22-BFS生成森林.png" width="1237" height="520" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>非连通无向图需由外层循环重新选择起点，每个连通分量产生一棵树，合起来是生成森林。</p>
 </blockquote>
 <hr>
 <h2 id="section-22">22.2 深度优先遍历</h2>
 <h3 id="section-23">22.2.1 基本概念</h3>
-<h5 id="section-24"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E9%81%8D%E5%8E%86">#深度优先遍历</a> <a class="note-concept-tag" href="/en/notes/?tag=%23DFS">#DFS</a></h5>
+<h4 id="section-24"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E9%81%8D%E5%8E%86">#深度优先遍历</a> <a class="note-concept-tag" href="/en/notes/?tag=%23DFS">#DFS</a></h4>
 <blockquote>
 <p>描述：深度优先遍历（Depth-First Search，DFS）从起始顶点出发，在当前顶点的未访问邻接点中任选一个继续访问；只要还能向下，就持续深入。当当前顶点没有未访问邻接点时，回退到最近一个仍有未访问邻接点的顶点，继续搜索。</p>
 </blockquote>
@@ -383,7 +383,7 @@ void BFS(Graph G, int v) {
 <p>$$
 \text{访问一个顶点}\rightarrow\text{选择一个未访问邻接点}\rightarrow\text{递归深入}\rightarrow\text{无法深入时回溯}
 $$</p>
-<h5 id="section-25"><strong>直观理解</strong>：</h5>
+<h4 id="section-25"><strong>直观理解</strong>：</h4>
 <ul>
 <li>BFS 是“先横向、后纵向”，按层扩展。</li>
 <li>DFS 是“先纵向、后回退”，沿一条路尽可能走到底。</li>
@@ -394,7 +394,7 @@ $$</p>
 当当前顶点没有未访问邻接点时，DFS 返回到递归调用者，并从调用者上次暂停的位置继续扫描“下一个邻接点”，而不是重新从整张图任意选点。只有当前连通/可达部分结束后，外层循环才选择新的起点。</p>
 </blockquote>
 <h3 id="section-26">22.2.2 性能分析</h3>
-<h5 id="section-27"><strong>空间复杂度</strong>：</h5>
+<h4 id="section-27"><strong>空间复杂度</strong>：</h4>
 <p>$$
 O(\lvert V\rvert)
 $$</p>
@@ -402,7 +402,7 @@ $$</p>
 <li><code>visited[]</code> 占用 $O(\lvert V\rvert)$。</li>
 <li>递归最深时，递归工作栈最多保存 $\lvert V\rvert$ 个顶点。</li>
 </ul>
-<h5 id="section-28"><strong>时间复杂度</strong>：</h5>
+<h4 id="section-28"><strong>时间复杂度</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -445,14 +445,14 @@ void DFS(Graph G, int v) {
     }
 }
 </code></pre>
-<h5 id="section-30"><strong>递归过程</strong>：</h5>
+<h4 id="section-30"><strong>递归过程</strong>：</h4>
 <ol>
 <li>访问当前顶点 $v$，立即做已访问标记。</li>
 <li>按既定顺序扫描 $v$ 的邻接点。</li>
 <li>若发现未访问顶点 $w$，递归执行 <code>DFS(G, w)</code>。</li>
 <li>当 $w$ 的分支遍历结束后，函数自动返回到 $v$，继续枚举 $v$ 的下一个邻接点。</li>
 </ol>
-<h5 id="section-31"><strong>代码易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23DFS%E4%BB%A3%E7%A0%81">#DFS代码</a></h5>
+<h4 id="section-31"><strong>代码易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23DFS%E4%BB%A3%E7%A0%81">#DFS代码</a></h4>
 <ul>
 <li>课件中 <code>NextNeighor</code> 少写了 <code>b</code>，应为 <code>NextNeighbor</code>。</li>
 <li>条件应使用 <code>w &gt;= 0</code>，因为合法顶点编号可以为 $0$；写成 <code>w &gt; 0</code> 会漏掉 $0$ 号顶点。</li>
@@ -472,14 +472,14 @@ void DFS(Graph G, int v) {
     }
 }
 </code></pre>
-<h5 id="section-33"><strong>调用次数</strong>：</h5>
+<h4 id="section-33"><strong>调用次数</strong>：</h4>
 <ul>
 <li>对无向图，外层遍历从未访问顶点启动 <code>DFS</code> 的次数等于连通分量数；不要与递归函数的总调用次数混淆，后者通常对每个首次发现的顶点调用一次。</li>
 <li>对连通无向图，外层只需启动 $1$ 次 DFS。</li>
 <li>对有向图，外层启动次数要具体分析；若指定起始顶点能沿弧到达其他所有顶点，则外层只需启动 $1$ 次。</li>
 </ul>
 <h3 id="section-34">22.2.5 深度优先生成树</h3>
-<h5 id="section-35"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E7%94%9F%E6%88%90%E6%A0%91">#深度优先生成树</a></h5>
+<h4 id="section-35"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E7%94%9F%E6%88%90%E6%A0%91">#深度优先生成树</a></h4>
 <blockquote>
 <p>描述：DFS 中每次递归访问一个未访问邻接点时，把触发递归的边记为树边。</p>
 </blockquote>
@@ -490,7 +490,7 @@ void DFS(Graph G, int v) {
 <li>在顶点编号、起点（或外层起点次序）及邻接点扫描顺序都固定时，邻接矩阵对应的遍历序列和搜索树唯一。</li>
 <li>邻接表的边表顺序不唯一时，遍历序列和生成树也不唯一。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/1e422155437e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L22-DFS回溯森林.png"><img class="note-image" src="/assets/408/images/1e422155437e.png" alt="DS-L22-DFS回溯森林.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/1e422155437e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L22-DFS回溯森林.png"><img class="note-image" src="/assets/408/images/1e422155437e.png" alt="DS-L22-DFS回溯森林.png" width="1047" height="596" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图中先从顶点 $2$ 深入其可达部分，回溯完成后，外层循环再从未访问的顶点 $3$ 启动 DFS；红、绿、蓝箭头表示不同递归分支的树边。</p>
 </blockquote>
@@ -547,7 +547,7 @@ void DFS(Graph G, int v) {
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-37"><strong>共同点</strong>：</h5>
+<h3 id="section-37"><strong>共同点</strong>：</h3>
 <ul>
 <li>都须记录已发现/访问状态以避免重复处理；本讲示例用 <code>visited[]</code>，也可以在图结构中保存等价标记。</li>
 <li>都要通过外层循环覆盖非连通图。</li>
@@ -564,27 +564,27 @@ void DFS(Graph G, int v) {
 </ul>
 <h2 id="section-39">22.4 题型与复盘</h2>
 <h3 id="section-40">22.4.1 常见题型</h3>
-<h5 id="section-41"><strong>题型一：写出 BFS / DFS 序列</strong></h5>
+<h4 id="section-41"><strong>题型一：写出 BFS / DFS 序列</strong></h4>
 <ul>
 <li>先写清起始顶点和邻接点访问顺序。</li>
 <li>BFS 用队列模拟：入队时访问，出队时展开邻接点。</li>
 <li>DFS 按递归路径模拟：先深入，走不通后回溯。</li>
 <li>遇到尚未访问的顶点，完成当前可达部分后按外层约定从下一个未访问顶点重新开始；无向图中每个这样的可达部分恰是一个连通分量，有向图中不能这样等同。</li>
 </ul>
-<h5 id="section-42"><strong>题型二：画生成树</strong></h5>
+<h4 id="section-42"><strong>题型二：画生成树</strong></h4>
 <ul>
 <li>首次发现一个顶点时使用的边为树边。</li>
 <li>BFS 树按层次展开；DFS 树通常呈现较长的深入分支。</li>
 <li>含 $n$ 个顶点、$c$ 个连通分量的无向图，生成森林有 $n-c$ 条树边；连通时 $c=1$，即 $n-1$ 条。</li>
 <li>有向图先判断从根的可达范围，不要直接套用无向图“生成树”结论。</li>
 </ul>
-<h5 id="section-43"><strong>题型三：复杂度判断</strong></h5>
+<h4 id="section-43"><strong>题型三：复杂度判断</strong></h4>
 <ul>
 <li>邻接矩阵：不管实际边数多少，每次都扫描一行，所以是 $O(\lvert V\rvert^2)$。</li>
 <li>邻接表：顶点和边各处理一次，所以是 $O(\lvert V\rvert+\lvert E\rvert)$。</li>
 <li>BFS 队列与 DFS 递归栈的辅助空间均为 $O(\lvert V\rvert)$。</li>
 </ul>
-<h5 id="section-44"><strong>题型四：连通分量</strong></h5>
+<h4 id="section-44"><strong>题型四：连通分量</strong></h4>
 <ul>
 <li>无向图中，外层循环每新启动一次 BFS/DFS，就发现一个新的连通分量。</li>
 <li>不能把有向图中的调用次数直接当作强连通分量数。</li>
@@ -655,6 +655,6 @@ void DFS(Graph G, int v) {
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-2f3d569a9394/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-2f3d569a9394/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -207,8 +207,8 @@ y\in{0,1}.
 $$</p>
 <h3 id="section-9">1.3.2 训练集</h3>
 <p>包含 $m$ 个样本的训练集：</p>
-<h1 id="section-10">$$
-\mathcal D</h1>
+<h2 id="section-10">$$
+\mathcal D</h2>
 <p>\left{
 (\boldsymbol{x}^{(1)},y^{(1)}),
 (\boldsymbol{x}^{(2)},y^{(2)}),
@@ -238,8 +238,8 @@ y^{(1)} &amp; y^{(2)} &amp; \cdots &amp; y^{(m)}
 \end{bmatrix}
 \in\mathbb R^{1\times m}.
 $$</p>
-<h2 id="section-11">1.4 逻辑回归</h2>
-<h3 id="section-12">1.4.1 从线性输出到概率</h3>
+<h3 id="section-11">1.4 逻辑回归</h3>
+<h4 id="section-12">1.4.1 从线性输出到概率</h4>
 <p>若直接使用线性模型：</p>
 <p>$$
 z=\boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b,
@@ -250,9 +250,9 @@ $$</p>
 \sigma(z)=\frac{1}{1+e^{-z}},
 $$</p>
 <p>得到：</p>
-<h1 id="section-13">$$
-\hat y</h1>
-<h1 id="section-14">a</h1>
+<h2 id="section-13">$$
+\hat y</h2>
+<h2 id="section-14">a</h2>
 <p>\sigma(\boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b)
 \approx
 P(y=1\mid\boldsymbol{x}).
@@ -274,16 +274,16 @@ $$</p>
 \end{cases}
 $$</p>
 <p>阈值不一定固定为 $0.5$；类别不平衡或错分代价不同的任务可根据验证集调整。</p>
-<h2 id="section-16">1.5 逻辑回归损失与代价函数</h2>
-<h3 id="section-17">1.5.1 为什么不直接使用平方误差</h3>
+<h3 id="section-16">1.5 逻辑回归损失与代价函数</h3>
+<h4 id="section-17">1.5.1 为什么不直接使用平方误差</h4>
 <p>平方误差可写为：</p>
 <p>$$
 L_{\mathrm{MSE}}(a,y)=\frac{1}{2}(a-y)^2.
 $$</p>
 <p>对“线性输出经过 Sigmoid”的逻辑回归，平方误差关于参数通常不是理想的凸目标，梯度还可能在 Sigmoid 饱和区变小。二元交叉熵与 Bernoulli 最大似然对应，具有更合适的优化性质。</p>
-<h3 id="section-18">1.5.2 单样本二元交叉熵</h3>
-<h1 id="section-19">$$
-L(a,y)</h1>
+<h4 id="section-18">1.5.2 单样本二元交叉熵</h4>
+<h2 id="section-19">$$
+L(a,y)</h2>
 <p>-\left[
 y\log a+(1-y)\log(1-a)
 \right].
@@ -303,15 +303,15 @@ $$</p>
 </ul>
 <h3 id="section-20">1.5.3 全训练集代价函数</h3>
 <p>对 $m$ 个样本取平均：</p>
-<h1 id="section-21">$$
-J(\boldsymbol{w},b)</h1>
+<h2 id="section-21">$$
+J(\boldsymbol{w},b)</h2>
 <p>\frac{1}{m}
 \sum_{i=1}^{m}
 L(a^{(i)},y^{(i)}),
 $$</p>
 <p>即：</p>
-<h1 id="section-22">$$
-J(\boldsymbol{w},b)</h1>
+<h2 id="section-22">$$
+J(\boldsymbol{w},b)</h2>
 <p>-\frac{1}{m}
 \sum_{i=1}^{m}
 \left[
@@ -320,20 +320,20 @@ y^{(i)}\log a^{(i)}
 \right].
 $$</p>
 <p>对线性逻辑回归，该目标关于 $\boldsymbol{w},b$ 是凸函数；但多层神经网络的损失通常不是凸函数。</p>
-<h2 id="section-23">1.6 梯度下降</h2>
-<h3 id="section-24">1.6.1 更新规则</h3>
+<h3 id="section-23">1.6 梯度下降</h3>
+<h4 id="section-24">1.6.1 更新规则</h4>
 <p>从初始参数出发，沿目标函数下降最快的负梯度方向迭代：</p>
-<h2 id="section-25">$$
+<h3 id="section-25">$$
 \boldsymbol{w}
 \leftarrow
-\boldsymbol{w}</h2>
+\boldsymbol{w}</h3>
 <p>\alpha
 \frac{\partial J}{\partial\boldsymbol{w}},
 $$</p>
-<h2 id="section-26">$$
+<h3 id="section-26">$$
 b
 \leftarrow
-b</h2>
+b</h3>
 <p>\alpha
 \frac{\partial J}{\partial b}.
 $$</p>
@@ -343,14 +343,14 @@ $$</p>
 <li>对凸目标，合适条件下可收敛到全局最优；对非凸深度网络，一般只能寻求良好驻点。</li>
 <li>求多变量函数时应使用偏导符号 $\partial$，不是普通导数符号 $d$。</li>
 </ul>
-<h3 id="section-27">1.6.2 一维直观解释</h3>
+<h4 id="section-27">1.6.2 一维直观解释</h4>
 <p>若当前位置导数为正，则：</p>
 <p>$$
 w\leftarrow w-\alpha J'(w)
 $$</p>
 <p>会使 $w$ 减小；若导数为负，更新会使 $w$ 增大。因此在凸碗形曲线上，从左右两侧都会朝最低点移动。</p>
-<h2 id="section-28">1.7 计算图与反向传播</h2>
-<h3 id="section-29">1.7.1 前向计算</h3>
+<h3 id="section-28">1.7 计算图与反向传播</h3>
+<h4 id="section-29">1.7.1 前向计算</h4>
 <p>对函数：</p>
 <p>$$
 J(a,b,c)=3(a+bc),
@@ -381,37 +381,37 @@ v=11,
 \qquad
 J=33.
 $$</p>
-<h3 id="section-30">1.7.2 反向求导</h3>
+<h4 id="section-30">1.7.2 反向求导</h4>
 <p>从输出向输入应用链式法则：</p>
 <p>$$
 \frac{\partial J}{\partial v}=3,
 $$</p>
-<h1 id="section-31">$$
-\frac{\partial J}{\partial a}</h1>
+<h2 id="section-31">$$
+\frac{\partial J}{\partial a}</h2>
 <p>\frac{\partial J}{\partial v}
 \frac{\partial v}{\partial a}
 =3,
 $$</p>
-<h1 id="section-32">$$
-\frac{\partial J}{\partial u}</h1>
+<h2 id="section-32">$$
+\frac{\partial J}{\partial u}</h2>
 <p>\frac{\partial J}{\partial v}
 \frac{\partial v}{\partial u}
 =3,
 $$</p>
-<h1 id="section-33">$$
-\frac{\partial J}{\partial b}</h1>
+<h2 id="section-33">$$
+\frac{\partial J}{\partial b}</h2>
 <p>\frac{\partial J}{\partial u}
 \frac{\partial u}{\partial b}
 =3c=6,
 $$</p>
-<h1 id="section-34">$$
-\frac{\partial J}{\partial c}</h1>
+<h2 id="section-34">$$
+\frac{\partial J}{\partial c}</h2>
 <p>\frac{\partial J}{\partial u}
 \frac{\partial u}{\partial c}
 =3b=9.
 $$</p>
 <p>计算图把复杂函数拆成局部运算；前向传播保存中间结果，反向传播把上游梯度与局部导数相乘。</p>
-<h2 id="section-35">1.8 逻辑回归的计算图</h2>
+<h3 id="section-35">1.8 逻辑回归的计算图</h3>
 <p>单个样本的前向链：</p>
 <p>$$
 z=\boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b,
@@ -419,47 +419,47 @@ $$</p>
 <p>$$
 a=\sigma(z),
 $$</p>
-<h1 id="section-36">$$
-L(a,y)</h1>
+<h2 id="section-36">$$
+L(a,y)</h2>
 <p>-\left[y\log a+(1-y)\log(1-a)\right].
 $$</p>
 <p>计算图可概括为：</p>
 <pre><code class="language-text">x,w,b -&gt; z=w^T x+b -&gt; a=sigmoid(z) -&gt; L(a,y)
 </code></pre>
 <p>二元交叉熵与 Sigmoid 组合后，有简洁结果：</p>
-<h1 id="section-37">$$
-dz</h1>
+<h2 id="section-37">$$
+dz</h2>
 <p>\frac{\partial L}{\partial z}
 =a-y.
 $$</p>
 <p>因此：</p>
-<h1 id="section-38">$$
-d\boldsymbol{w}</h1>
-<h1 id="section-39">\frac{\partial L}{\partial\boldsymbol{w}}</h1>
+<h2 id="section-38">$$
+d\boldsymbol{w}</h2>
+<h2 id="section-39">\frac{\partial L}{\partial\boldsymbol{w}}</h2>
 <p>\boldsymbol{x},dz,
 $$</p>
-<h1 id="section-40">$$
-db</h1>
+<h2 id="section-40">$$
+db</h2>
 <p>\frac{\partial L}{\partial b}
 =dz.
 $$</p>
-<h2 id="section-41">1.9 $m$ 个样本的梯度</h2>
+<h3 id="section-41">1.9 $m$ 个样本的梯度</h3>
 <p>因为总代价是样本损失的平均：</p>
-<h1 id="section-42">$$
-J(\boldsymbol{w},b)</h1>
+<h2 id="section-42">$$
+J(\boldsymbol{w},b)</h2>
 <p>\frac{1}{m}
 \sum_{i=1}^{m}
 L(a^{(i)},y^{(i)}),
 $$</p>
 <p>所以梯度也是各样本梯度的平均：</p>
-<h1 id="section-43">$$
-\frac{\partial J}{\partial\boldsymbol{w}}</h1>
+<h2 id="section-43">$$
+\frac{\partial J}{\partial\boldsymbol{w}}</h2>
 <p>\frac{1}{m}
 \sum_{i=1}^{m}
 \frac{\partial L^{(i)}}{\partial\boldsymbol{w}},
 $$</p>
-<h1 id="section-44">$$
-\frac{\partial J}{\partial b}</h1>
+<h2 id="section-44">$$
+\frac{\partial J}{\partial b}</h2>
 <p>\frac{1}{m}
 \sum_{i=1}^{m}
 \frac{\partial L^{(i)}}{\partial b}.
@@ -483,12 +483,12 @@ dw /= m
 db /= m
 </code></pre>
 <p>这能表达算法，但 Python 显式循环在大数据上效率较低。</p>
-<h2 id="section-45">1.10 向量化</h2>
-<h3 id="section-46">1.10.1 基本思想</h3>
+<h3 id="section-45">1.10 向量化</h3>
+<h4 id="section-46">1.10.1 基本思想</h4>
 <p>向量化把同类标量运算组合为数组运算，让底层高效数值库一次处理许多元素。</p>
 <p>例如，对向量：</p>
-<h1 id="section-47">$$
-\boldsymbol{v}</h1>
+<h2 id="section-47">$$
+\boldsymbol{v}</h2>
 <p>\begin{bmatrix}
 v_1\
 v_2\
@@ -500,8 +500,8 @@ $$</p>
 <pre><code class="language-python">u = np.exp(v)
 </code></pre>
 <p>这等价于：</p>
-<h1 id="section-48">$$
-\boldsymbol{u}</h1>
+<h2 id="section-48">$$
+\boldsymbol{u}</h2>
 <p>\begin{bmatrix}
 e^{v_1}\
 e^{v_2}\
@@ -512,11 +512,11 @@ $$</p>
 <p>向量化主要消除对样本和特征的低效 Python 循环；训练轮次、批次等高层循环仍然可能存在。</p>
 <h3 id="section-49">1.10.2 前向传播向量化</h3>
 <p>对所有样本：</p>
-<h1 id="section-50">$$
-Z</h1>
-<h1 id="section-51">\begin{bmatrix}
+<h2 id="section-50">$$
+Z</h2>
+<h2 id="section-51">\begin{bmatrix}
 z^{(1)} &amp; z^{(2)} &amp; \cdots &amp; z^{(m)}
-\end{bmatrix}</h1>
+\end{bmatrix}</h2>
 <p>\boldsymbol{w}^{\mathrm T}X+b.
 $$</p>
 <p>形状：</p>
@@ -560,14 +560,14 @@ A = sigmoid(Z)
 dZ=A-Y.
 $$</p>
 <p>权重梯度：</p>
-<h1 id="section-53">$$
-d\boldsymbol{w}</h1>
+<h2 id="section-53">$$
+d\boldsymbol{w}</h2>
 <p>\frac{1}{m}X(dZ)^{\mathrm T}
 \in\mathbb R^{n_x\times1}.
 $$</p>
 <p>偏置梯度：</p>
-<h1 id="section-54">$$
-db</h1>
+<h2 id="section-54">$$
+db</h2>
 <p>\frac{1}{m}
 \sum_{i=1}^{m}dZ^{(i)}.
 $$</p>
@@ -581,7 +581,7 @@ db = np.sum(dZ) / m
 <li>源课件的 <code>np.zeros((n-x),1)</code> 也是排版错误；正确形状为 <code>np.zeros((n_x, 1))</code>。</li>
 <li>$A$、$Y$ 应包含 $m$ 个样本，不是 $n$ 个样本。</li>
 </ul>
-<h2 id="section-55">1.11 一次完整的向量化更新</h2>
+<h3 id="section-55">1.11 一次完整的向量化更新</h3>
 <pre><code class="language-python">import numpy as np
 
 
@@ -626,7 +626,7 @@ w:(n_x,1),
 b:\text{scalar}.
 $$</p>
 <p>输出的 <code>dw</code> 与 <code>w</code> 同形，<code>db</code> 为标量，更新才能正确进行。</p>
-<h2 id="section-56">1.12 易错点</h2>
+<h3 id="section-56">1.12 易错点</h3>
 <ul>
 <li>样本上标 $(i)$ 是样本编号；训练集应为 $(\boldsymbol{x}^{(i)},y^{(i)})$ 配对。</li>
 <li>$X$ 按列存样本时形状是 $(n_x,m)$，$Y$ 是 $(1,m)$。</li>
@@ -641,13 +641,13 @@ $$</p>
 <li>偏置梯度使用 <code>np.sum(dZ)/m</code>，不是 <code>np.sin(dZ)</code>。</li>
 <li>NumPy 的标量 $b$ 会广播到 $(1,m)$；广播方便，但仍应主动核对形状，避免静默错误。</li>
 </ul>
-<h2 id="section-57">相关知识</h2>
+<h3 id="section-57">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/notes/cs408-937337386c65/">上一篇：PyTorch 总结</a> · <a href="/notes/cs408-b1364442cb67/">下一篇：神经网络与后向传播</a></li>
 <li><strong>关联专题</strong>：<a href="/notes/cs408-52d40cc31415/">线性模型与逻辑回归</a></li>
 </ul>
-<h2 id="section-58">1.13 本节复盘</h2>
+<h3 id="section-58">1.13 本节复盘</h3>
 <ul>
 <li>全连接网络处理一般向量特征，CNN 擅长空间数据，RNN 及其门控变体适合序列数据。</li>
 <li>深度学习的性能上限通常随有效数据、模型容量和算力提高，但三者必须合理匹配。</li>
@@ -674,6 +674,6 @@ $$</p>
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

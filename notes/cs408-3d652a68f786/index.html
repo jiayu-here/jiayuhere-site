@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-3d652a68f786/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-3d652a68f786/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -344,8 +344,8 @@ $$</p>
 <p>核心方法是“样本加权、按比例分配”。</p>
 <h3 id="section-14">4.8.1 选择划分属性</h3>
 <p>对属性 $a$，令 $\tilde D$ 表示在 $a$ 上没有缺失值的样本集合。若样本权重为 $w_{\boldsymbol{x}}$，定义无缺失样本所占权重比例</p>
-<h1 id="section-15">$$
-\rho</h1>
+<h2 id="section-15">$$
+\rho</h2>
 <p>\frac{
 \sum_{\boldsymbol{x}\in\tilde D}w_{\boldsymbol{x}}
 }{
@@ -406,8 +406,8 @@ $$</p>
 <p>因此仍选择“纹理”。</p>
 <h3 id="section-16">4.8.2 把缺失样本分给各分支</h3>
 <p>若 $\tilde D^v$ 是在属性 $a$ 上无缺失且取值为 $a^v$ 的样本，定义该分支的权重比例</p>
-<h1 id="section-17">$$
-\tilde r_v</h1>
+<h2 id="section-17">$$
+\tilde r_v</h2>
 <p>\frac{
 \sum_{\boldsymbol{x}\in\tilde D^v}w_{\boldsymbol{x}}
 }{
@@ -424,7 +424,7 @@ $$</p>
 \frac{5}{15},\qquad
 \frac{3}{15}.
 $$</p>
-<h2 id="section-18">4.9 易错点</h2>
+<h3 id="section-18">4.9 易错点</h3>
 <ul>
 <li>结点样本无法继续划分时，通常标记为多数类叶结点，不是随意选择类别。</li>
 <li>信息增益是“父结点熵减去子结点熵的加权和”，不能漏掉权重 $|D^v|/|D|$。</li>
@@ -435,12 +435,12 @@ $$</p>
 <li>缺失属性的样本不是简单复制到所有分支；它进入所有分支时必须按分支概率重新分配权重。</li>
 <li>缺失值示例的 $0.109$ 与 $0.252$ 来自不同计算条件：前者是完整的初始信息增益示例，后者是按无缺失比例修正后的缺失值示例，不能混用。</li>
 </ul>
-<h2 id="section-19">相关知识</h2>
+<h3 id="section-19">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/notes/cs408-52d40cc31415/">上一篇：线性模型</a> · <a href="/notes/cs408-5b39b66a185c/">下一篇：神经网络模型</a></li>
 </ul>
-<h2 id="section-20">4.10 本节复盘</h2>
+<h3 id="section-20">4.10 本节复盘</h3>
 <ul>
 <li>决策树把属性测试放在内部结点，把预测结果放在叶结点，采用分而治之递归生成。</li>
 <li>离散多路划分在样本同类、可用属性耗尽或分支样本为空时停止；连续属性和 CART 的候选切分与属性复用规则需另行处理，不能无条件删除已用属性。</li>
@@ -465,6 +465,6 @@ $$</p>
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

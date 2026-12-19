@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-c0d1b15ecf57/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-c0d1b15ecf57/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -134,7 +134,7 @@
 </blockquote>
 <h2 id="section-1">34.1 外部排序与归并过程</h2>
 <h3 id="section-2">34.1.1 基本模型</h3>
-<h5 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%A4%96%E9%83%A8%E6%8E%92%E5%BA%8F">#外部排序</a> <a class="note-concept-tag" href="/notes/?tag=%23%E5%88%9D%E5%A7%8B%E5%BD%92%E5%B9%B6%E6%AE%B5">#初始归并段</a></h5>
+<h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%A4%96%E9%83%A8%E6%8E%92%E5%BA%8F">#外部排序</a> <a class="note-concept-tag" href="/notes/?tag=%23%E5%88%9D%E5%A7%8B%E5%BD%92%E5%B9%B6%E6%AE%B5">#初始归并段</a></h4>
 <blockquote>
 <p>描述：当待排序文件不能全部装入内存时，将外存数据分批读入内存、在内存中形成有序段并写回外存；这些有序段称为初始归并段。之后反复归并，直到只剩一个有序文件。</p>
 </blockquote>
@@ -148,7 +148,7 @@ $$</p>
 <ul>
 <li>通常 $T_{\text{外存读写}}$ 占主导，因此优先减少 I/O，再降低内部归并的关键字比较次数。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/6689eb564c77.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-外部排序全流程.png"><img class="note-image" src="/assets/408/images/6689eb564c77.png" alt="DS-L34-外部排序全流程.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/6689eb564c77.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-外部排序全流程.png"><img class="note-image" src="/assets/408/images/6689eb564c77.png" alt="DS-L34-外部排序全流程.png" width="1634" height="670" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图示：16 块文件先形成 8 个初始归并段，再经 3 趟二路归并得到最终有序文件。</p>
 </blockquote>
@@ -158,7 +158,7 @@ $$</p>
 <li>每次比较两个输入缓冲区的当前记录，将较小者送入输出缓冲区。输入缓冲区空时，从对应归并段读入下一块；输出缓冲区满时，整块写回外存。</li>
 <li>某一归并段已耗尽后，另一归并段的剩余记录可直接依次输出，但仍要完成相应的块读写。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/959cf82f6722.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-二路归并缓冲区.png"><img class="note-image" src="/assets/408/images/959cf82f6722.png" alt="DS-L34-二路归并缓冲区.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/959cf82f6722.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-二路归并缓冲区.png"><img class="note-image" src="/assets/408/images/959cf82f6722.png" alt="DS-L34-二路归并缓冲区.png" width="582" height="385" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图示：输出缓冲区已有 $1,8,9$，两个输入缓冲区当前候选记录为 $26$ 与 $25$，下一条应输出 $25$。</p>
 </blockquote>
@@ -192,16 +192,16 @@ $$</p>
 <li>$k$ 路归并至少需要 $k$ 个输入缓冲区和一个输出缓冲区；若内存总缓冲块数为 $m$，最直接的上界通常为 $k\le m-1$。</li>
 <li>若每次直接顺序扫描 $k$ 个当前候选记录选最小者，最多需要 $k-1$ 次比较；$k$ 过大将增加内部归并时间。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/e593e566eef7.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-归并树.png"><img class="note-image" src="/assets/408/images/e593e566eef7.png" alt="DS-L34-归并树.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/e593e566eef7.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-归并树.png"><img class="note-image" src="/assets/408/images/e593e566eef7.png" alt="DS-L34-归并树.png" width="1176" height="302" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图示：归并树的叶结点是初始归并段，树高对应归并趟数。减少树高可以减少整文件读写次数。</p>
 </blockquote>
 <h3 id="section-7">34.2.2 败者树</h3>
-<h5 id="section-8"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E8%B4%A5%E8%80%85%E6%A0%91">#败者树</a></h5>
+<h4 id="section-8"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E8%B4%A5%E8%80%85%E6%A0%91">#败者树</a></h4>
 <blockquote>
 <p>描述：败者树是一种锦标赛式选择树。叶结点对应各归并段的当前记录；普通内部结点保存该场比较的败者，胜者继续向上比较。总冠军通常保存在树顶的额外位置或单独槽位，而不是笼统地由普通内部根结点同时保存。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/0e60756ef179.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-败者树结构.png"><img class="note-image" src="/assets/408/images/0e60756ef179.png" alt="DS-L34-败者树结构.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/0e60756ef179.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-败者树结构.png"><img class="note-image" src="/assets/408/images/0e60756ef179.png" alt="DS-L34-败者树结构.png" width="1412" height="838" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图示：绿色叶结点对应 8 个归并段的当前记录；灰色内部结点保存每轮败者；最上方蓝色位置保存最终胜者。</p>
 </blockquote>
@@ -213,7 +213,7 @@ $$</p>
 <p>$$
 \left\lceil\log_2 k\right\rceil
 $$</p>
-<p><a class="note-image-link" href="/assets/408/images/33c19c93ecae.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-败者树更新.png"><img class="note-image" src="/assets/408/images/33c19c93ecae.png" alt="DS-L34-败者树更新.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/33c19c93ecae.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-败者树更新.png"><img class="note-image" src="/assets/408/images/33c19c93ecae.png" alt="DS-L34-败者树更新.png" width="1554" height="847" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图示：归并段 1 补入新记录后，只沿原冠军路径逐层与已保存的败者重新比较，无须重建整棵树。</p>
 </blockquote>
@@ -233,7 +233,7 @@ $$</p>
 <hr>
 <h2 id="section-9">34.3 置换—选择排序</h2>
 <h3 id="section-10">34.3.1 目标与核心约束</h3>
-<h5 id="section-11"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E7%BD%AE%E6%8D%A2%E9%80%89%E6%8B%A9%E6%8E%92%E5%BA%8F">#置换选择排序</a></h5>
+<h4 id="section-11"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E7%BD%AE%E6%8D%A2%E9%80%89%E6%8B%A9%E6%8E%92%E5%BA%8F">#置换选择排序</a></h4>
 <blockquote>
 <p>描述：利用容量为 $w$ 的内存工作区生成初始归并段。每次输出当前未冻结记录中的最小关键字并读入一条新记录；若新记录小于本归并段刚输出的关键字，则将它冻结到下一归并段。</p>
 </blockquote>
@@ -261,7 +261,7 @@ $$</p>
 <p>$$
 7,13,11,16,14,10,22,30,2,3,19,20,17,1,23,5,36,12,18,21,39
 $$</p>
-<p><a class="note-image-link" href="/assets/408/images/8c6f1eb6e87e.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-置换选择初始状态.png"><img class="note-image" src="/assets/408/images/8c6f1eb6e87e.png" alt="DS-L34-置换选择初始状态.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/8c6f1eb6e87e.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-置换选择初始状态.png"><img class="note-image" src="/assets/408/images/8c6f1eb6e87e.png" alt="DS-L34-置换选择初始状态.png" width="1766" height="453" loading="lazy" decoding="async"></a></p>
 <ul>
 <li>归并段 1：依次输出 $4,6,7,9,11,13,14,16,22,30$。读入 $10,2,3$ 时，它们分别小于当时刚输出的下界，最终全部冻结。</li>
 <li>解冻 $2,3,10$ 后生成归并段 2：依次输出 $2,3,10,17,19,20,23,36$；其中 $1,5,12$ 被留给下一段。</li>
@@ -293,13 +293,13 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<p><a class="note-image-link" href="/assets/408/images/fb0bff368358.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-置换选择最终归并段.png"><img class="note-image" src="/assets/408/images/fb0bff368358.png" alt="DS-L34-置换选择最终归并段.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/fb0bff368358.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-置换选择最终归并段.png"><img class="note-image" src="/assets/408/images/fb0bff368358.png" alt="DS-L34-置换选择最终归并段.png" width="1772" height="521" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>工作区只能容纳 3 条记录，但三个归并段的长度分别达到 10、8、6，体现了置换选择可突破固定分批长度的特点。</p>
 </blockquote>
 <hr>
 <h2 id="section-14">34.4 最佳归并树</h2>
-<h5 id="section-15"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E6%9C%80%E4%BD%B3%E5%BD%92%E5%B9%B6%E6%A0%91">#最佳归并树</a> <a class="note-concept-tag" href="/notes/?tag=%23%E5%A4%9A%E8%B7%AFHuffman%E6%A0%91">#多路Huffman树</a></h5>
+<h3 id="section-15"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E6%9C%80%E4%BD%B3%E5%BD%92%E5%B9%B6%E6%A0%91">#最佳归并树</a> <a class="note-concept-tag" href="/notes/?tag=%23%E5%A4%9A%E8%B7%AFHuffman%E6%A0%91">#多路Huffman树</a></h3>
 <blockquote>
 <p>描述：当初始归并段长度不等时，以各段长度为叶结点权值构造 $k$ 叉 Huffman 树，使带权路径长度最小；该树称为最佳归并树。</p>
 </blockquote>
@@ -365,6 +365,6 @@ $$</p>
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

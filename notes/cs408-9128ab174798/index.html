@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-9128ab174798/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-9128ab174798/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -131,7 +131,7 @@
       </div></header>
       <div class="article-layout container"><details class="article-toc" open><summary>本页目录</summary><nav aria-label="本页目录"><a href="#section-1">17.1 二叉树的递归遍历</a><a href="#section-5">17.2 先序、中序、后序遍历</a><a href="#section-16">17.3 二叉树的层次遍历</a><a href="#section-20">17.4 遍历序列构造二叉树</a><a href="#section-26">17.5 线索二叉树的概念</a><a href="#section-31">17.6 二叉树的线索化</a><a href="#section-41">17.7 线索二叉树找前驱后继</a><a href="#section-58">17.8 题型：二叉树遍历与线索化</a><a href="#section-75">相关知识</a><a href="#section-76">17.9 本节复盘</a></nav></details><div class="prose"><h2 id="section-1">17.1 二叉树的递归遍历</h2>
 <h3 id="section-2">17.1.1 二叉树的遍历</h3>
-<h5 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E4%BA%8C%E5%8F%89%E6%A0%91%E9%81%8D%E5%8E%86">#二叉树遍历</a></h5>
+<h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E4%BA%8C%E5%8F%89%E6%A0%91%E9%81%8D%E5%8E%86">#二叉树遍历</a></h4>
 <blockquote>
 <p>描述：
 二叉树的遍历是按某种规则访问二叉树中的每个结点，并且每个结点恰好访问一次。</p>
@@ -289,7 +289,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><a class="note-image-link" href="/assets/408/images/0f5de69bd8a8.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-三种递归遍历.png"><img class="note-image" src="/assets/408/images/0f5de69bd8a8.png" alt="DS-L17-三种递归遍历.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/0f5de69bd8a8.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-三种递归遍历.png"><img class="note-image" src="/assets/408/images/0f5de69bd8a8.png" alt="DS-L17-三种递归遍历.png" width="1100" height="540" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>只有左孩子与只有右孩子是两种不同形态；即使得到的部分遍历序列相同，也不能据此忽略左右位置。</li>
@@ -344,7 +344,7 @@ $$</p>
 <li>中缀表达式为了保持原来的运算含义，通常需要补充括号。</li>
 <li>在运算符元数固定、词法记号可无歧义分隔的前提下，先序和后序序列不需要括号也能唯一表达运算顺序；若存在可变元运算符或记号本身无法唯一切分，还需额外的元数或分隔信息。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/9899ae01a623.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-表达式树.png"><img class="note-image" src="/assets/408/images/9899ae01a623.png" alt="DS-L17-表达式树.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/9899ae01a623.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-表达式树.png"><img class="note-image" src="/assets/408/images/9899ae01a623.png" alt="DS-L17-表达式树.png" width="1250" height="620" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>运算符是分支结点，操作数是叶子结点；根运算符 <code>-</code> 最后执行。</li>
@@ -352,7 +352,7 @@ $$</p>
 </ul>
 <h2 id="section-5">17.2 先序、中序、后序遍历</h2>
 <h3 id="section-6">17.2.1 先序遍历</h3>
-<h5 id="section-7"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%85%88%E5%BA%8F%E9%81%8D%E5%8E%86">#先序遍历</a></h5>
+<h4 id="section-7"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%85%88%E5%BA%8F%E9%81%8D%E5%8E%86">#先序遍历</a></h4>
 <blockquote>
 <p>描述：
 先序遍历按照“根-左-右”的顺序访问二叉树。</p>
@@ -402,7 +402,7 @@ void PreOrder(BiTree T) {
 }
 </code></pre>
 <h3 id="section-9">17.2.2 中序遍历</h3>
-<h5 id="section-10"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E4%B8%AD%E5%BA%8F%E9%81%8D%E5%8E%86">#中序遍历</a></h5>
+<h4 id="section-10"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E4%B8%AD%E5%BA%8F%E9%81%8D%E5%8E%86">#中序遍历</a></h4>
 <blockquote>
 <p>描述：
 中序遍历按照“左-根-右”的顺序访问二叉树。</p>
@@ -443,7 +443,7 @@ void PreOrder(BiTree T) {
 }
 </code></pre>
 <h3 id="section-12">17.2.3 后序遍历</h3>
-<h5 id="section-13"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%90%8E%E5%BA%8F%E9%81%8D%E5%8E%86">#后序遍历</a></h5>
+<h4 id="section-13"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%90%8E%E5%BA%8F%E9%81%8D%E5%8E%86">#后序遍历</a></h4>
 <blockquote>
 <p>描述：
 后序遍历按照“左-右-根”的顺序访问二叉树。</p>
@@ -515,7 +515,7 @@ $$</li>
 </ul>
 <h2 id="section-16">17.3 二叉树的层次遍历</h2>
 <h3 id="section-17">17.3.1 基础概念</h3>
-<h5 id="section-18"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%B1%82%E6%AC%A1%E9%81%8D%E5%8E%86">#层次遍历</a></h5>
+<h4 id="section-18"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%B1%82%E6%AC%A1%E9%81%8D%E5%8E%86">#层次遍历</a></h4>
 <blockquote>
 <p>描述：
 层次遍历按照从上到下、从左到右的顺序访问二叉树中的结点。</p>
@@ -548,7 +548,7 @@ $$</li>
 <p>层次遍历序列为：</p>
 <pre><code class="language-text">A B C D E F G H I J K L
 </code></pre>
-<p><a class="note-image-link" href="/assets/408/images/f88356491d05.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-层序队列过程.png"><img class="note-image" src="/assets/408/images/f88356491d05.png" alt="DS-L17-层序队列过程.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/f88356491d05.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-层序队列过程.png"><img class="note-image" src="/assets/408/images/f88356491d05.png" alt="DS-L17-层序队列过程.png" width="1100" height="520" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>结点按 <code>A,B,C,D,E,F,G,H,I,J,K,L</code> 依次出队；每个结点出队时，再把它的非空左、右孩子按顺序入队。</li>
@@ -607,7 +607,7 @@ typedef struct {
 </ul>
 <h2 id="section-20">17.4 遍历序列构造二叉树</h2>
 <h3 id="section-21">17.4.1 基本结论</h3>
-<h5 id="section-22"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E9%81%8D%E5%8E%86%E5%BA%8F%E5%88%97%E6%9E%84%E9%80%A0%E4%BA%8C%E5%8F%89%E6%A0%91">#遍历序列构造二叉树</a></h5>
+<h4 id="section-22"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E9%81%8D%E5%8E%86%E5%BA%8F%E5%88%97%E6%9E%84%E9%80%A0%E4%BA%8C%E5%8F%89%E6%A0%91">#遍历序列构造二叉树</a></h4>
 <blockquote>
 <p>描述：
 根据给定的遍历序列，还原二叉树的结构。</p>
@@ -732,7 +732,7 @@ typedef struct {
   / \
  B   C
 </code></pre>
-<p><a class="note-image-link" href="/assets/408/images/846867acad87.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-前序中序重建.png"><img class="note-image" src="/assets/408/images/846867acad87.png" alt="DS-L17-前序中序重建.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/846867acad87.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-前序中序重建.png"><img class="note-image" src="/assets/408/images/846867acad87.png" alt="DS-L17-前序中序重建.png" width="1160" height="660" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>前序首元素确定当前根；在中序中找到该根后，根左、右两侧分别给出左右子树的结点集合与规模。</li>
@@ -770,7 +770,7 @@ typedef struct {
         /     \
        H       I
 </code></pre>
-<p><a class="note-image-link" href="/assets/408/images/7c243b18a9c9.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-后序中序重建.png"><img class="note-image" src="/assets/408/images/7c243b18a9c9.png" alt="DS-L17-后序中序重建.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/7c243b18a9c9.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-后序中序重建.png"><img class="note-image" src="/assets/408/images/7c243b18a9c9.png" alt="DS-L17-后序中序重建.png" width="1160" height="720" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>后序末元素确定当前根；根据中序左右分区的长度，从后序序列中切出左右子树，再递归处理。</li>
@@ -818,7 +818,7 @@ typedef struct {
         /     \
        H       I
 </code></pre>
-<p><a class="note-image-link" href="/assets/408/images/7a1a1e706b88.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-层序中序重建.png"><img class="note-image" src="/assets/408/images/7a1a1e706b88.png" alt="DS-L17-层序中序重建.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/7a1a1e706b88.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-层序中序重建.png"><img class="note-image" src="/assets/408/images/7a1a1e706b88.png" alt="DS-L17-层序中序重建.png" width="1160" height="650" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>层序首元素确定根；中序划分左右结点集合后，从剩余层序中按原相对次序筛出左、右子树层序。</li>
@@ -837,7 +837,7 @@ typedef struct {
 <li>可以把这些空指针改造成指向前驱或后继的线索。</li>
 <li>建立整棵树的线索时，通常按相应次序遍历一次，在访问结点时确定其前驱或后继并建立线索。</li>
 </ul>
-<h5 id="section-28"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E7%BA%BF%E7%B4%A2%E4%BA%8C%E5%8F%89%E6%A0%91">#线索二叉树</a></h5>
+<h4 id="section-28"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E7%BA%BF%E7%B4%A2%E4%BA%8C%E5%8F%89%E6%A0%91">#线索二叉树</a></h4>
 <blockquote>
 <p>描述：
 线索二叉树是把二叉链表中的空指针改为指向某种遍历序列中前驱或后继的指针后得到的二叉树。</p>
@@ -894,7 +894,7 @@ typedef struct {
 <p>或写成普通序列：</p>
 <pre><code class="language-text">D G B E A F C
 </code></pre>
-<p><a class="note-image-link" href="/assets/408/images/c37c679bec85.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-中序线索存储结构.png"><img class="note-image" src="/assets/408/images/c37c679bec85.png" alt="DS-L17-中序线索存储结构.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/c37c679bec85.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-中序线索存储结构.png"><img class="note-image" src="/assets/408/images/c37c679bec85.png" alt="DS-L17-中序线索存储结构.png" width="1160" height="600" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>实线仍表示真实孩子，虚线表示由空指针改造的前驱或后继线索。</li>
@@ -954,7 +954,7 @@ void InOrder(BiTree T) {
 <li>线索二叉树就是把这个“上一步结果”保存到空指针中，避免重复遍历。</li>
 <li>每次重新查询前应将 <code>p</code> 设为新目标，并把 <code>pre</code>、<code>final</code> 重置为 <code>NULL</code>；若目标不在这棵树中，<code>final</code> 仍为 <code>NULL</code>。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/4ca0ad1759e8.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-遍历法查中序前驱.png"><img class="note-image" src="/assets/408/images/4ca0ad1759e8.png" alt="DS-L17-遍历法查中序前驱.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/4ca0ad1759e8.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-遍历法查中序前驱.png"><img class="note-image" src="/assets/408/images/4ca0ad1759e8.png" alt="DS-L17-遍历法查中序前驱.png" width="1000" height="600" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>中序访问到目标 <code>p=F</code> 时，<code>pre</code> 仍指向刚访问完的 <code>A</code>，因此 <code>final=A</code>；这说明普通方法每查询一次都要从根重新遍历。</li>
@@ -1163,7 +1163,7 @@ $$
 O(1)
 $$</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/85cb62904a7f.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-中序后继.png"><img class="note-image" src="/assets/408/images/85cb62904a7f.png" alt="DS-L17-中序后继.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/85cb62904a7f.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-中序后继.png"><img class="note-image" src="/assets/408/images/85cb62904a7f.png" alt="DS-L17-中序后继.png" width="1230" height="650" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li><code>rtag==1</code> 时沿后继线索一步到达；<code>rtag==0</code> 时进入真实右子树，并沿真实左孩子下降到该子树中序序列的第一个结点。</li>
@@ -1234,7 +1234,7 @@ $$</li>
 </tr>
 </tbody>
 </table></div>
-<p><a class="note-image-link" href="/assets/408/images/8d8a293754b4.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-先序后继.png"><img class="note-image" src="/assets/408/images/8d8a293754b4.png" alt="DS-L17-先序后继.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/8d8a293754b4.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-先序后继.png"><img class="note-image" src="/assets/408/images/8d8a293754b4.png" alt="DS-L17-先序后继.png" width="1280" height="730" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>先序访问根后优先进入真实左子树；没有左孩子才进入真实右子树；叶子或无可进入子树时才沿后继线索。</li>
@@ -1252,7 +1252,7 @@ $$</li>
 <li>如果 <code>p</code> 是父结点的右孩子，且左兄弟为空，则父结点就是 <code>p</code> 的先序前驱。</li>
 <li>如果 <code>p</code> 是父结点的右孩子，且左兄弟非空，则 <code>p</code> 的先序前驱是左兄弟子树中最后一个被先序遍历的结点。</li>
 </ol>
-<p><a class="note-image-link" href="/assets/408/images/c5a24597dfff.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-先序前驱.png"><img class="note-image" src="/assets/408/images/c5a24597dfff.png" alt="DS-L17-先序前驱.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/c5a24597dfff.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-先序前驱.png"><img class="note-image" src="/assets/408/images/c5a24597dfff.png" alt="DS-L17-先序前驱.png" width="1160" height="540" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>前两种情况的前驱都是父结点；第三种情况要进入左兄弟子树，反复优先走真实右孩子、否则走真实左孩子，找到该子树先序序列的最后一个结点。</li>
@@ -1298,7 +1298,7 @@ $$</li>
 </tr>
 </tbody>
 </table></div>
-<p><a class="note-image-link" href="/assets/408/images/2337f88062b8.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-后序前驱.png"><img class="note-image" src="/assets/408/images/2337f88062b8.png" alt="DS-L17-后序前驱.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/2337f88062b8.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-后序前驱.png"><img class="note-image" src="/assets/408/images/2337f88062b8.png" alt="DS-L17-后序前驱.png" width="1200" height="700" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>后序访问根之前先完成右子树，所以有真实右孩子时前驱是右孩子；没有右孩子但有左孩子时前驱是左孩子；叶子则使用前驱线索。</li>
@@ -1316,7 +1316,7 @@ $$</li>
 <li>如果 <code>p</code> 是父结点的左孩子，且右兄弟非空，则 <code>p</code> 的后序后继是右兄弟子树中第一个被后序遍历的结点。</li>
 <li>如果 <code>p</code> 是根结点，则 <code>p</code> 没有后序后继。</li>
 </ol>
-<p><a class="note-image-link" href="/assets/408/images/0eb98e8559a5.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-后序后继.png"><img class="note-image" src="/assets/408/images/0eb98e8559a5.png" alt="DS-L17-后序后继.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/0eb98e8559a5.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L17-后序后继.png"><img class="note-image" src="/assets/408/images/0eb98e8559a5.png" alt="DS-L17-后序后继.png" width="1240" height="600" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li><code>p</code> 是右孩子，或是没有右兄弟的左孩子时，后继就是父结点；若右兄弟存在，则后继是右兄弟子树中第一个被后序访问的结点。</li>
@@ -1692,6 +1692,6 @@ $$</p>
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

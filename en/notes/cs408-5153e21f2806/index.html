@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-5153e21f2806/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-5153e21f2806/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -138,7 +138,7 @@
 </blockquote>
 <h2 id="section-1">33.1 二路归并与归并排序</h2>
 <h3 id="section-2">33.1.1 归并操作</h3>
-<h5 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%BD%92%E5%B9%B6">#归并</a></h5>
+<h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%BD%92%E5%B9%B6">#归并</a></h4>
 <blockquote>
 <p>描述：归并是把两个或多个已经有序的序列合并成一个有序序列。二路归并每次比较两个子序列当前最前元素，输出较小者。</p>
 </blockquote>
@@ -161,7 +161,7 @@ void Merge(int A[], int B[], int low, int mid, int high) {
 <li>$k$ 路直接比较各路当前首元素选最小值时，每输出一个元素最多需 $k-1$ 次比较，因此内部合并通常优先二路，外部排序再结合败者树和 I/O 趟数权衡。</li>
 <li><code>B[i] &lt;= B[j]</code> 时先取左侧，才能保证左表中原先靠前的相等记录不被右表记录越过；若写成严格 <code>&lt;</code> 并在相等时取右侧，则归并排序不稳定。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/416242db1e33.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L33-二路归并指针.png"><img class="note-image" src="/assets/408/images/416242db1e33.png" alt="DS-L33-二路归并指针.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/416242db1e33.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L33-二路归并指针.png"><img class="note-image" src="/assets/408/images/416242db1e33.png" alt="DS-L33-二路归并指针.png" width="1057" height="736" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p><code>i</code>、<code>j</code> 分别指向左右有序子表当前元素，<code>k</code> 指向输出位置。每次只移动被选中一侧的指针和 <code>k</code>；任一侧耗尽后，另一侧剩余部分直接复制。</p>
 </blockquote>
@@ -207,7 +207,7 @@ $$</p>
 <hr>
 <h2 id="section-5">33.2 基数排序</h2>
 <h3 id="section-6">33.2.1 多关键字与链式基数排序</h3>
-<h5 id="section-7"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%9F%BA%E6%95%B0%E6%8E%92%E5%BA%8F">#基数排序</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E5%A4%9A%E5%85%B3%E9%94%AE%E5%AD%97%E6%8E%92%E5%BA%8F">#多关键字排序</a></h5>
+<h4 id="section-7"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%9F%BA%E6%95%B0%E6%8E%92%E5%BA%8F">#基数排序</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E5%A4%9A%E5%85%B3%E9%94%AE%E5%AD%97%E6%8E%92%E5%BA%8F">#多关键字排序</a></h4>
 <blockquote>
 <p>描述：将每个关键字拆成 $d$ 个位（或组）$\left(k_{d-1},\ldots,k_1,k_0\right)$，每一位取值范围为 $0\sim r-1$。基数排序对每一位依次做稳定的“分配—收集”。</p>
 </blockquote>
@@ -223,7 +223,7 @@ $$</p>
 <li>第一趟按最低位有序；第二趟按次低位有序，并在次低位相同者内部保留最低位次序；处理至最高位后得到整体有序。</li>
 <li>若要求降序收集，应按 $Q_{r-1}\to Q_0$ 收集，且每个队列内部仍需保持先进先出。</li>
 </ul>
-<h5 id="section-8"><strong>原稿三位十进制降序例题</strong>：</h5>
+<h4 id="section-8"><strong>原稿三位十进制降序例题</strong>：</h4>
 <p>初始序列为：</p>
 <p>$$
 520,211,438,888,007,111,985,666,996,233,168
@@ -235,9 +235,9 @@ $$</p>
 <li>再按十位分配、收集，得到 $996,888,985,168,666,438,233,520,211,111,007$。</li>
 <li>最后按百位稳定分配、收集，得到完整降序结果。</li>
 </ol>
-<p><a class="note-image-link" href="/assets/408/images/d3abd3de87cf.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L33-个位分配.png"><img class="note-image" src="/assets/408/images/d3abd3de87cf.png" alt="DS-L33-个位分配.png" loading="lazy" decoding="async"></a></p>
-<p><a class="note-image-link" href="/assets/408/images/fd91c506962c.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L33-基数排序前两趟.png"><img class="note-image" src="/assets/408/images/fd91c506962c.png" alt="DS-L33-基数排序前两趟.png" loading="lazy" decoding="async"></a></p>
-<p><a class="note-image-link" href="/assets/408/images/67f886b1929e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L33-基数排序结果.png"><img class="note-image" src="/assets/408/images/67f886b1929e.png" alt="DS-L33-基数排序结果.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/d3abd3de87cf.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L33-个位分配.png"><img class="note-image" src="/assets/408/images/d3abd3de87cf.png" alt="DS-L33-个位分配.png" width="1461" height="670" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/fd91c506962c.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L33-基数排序前两趟.png"><img class="note-image" src="/assets/408/images/fd91c506962c.png" alt="DS-L33-基数排序前两趟.png" width="1516" height="559" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/67f886b1929e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L33-基数排序结果.png"><img class="note-image" src="/assets/408/images/67f886b1929e.png" alt="DS-L33-基数排序结果.png" width="1485" height="84" loading="lazy" decoding="async"></a></p>
 <p>最终序列为：</p>
 <p>$$
 996,985,888,666,520,438,233,211,168,111,007
@@ -245,7 +245,7 @@ $$</p>
 <blockquote>
 <p><code>007</code> 必须按三位关键字处理，不能先转成不带前导零的文本后再按字符长度比较。</p>
 </blockquote>
-<h5 id="section-9"><strong>LSD 与 MSD 的区别</strong>：</h5>
+<h4 id="section-9"><strong>LSD 与 MSD 的区别</strong>：</h4>
 <ul>
 <li>LSD 从最低位到最高位，每一趟对整个序列稳定分配和收集，适合位数固定的数值或定长编码。</li>
 <li>MSD 从最高位开始，收集后要在每个桶内部递归处理下一位；它不是把全表按下一位再次统一分配，否则会破坏已经确定的高位次序。</li>
@@ -259,7 +259,7 @@ $$</p>
 <li>队列头、尾指针等辅助信息为 $O(r)$；链式实现通常复用原记录结点，不需搬动完整记录，但仍需维护 $r$ 个队列。</li>
 <li>基数排序稳定，且不是基于关键字比较的排序。</li>
 </ul>
-<h5 id="section-11"><strong>适用条件</strong>：</h5>
+<h4 id="section-11"><strong>适用条件</strong>：</h4>
 <ul>
 <li>关键字能方便拆成 $d$ 组，且 $d$ 较小。</li>
 <li>每组的基数 $r$ 不宜过大，否则队列数量和每趟收集成本会升高。</li>
@@ -299,6 +299,6 @@ $$</p>
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

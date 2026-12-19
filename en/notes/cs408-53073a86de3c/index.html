@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-53073a86de3c/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-53073a86de3c/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -134,7 +134,7 @@
 </blockquote>
 <h2 id="section-1">28.1 散列表基础</h2>
 <h3 id="section-2">28.1.1 散列函数与冲突</h3>
-<h5 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%95%A3%E5%88%97%E8%A1%A8">#散列表</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0">#散列函数</a></h5>
+<h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%95%A3%E5%88%97%E8%A1%A8">#散列表</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0">#散列函数</a></h4>
 <blockquote>
 <p>描述：散列表（Hash Table）按散列函数 $H$ 将关键字映射到表中地址：$\text{Addr}=H(\text{key})$。通过地址直接访问记录的查找方式称为散列查找。</p>
 </blockquote>
@@ -147,7 +147,7 @@ $$</p>
 <li>不同关键字映射到同一初始散列地址时，这些关键字互称为<strong>同义词</strong>。</li>
 <li>$O(1)$ 是散列均匀且装填因子受控时的期望量级，不是无条件最坏界；大量关键字集中到同一链或同一探测簇时，单次操作最坏可退化为 $O(n)$。</li>
 </ul>
-<h5 id="section-4"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E8%A3%85%E5%A1%AB%E5%9B%A0%E5%AD%90">#装填因子</a></h5>
+<h4 id="section-4"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E8%A3%85%E5%A1%AB%E5%9B%A0%E5%AD%90">#装填因子</a></h4>
 <blockquote>
 <p>描述：装填因子 $\alpha$ 表示散列表已存记录数与表长之比：</p>
 </blockquote>
@@ -193,7 +193,7 @@ $$</p>
 <hr>
 <h2 id="section-6">28.2 常用散列函数构造</h2>
 <h3 id="section-7">28.2.1 除留余数法</h3>
-<h5 id="section-8"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%99%A4%E7%95%99%E4%BD%99%E6%95%B0%E6%B3%95">#除留余数法</a></h5>
+<h4 id="section-8"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%99%A4%E7%95%99%E4%BD%99%E6%95%B0%E6%B3%95">#除留余数法</a></h4>
 <p>$$
 H(\text{key})=\text{key}\bmod p
 $$</p>
@@ -204,7 +204,7 @@ $$</p>
 <li>教材补充：若允许负关键字，需注意某些语言的 <code>%</code> 会得到负余数；作为数组地址时应归一化为 <code>((key % p) + p) % p</code>，保证结果落在 $0\sim p-1$。</li>
 </ul>
 <h3 id="section-9">28.2.2 直接定址法</h3>
-<h5 id="section-10"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E7%9B%B4%E6%8E%A5%E5%AE%9A%E5%9D%80%E6%B3%95">#直接定址法</a></h5>
+<h4 id="section-10"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E7%9B%B4%E6%8E%A5%E5%AE%9A%E5%9D%80%E6%B3%95">#直接定址法</a></h4>
 <p>$$
 H(\text{key})=\text{key}
 \quad\text{或}\quad
@@ -216,32 +216,32 @@ $$</p>
 <li>“不会冲突”要求该线性映射在实际关键字集合上是一一映射，且结果全部落入合法地址范围；若 $a=0$、结果被再次取模或超界截断，仍可能冲突，不能只见到 $a\times key+b$ 就直接判无冲突。</li>
 </ul>
 <h3 id="section-11">28.2.3 数字分析法与平方取中法</h3>
-<h5 id="section-12"><strong>数字分析法</strong>：</h5>
+<h4 id="section-12"><strong>数字分析法</strong>：</h4>
 <ul>
 <li>观察已知关键字各数位的分布，选取分布较均匀的若干位组成地址。</li>
 <li>适合关键字集合已知、各位分布差异明显的场景，例如号码、编码类关键字。</li>
 <li>不能机械取“最后几位”；若最后几位集中或有固定前后缀，冲突反而会增多。</li>
 </ul>
-<h5 id="section-13"><strong>平方取中法</strong>：</h5>
+<h4 id="section-13"><strong>平方取中法</strong>：</h4>
 <ul>
 <li>先求关键字平方，再取中间若干位作为地址。</li>
 <li>平方结果的中间位受原关键字多个数位共同影响，适合各位都不够均匀、又不易直接挑选有效位的情况。</li>
 <li>取几位仍由表长决定，结果必须映射到合法地址范围。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/e34b4fef4e82.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-平方取中.png"><img class="note-image" src="/assets/408/images/e34b4fef4e82.png" alt="DS-L28-平方取中.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/e34b4fef4e82.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-平方取中.png"><img class="note-image" src="/assets/408/images/e34b4fef4e82.png" alt="DS-L28-平方取中.png" width="501" height="250" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图中不同车型号平方后，中间若干位同时受原关键字多位影响；实际取几位由地址空间大小决定，不能固定照抄图中的位数。</p>
 </blockquote>
 <hr>
 <h2 id="section-14">28.3 拉链法</h2>
 <h3 id="section-15">28.3.1 结构与操作</h3>
-<h5 id="section-16"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%8B%89%E9%93%BE%E6%B3%95">#拉链法</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E9%93%BE%E5%9C%B0%E5%9D%80%E6%B3%95">#链地址法</a></h5>
+<h4 id="section-16"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%8B%89%E9%93%BE%E6%B3%95">#拉链法</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E9%93%BE%E5%9C%B0%E5%9D%80%E6%B3%95">#链地址法</a></h4>
 <blockquote>
 <p>描述：为散列表的每个地址建立一个链表，将初始地址相同的所有同义词链接在该链表中。</p>
 </blockquote>
 <pre><code class="language-text">table[i] -&gt; 记录1 -&gt; 记录2 -&gt; ... -&gt; NULL
 </code></pre>
-<h5 id="section-17"><strong>插入、查找、删除</strong>：</h5>
+<h4 id="section-17"><strong>插入、查找、删除</strong>：</h4>
 <ol>
 <li>计算初始地址 $i=H(key)$。</li>
 <li>插入时把新记录接入 <code>table[i]</code> 对应链表（头插或尾插都可以，但顺序会影响具体查找长度）。</li>
@@ -250,25 +250,25 @@ $$</p>
 </ol>
 <p>原 PDF 的删除图例中，$H(key)=key\bmod13$：桶 1 的链上可删除 $27$，桶 7 可删除 $20$；$66\bmod13=1$，但桶 1 链中没有 $66$，查找失败，因此也不能删除 $66$。删除一个结点不影响同桶其余结点的可查找性。</p>
 <p>以 $m=13,H(key)=key\bmod13$ 为例，依次插入 $19,14,23,1,68,20$；若采用头插法，地址 $1$ 的链为 $1\to14$，地址 $3$ 存 $68$，地址 $6$ 存 $19$，地址 $7$ 存 $20$，地址 $10$ 存 $23$。</p>
-<p><a class="note-image-link" href="/assets/408/images/943f81fb32c6.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-拉链法插入.png"><img class="note-image" src="/assets/408/images/943f81fb32c6.png" alt="DS-L28-拉链法插入.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/943f81fb32c6.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-拉链法插入.png"><img class="note-image" src="/assets/408/images/943f81fb32c6.png" alt="DS-L28-拉链法插入.png" width="1160" height="403" loading="lazy" decoding="async"></a></p>
 <ul>
 <li>表头为空时，查找可立即失败。</li>
 <li>链表长度就是该地址的冲突程度；若散列均匀，平均链长约为 $\alpha$。</li>
 <li>在均匀散列的常见分析下，拉链法的期望查找代价为 $O(1+\alpha)$。</li>
 </ul>
-<h5 id="section-18"><strong>查找长度口径</strong>：</h5>
+<h4 id="section-18"><strong>查找长度口径</strong>：</h4>
 <ul>
 <li>408 题通常统计<strong>关键字比较次数</strong>；是否把链表末尾的空指针比较计入，以题目说明为准。</li>
 <li>不能把“计算散列地址”自动算成一次关键字比较，除非题目明确要求统计函数计算或访问次数。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/a3a79b95378e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-拉链法失败查找.png"><img class="note-image" src="/assets/408/images/a3a79b95378e.png" alt="DS-L28-拉链法失败查找.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/a3a79b95378e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-拉链法失败查找.png"><img class="note-image" src="/assets/408/images/a3a79b95378e.png" alt="DS-L28-拉链法失败查找.png" width="1183" height="650" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图中查找 $66$，初始地址为 $66\bmod13=1$，依次比较 $79,27,1,14$ 后失败；按“只计关键字比较”口径，失败查找长度为 $4$。</p>
 </blockquote>
 <hr>
 <h2 id="section-19">28.4 开放定址法</h2>
 <h3 id="section-20">28.4.1 通用探测公式</h3>
-<h5 id="section-21"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%BC%80%E6%94%BE%E5%AE%9A%E5%9D%80%E6%B3%95">#开放定址法</a></h5>
+<h4 id="section-21"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%BC%80%E6%94%BE%E5%AE%9A%E5%9D%80%E6%B3%95">#开放定址法</a></h4>
 <blockquote>
 <p>描述：发生冲突时，不另建链表，而是按约定探测序列在散列表的其他单元中寻找空位置。表内任一地址都可能存放来自其他初始地址的记录。</p>
 </blockquote>
@@ -312,21 +312,21 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-23"><strong>线性探测法</strong>：</h5>
+<h4 id="section-23"><strong>线性探测法</strong>：</h4>
 <ul>
 <li>连续同义词会依次占据相邻位置，后来即使初始地址不同的关键字也可能被挤入这一段，称为<strong>一次聚集（primary clustering）</strong>。</li>
 <li>优点是规则直观；缺点是聚集会让成功和失败查找都变慢。</li>
 </ul>
 <p>例如 $m=13,H(key)=key\bmod13$，插入 $1$ 时依次访问地址 $1,2,3,4$，前三处已被 $14,2,15$ 占用，最终存入地址 $4$。</p>
-<p><a class="note-image-link" href="/assets/408/images/0e6933ccd65e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-线性探测.png"><img class="note-image" src="/assets/408/images/0e6933ccd65e.png" alt="DS-L28-线性探测.png" loading="lazy" decoding="async"></a></p>
-<h5 id="section-24"><strong>平方探测的覆盖边界</strong>：</h5>
+<p><a class="note-image-link" href="/assets/408/images/0e6933ccd65e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-线性探测.png"><img class="note-image" src="/assets/408/images/0e6933ccd65e.png" alt="DS-L28-线性探测.png" width="1140" height="326" loading="lazy" decoding="async"></a></p>
+<h4 id="section-24"><strong>平方探测的覆盖边界</strong>：</h4>
 <ul>
 <li>对 $d_i=0,1^2,-1^2,2^2,-2^2,\ldots$，若 $m$ 是形如 $4j+3$ 的质数，可以覆盖全部地址；若 $m$ 是形如 $4j+1$ 的质数，只会得到约一半的不同地址。</li>
 <li>教材常说“至少能探测一半”时，隐含了表长取合适质数等条件；对于任意合数表长，这个结论并非无条件成立。</li>
 <li>图中插入 $1$ 时从地址 $1$ 出发，依次按 $+1^2,-1^2,+2^2$ 访问 $2,0,5$，最终落在地址 $5$。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/947271a6169f.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-平方探测.png"><img class="note-image" src="/assets/408/images/947271a6169f.png" alt="DS-L28-平方探测.png" loading="lazy" decoding="async"></a></p>
-<h5 id="section-25"><strong>双散列法的覆盖条件</strong>：</h5>
+<p><a class="note-image-link" href="/assets/408/images/947271a6169f.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-平方探测.png"><img class="note-image" src="/assets/408/images/947271a6169f.png" alt="DS-L28-平方探测.png" width="1148" height="289" loading="lazy" decoding="async"></a></p>
+<h4 id="section-25"><strong>双散列法的覆盖条件</strong>：</h4>
 <ul>
 <li>若 $\gcd(H_2(key),m)=1$，探测步长与表长互质，才能遍历全部 $m$ 个地址。</li>
 <li>“双散列一定能访问全表”是错误的；需检查步长和 $m$ 的最大公因数。</li>
@@ -334,14 +334,14 @@ $$</p>
 <li>更稳妥的常见设计是取小于 $m$ 的质数 $R$，令 $H_2(key)=R-(key\bmod R)$，并逐题验证 $\gcd(H_2(key),m)=1$；当 $m$ 为质数时，也可令 $H_2(key)=1+(key\bmod(m-1))$。</li>
 </ul>
 <p>图中 $m=13,key=1,H_2=12$，探测地址依次为 $1,0,12,11$，最终插入地址 $11$。</p>
-<p><a class="note-image-link" href="/assets/408/images/1e2182ee91e3.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-双散列.png"><img class="note-image" src="/assets/408/images/1e2182ee91e3.png" alt="DS-L28-双散列.png" loading="lazy" decoding="async"></a></p>
-<h5 id="section-26"><strong>伪随机探测法</strong>：</h5>
+<p><a class="note-image-link" href="/assets/408/images/1e2182ee91e3.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-双散列.png"><img class="note-image" src="/assets/408/images/1e2182ee91e3.png" alt="DS-L28-双散列.png" width="1161" height="346" loading="lazy" decoding="async"></a></p>
+<h4 id="section-26"><strong>伪随机探测法</strong>：</h4>
 <ul>
 <li>所谓“随机”必须由可重复的伪随机偏移序列给出，插入和查找才能重现同一路径；覆盖能力仍取决于序列在模 $m$ 后产生多少个不同地址。</li>
 <li>图中偏移序列从 $0,5,3,\ldots$ 开始，插入 $1$ 时先查地址 $1$，再查 $6$，最后在地址 $4$ 成功插入。</li>
 <li>原 PDF 第 9 页文字把序列写为 $0,3,5,11$，但同页图和算式依次使用 $+5$、$+3$；图示结果 $1\to6\to4$ 只与 $0,5,3,11$ 相符。遇到这种原稿内部不一致，应按题目实际给定的序列逐项计算。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/a560f983a8ac.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-伪随机探测.png"><img class="note-image" src="/assets/408/images/a560f983a8ac.png" alt="DS-L28-伪随机探测.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/a560f983a8ac.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-伪随机探测.png"><img class="note-image" src="/assets/408/images/a560f983a8ac.png" alt="DS-L28-伪随机探测.png" width="1200" height="353" loading="lazy" decoding="async"></a></p>
 <h3 id="section-27">28.4.3 查找长度与 ASL 手算</h3>
 <ul>
 <li><strong>成功查找长度</strong>：对每个已存关键字，从它自己的初始地址开始，按规定探测序列重放，直到命中；访问了几个表项，就记几次比较。不能简单用“最终地址减初始地址”。</li>
@@ -350,18 +350,18 @@ $$</p>
 <li>线性探测可以把连续被占用区间视为聚集簇辅助计数，但平方探测、双散列和伪随机探测必须逐个关键字重放，不能沿数组连续数格。</li>
 </ul>
 <h3 id="section-28">28.4.4 删除不能直接清空</h3>
-<h5 id="section-29"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%88%A0%E9%99%A4%E6%A0%87%E8%AE%B0">#删除标记</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E5%A2%93%E7%A2%91%E6%A0%87%E8%AE%B0">#墓碑标记</a></h5>
+<h4 id="section-29"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%88%A0%E9%99%A4%E6%A0%87%E8%AE%B0">#删除标记</a> <a class="note-concept-tag" href="/en/notes/?tag=%23%E5%A2%93%E7%A2%91%E6%A0%87%E8%AE%B0">#墓碑标记</a></h4>
 <blockquote>
 <p>描述：开放定址法删除记录时，应把该位置标记为“已删除”，而不能立刻改成“从未使用的空单元”。</p>
 </blockquote>
 <p>原因是：后续冲突记录可能正是沿探测序列越过该位置存入的。若直接清空，查找在这里提前停止，会误判后面的记录不存在。</p>
-<h5 id="section-30"><strong>正确处理</strong>：</h5>
+<h4 id="section-30"><strong>正确处理</strong>：</h4>
 <ul>
 <li>查找遇到“已删除”标记时继续探测；遇到真正从未使用的空单元才失败。</li>
 <li>插入可记住第一个已删除位置，但仍应继续按探测序列确认不存在同键记录，再决定是否复用该位置。</li>
 <li>删除标记过多会使探测变长，实际系统会在合适时机重散列；408 手算题按给定表状态和规则模拟即可。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/ef9ddaf5be8a.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-逻辑删除.png"><img class="note-image" src="/assets/408/images/ef9ddaf5be8a.png" alt="DS-L28-逻辑删除.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/ef9ddaf5be8a.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L28-逻辑删除.png"><img class="note-image" src="/assets/408/images/ef9ddaf5be8a.png" alt="DS-L28-逻辑删除.png" width="1154" height="326" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图中地址 $3$ 已逻辑删除。随后查找 $1$ 时仍须越过该墓碑并继续到地址 $4$；若把地址 $3$ 直接清空，查找会在此提前失败。</p>
 </blockquote>
@@ -407,6 +407,6 @@ $$</p>
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

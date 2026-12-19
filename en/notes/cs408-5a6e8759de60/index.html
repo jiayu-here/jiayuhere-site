@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-5a6e8759de60/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-5a6e8759de60/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -134,7 +134,7 @@
 </blockquote>
 <h2 id="section-1">21.1 邻接矩阵法</h2>
 <h3 id="section-2">21.1.1 邻接矩阵</h3>
-<h5 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#邻接矩阵</a></h5>
+<h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#邻接矩阵</a></h4>
 <blockquote>
 <p>描述：设图 $G=(V,E)$ 有 $n$ 个顶点，依次编号为 $v_1,v_2,\cdots,v_n$。用一个 $n\times n$ 的二维数组 $A$ 记录任意两个顶点间是否有边，则 $A$ 称为图 $G$ 的邻接矩阵。</p>
 </blockquote>
@@ -152,11 +152,11 @@ $$</p>
 <li>简单图通常令 $A[i][i]=0$，即主对角线元素为 $0$。</li>
 <li>上述数学编号从 $1$ 开始；下文 C 数组的实际下标从 $0$ 开始，应将顶点编号统一映射到 <code>0</code> 至 <code>vexnum-1</code>，不能把公式中的 $v_n$ 直接访问为 <code>Edge[n][...]</code>。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/03c525035300.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-邻接矩阵.png"><img class="note-image" src="/assets/408/images/03c525035300.png" alt="DS-L21-邻接矩阵.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/03c525035300.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-邻接矩阵.png"><img class="note-image" src="/assets/408/images/03c525035300.png" alt="DS-L21-邻接矩阵.png" width="1182" height="430" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图中顶点顺序固定为 $A,B,C,D,E,F$。无向图的矩阵关于主对角线对称；有向图的第 $i$ 行记录从 $v_i$ 发出的弧，因此一般不对称。</p>
 </blockquote>
-<h5 id="section-4"><strong>空间复杂度</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E5%A4%8D%E6%9D%82%E5%BA%A6">#邻接矩阵复杂度</a></h5>
+<h4 id="section-4"><strong>空间复杂度</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E5%A4%8D%E6%9D%82%E5%BA%A6">#邻接矩阵复杂度</a></h4>
 <p>$$
 O(\lvert V\rvert^2)
 $$</p>
@@ -164,7 +164,7 @@ $$</p>
 <li>数组大小只取决于顶点数 $\lvert V\rvert$，与实际边数 $\lvert E\rvert$ 无关。</li>
 <li>因此邻接矩阵适合<strong>稠密图</strong>；稀疏图会保存大量 $0$，空间浪费明显。</li>
 </ul>
-<h5 id="section-5"><strong>优缺点</strong>：</h5>
+<h4 id="section-5"><strong>优缺点</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -196,12 +196,12 @@ $$</p>
 </tbody>
 </table></div>
 <h3 id="section-6">21.1.2 有向图、无向图与度</h3>
-<h5 id="section-7"><strong>无向图</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%97%A0%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#无向图邻接矩阵</a></h5>
+<h4 id="section-7"><strong>无向图</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%97%A0%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#无向图邻接矩阵</a></h4>
 <p>在<strong>无自环的无向图</strong>中，第 $i$ 个顶点的度等于第 $i$ 行（也等于第 $i$ 列）非零元素的个数：</p>
 <p>$$
 \operatorname{TD}(v_i)=\sum_{j=1}^{n} A[i][j]
 $$</p>
-<h5 id="section-8"><strong>有向图</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%9C%89%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#有向图邻接矩阵</a></h5>
+<h4 id="section-8"><strong>有向图</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%9C%89%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#有向图邻接矩阵</a></h4>
 <p>对有向图：</p>
 <p>$$
 \operatorname{OD}(v_i)=\sum_{j=1}^{n} A[i][j]
@@ -224,7 +224,7 @@ $$</p>
 <p><strong>WARNING</strong> · 自环的计数口径
 若题目允许自环，无向自环对顶点的度贡献 $2$，不能只把对角线上的一个非零元素计作 $1$；有向自环则对入度、出度各贡献 $1$。408 题目若未特别说明，通常讨论简单图。</p>
 </blockquote>
-<h5 id="section-9"><strong>带权图</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E7%BD%91%E7%9A%84%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#网的邻接矩阵</a></h5>
+<h4 id="section-9"><strong>带权图</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E7%BD%91%E7%9A%84%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#网的邻接矩阵</a></h4>
 <blockquote>
 <p>描述：带权图（网）的邻接矩阵仍是二维数组，只是将原来的 $1$ 改为边的权值。</p>
 </blockquote>
@@ -242,7 +242,7 @@ $$</p>
 <li>若只是存图而不是做最短路径，也可以用专门的 <code>NO_EDGE</code> 标记；具体哨兵值必须与合法权值区分。</li>
 </ul>
 <h3 id="section-10">21.1.3 邻接矩阵的幂</h3>
-<h5 id="section-11"><strong>性质</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E5%B9%82">#邻接矩阵幂</a></h5>
+<h4 id="section-11"><strong>性质</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E5%B9%82">#邻接矩阵幂</a></h4>
 <blockquote>
 <p>描述：设图 $G$ 的邻接矩阵为 $A$，矩阵元素为 $0/1$，则 $A^k$ 的元素 $A^k[i][j]$ 等于从顶点 $i$ 到顶点 $j$ 的、长度为 $k$ 的<strong>游走（walk）数目</strong>。</p>
 </blockquote>
@@ -260,7 +260,7 @@ $$</p>
 矩阵幂允许中间顶点或边重复，因此严格说统计的是游走，不一定是顶点互异的简单路径。部分教材在这里宽泛地写“路径”，做题时应按矩阵乘法的游走口径理解。</p>
 </blockquote>
 <p>这里还默认无平行边：$0/1$ 矩阵只记录两点是否相邻。若多重图要把不同平行边看作不同的游走，矩阵元素应记录对应顶点间的边数，而不能仍只写 $0/1$。</p>
-<h5 id="section-12"><strong>课件例子</strong>：</h5>
+<h4 id="section-12"><strong>课件例子</strong>：</h4>
 <p>若顶点为 $A,B,C,D$，则：</p>
 <p>$$
 A^2[1][4]=a_{1,1}a_{1,4}+a_{1,2}a_{2,4}+a_{1,3}a_{3,4}+a_{1,4}a_{4,4}=1
@@ -308,7 +308,7 @@ $$</p>
 </tbody>
 </table></div>
 <h3 id="section-13">21.1.4 代码实现</h3>
-<h5 id="section-14"><strong>不带权图结构</strong>：</h5>
+<h4 id="section-14"><strong>不带权图结构</strong>：</h4>
 <pre><code class="language-c">#define MaxVertexNum 100
 
 typedef struct {
@@ -323,7 +323,7 @@ typedef struct {
 <li><code>vexnum</code>：当前顶点数。</li>
 <li><code>arcnum</code>：当前边数；有向图中也可理解为当前弧数。</li>
 </ul>
-<h5 id="section-15"><strong>带权图结构</strong>：</h5>
+<h4 id="section-15"><strong>带权图结构</strong>：</h4>
 <pre><code class="language-c">#define MaxVertexNum 100
 #define INFINITY 0x3f3f3f3f
 
@@ -336,7 +336,7 @@ typedef struct {
     int vexnum, arcnum;
 } MGraph;
 </code></pre>
-<h5 id="section-16"><strong>易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E6%98%93%E9%94%99">#邻接矩阵易错</a></h5>
+<h4 id="section-16"><strong>易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E6%98%93%E9%94%99">#邻接矩阵易错</a></h4>
 <ul>
 <li><code>arcnum</code> 是边/弧的数量，不是数组中非零元素数量。无向图的一条边会在矩阵中出现两次。</li>
 <li>无向图矩阵对称，但有向图不要求对称。</li>
@@ -345,7 +345,7 @@ typedef struct {
 <hr>
 <h2 id="section-17">21.2 邻接表法</h2>
 <h3 id="section-18">21.2.1 图的存储</h3>
-<h5 id="section-19"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E8%A1%A8">#邻接表</a></h5>
+<h4 id="section-19"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E8%A1%A8">#邻接表</a></h4>
 <blockquote>
 <p>描述：为图中的每一个顶点建立一个单链表。第 $i$ 个单链表中的结点表示依附于顶点 $v_i$ 的边，这个单链表称为顶点 $v_i$ 的<strong>边表</strong>；所有顶点表头按顺序存放，整体称为邻接表。</p>
 </blockquote>
@@ -379,12 +379,12 @@ typedef struct {
 <li>每个顶点结点之后接一个单链表。</li>
 <li>边表结点的 <code>adjvex</code> 不保存完整顶点数据，只保存邻接顶点的编号。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/325dc9acbd46.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-邻接表结点.png"><img class="note-image" src="/assets/408/images/325dc9acbd46.png" alt="DS-L21-邻接表结点.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/325dc9acbd46.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-邻接表结点.png"><img class="note-image" src="/assets/408/images/325dc9acbd46.png" alt="DS-L21-邻接表结点.png" width="1062" height="370" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p><code>firstarc</code>（代码中也常简写为 <code>first</code>）指向该顶点的第一条边/弧；<code>nextarc</code> 将同一顶点的边表结点串成单链表。</p>
 </blockquote>
 <h3 id="section-20">21.2.2 无向图的邻接表</h3>
-<h5 id="section-21"><strong>存储规则</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%97%A0%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E8%A1%A8">#无向图邻接表</a></h5>
+<h4 id="section-21"><strong>存储规则</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%97%A0%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E8%A1%A8">#无向图邻接表</a></h4>
 <p>无向边 $(v_i,v_j)$ 同时与两个顶点相关，因此要写入两份边表结点：</p>
 <ul>
 <li>在 $v_i$ 的边表中写入 $j$。</li>
@@ -399,13 +399,13 @@ $$</p>
 O(\lvert V\rvert+2\lvert E\rvert)
 $$</p>
 <p>在渐近意义上也可写为 $O(\lvert V\rvert+\lvert E\rvert)$，但在判断“边表结点数”时必须答 $2\lvert E\rvert$。</p>
-<h5 id="section-22"><strong>求度</strong>：</h5>
+<h4 id="section-22"><strong>求度</strong>：</h4>
 <p>无向图中，顶点 $v_i$ 的边表长度就是其度：</p>
 <p>$$
 \operatorname{TD}(v_i)=\text{第 }i\text{ 条边表的结点个数}
 $$</p>
 <h3 id="section-23">21.2.3 有向图的邻接表</h3>
-<h5 id="section-24"><strong>存储规则</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%9C%89%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E8%A1%A8">#有向图邻接表</a></h5>
+<h4 id="section-24"><strong>存储规则</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%9C%89%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E8%A1%A8">#有向图邻接表</a></h4>
 <p>对于有向弧：</p>
 <p>$$
 \langle v_i,v_j\rangle
@@ -418,7 +418,7 @@ $$</p>
 <p>$$
 O(\lvert V\rvert+\lvert E\rvert)
 $$</p>
-<h5 id="section-25"><strong>度的获取</strong>：</h5>
+<h4 id="section-25"><strong>度的获取</strong>：</h4>
 <ul>
 <li>顶点 $v_i$ 的边表长度就是其<strong>出度</strong>。</li>
 <li>若只使用普通邻接表，入边分散在其他顶点的边表中；求 $v_i$ 的入度需要访问全部顶点表头并遍历所有边表。</li>
@@ -428,18 +428,18 @@ $$</p>
 O(\lvert V\rvert+\lvert E\rvert)
 $$</p>
 <p>若另外建立<strong>逆邻接表</strong>，每条弧改为挂在弧头顶点之后，则可直接枚举入边、计算入度，但枚举出边会变得不便；十字链表相当于把两种方向的链同时保留下来。</p>
-<p><a class="note-image-link" href="/assets/408/images/90a61956aedf.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-邻接表示例.png"><img class="note-image" src="/assets/408/images/90a61956aedf.png" alt="DS-L21-邻接表示例.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/90a61956aedf.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-邻接表示例.png"><img class="note-image" src="/assets/408/images/90a61956aedf.png" alt="DS-L21-邻接表示例.png" width="1232" height="739" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>上半部分为无向图：每条无向边在两个端点的表中各出现一次。下半部分为有向图的普通邻接表：每条弧只在弧尾的出边表中出现一次。</p>
 </blockquote>
 <h3 id="section-26">21.2.4 特点与适用性</h3>
-<h5 id="section-27"><strong>优点</strong>：</h5>
+<h4 id="section-27"><strong>优点</strong>：</h4>
 <ul>
 <li>对稀疏图节省空间，空间随实际边数增长。</li>
 <li>枚举一个顶点的出边或无向邻接边时，只需遍历该顶点的边表。</li>
 <li>采用头插法时，若已知顶点下标且无需先判断重边，插入一条边表结点可在 $O(1)$ 时间完成。</li>
 </ul>
-<h5 id="section-28"><strong>缺陷</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E8%A1%A8%E7%BC%BA%E9%99%B7">#邻接表缺陷</a></h5>
+<h4 id="section-28"><strong>缺陷</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E8%A1%A8%E7%BC%BA%E9%99%B7">#邻接表缺陷</a></h4>
 <ul>
 <li>无向图的一条边保存两份冗余信息。</li>
 <li>普通有向邻接表只直接保存出边，查询入边和删除顶点时通常需要扫描所有边表。</li>
@@ -466,7 +466,7 @@ typedef struct {
     int vexnum, arcnum;
 } ALGraph;
 </code></pre>
-<h5 id="section-30"><strong>字段说明</strong>：</h5>
+<h4 id="section-30"><strong>字段说明</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -501,7 +501,7 @@ typedef struct {
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-31"><strong>易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E8%A1%A8%E6%98%93%E9%94%99">#邻接表易错</a></h5>
+<h4 id="section-31"><strong>易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E8%A1%A8%E6%98%93%E9%94%99">#邻接表易错</a></h4>
 <ul>
 <li>无向图中 <code>arcnum</code> 仍记真实边数 $\lvert E\rvert$，不是边表结点数 $2\lvert E\rvert$。</li>
 <li>边表的先后顺序不唯一，所以由邻接表得到的 DFS/BFS 遍历序列也可能不同。</li>
@@ -510,11 +510,11 @@ typedef struct {
 <hr>
 <h2 id="section-32">21.3 十字链表与邻接多重表</h2>
 <h3 id="section-33">21.3.1 十字链表</h3>
-<h5 id="section-34"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%8D%81%E5%AD%97%E9%93%BE%E8%A1%A8">#十字链表</a></h5>
+<h4 id="section-34"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%8D%81%E5%AD%97%E9%93%BE%E8%A1%A8">#十字链表</a></h4>
 <blockquote>
 <p>描述：十字链表是<strong>有向图</strong>的一种链式存储方式。一条弧同时被串入弧尾顶点的出弧链和弧头顶点的入弧链，因而能方便地访问出边和入边。</p>
 </blockquote>
-<h5 id="section-35"><strong>顶点结点</strong>：</h5>
+<h4 id="section-35"><strong>顶点结点</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -541,7 +541,7 @@ typedef struct {
 <li>顶点结点之间采用顺序存储。</li>
 <li><code>firstin</code> 方便找入边，<code>firstout</code> 方便找出边。</li>
 </ul>
-<h5 id="section-36"><strong>弧结点</strong>：</h5>
+<h4 id="section-36"><strong>弧结点</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -581,15 +581,15 @@ $$</p>
 <li>它通过 <code>tlink</code> 接到 $v_i$ 的出弧链。</li>
 <li>它通过 <code>hlink</code> 接到 $v_j$ 的入弧链。</li>
 </ul>
-<h5 id="section-37"><strong>空间复杂度</strong>：</h5>
+<h4 id="section-37"><strong>空间复杂度</strong>：</h4>
 <p>$$
 O(\lvert V\rvert+\lvert E\rvert)
 $$</p>
-<p><a class="note-image-link" href="/assets/408/images/02d2e31afe45.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-十字链表.png"><img class="note-image" src="/assets/408/images/02d2e31afe45.png" alt="DS-L21-十字链表.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/02d2e31afe45.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-十字链表.png"><img class="note-image" src="/assets/408/images/02d2e31afe45.png" alt="DS-L21-十字链表.png" width="1220" height="667" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>读图时从顶点结点的 <code>firstout</code> 沿 <code>tlink</code> 走，可枚举同一弧尾的全部出弧；从 <code>firstin</code> 沿 <code>hlink</code> 走，可枚举同一弧头的全部入弧。一条弧结点同时出现在这两条逻辑链中，但物理上只存一份。</p>
 </blockquote>
-<h5 id="section-38"><strong>优势</strong>：</h5>
+<h4 id="section-38"><strong>优势</strong>：</h4>
 <ul>
 <li>有向图中查询一个顶点的入弧和出弧都很方便。</li>
 <li>删除一条弧或删除一个顶点时，可以沿入弧链、出弧链处理相关弧，比普通邻接表更直接。</li>
@@ -597,7 +597,7 @@ $$</p>
 <li>经典十字链表的 <code>hlink</code>、<code>tlink</code> 通常仍是单向后继指针；若只给出两个端点而没有目标弧指针，删除前仍需在相应链中查找目标及其前驱，不能无条件宣称删除为 $O(1)$。</li>
 </ul>
 <h3 id="section-39">21.3.2 邻接多重表</h3>
-<h5 id="section-40"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E5%A4%9A%E9%87%8D%E8%A1%A8">#邻接多重表</a></h5>
+<h4 id="section-40"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%82%BB%E6%8E%A5%E5%A4%9A%E9%87%8D%E8%A1%A8">#邻接多重表</a></h4>
 <blockquote>
 <p>描述：邻接多重表是<strong>无向图</strong>的一种链式存储方式。每条无向边只建立一个边结点，但该结点同时链接到其两个端点的边链表中。</p>
 </blockquote>
@@ -647,18 +647,18 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-41"><strong>空间复杂度</strong>：</h5>
+<h4 id="section-41"><strong>空间复杂度</strong>：</h4>
 <p>$$
 O(\lvert V\rvert+\lvert E\rvert)
 $$</p>
-<h5 id="section-42"><strong>优势与限制</strong>：</h5>
+<h4 id="section-42"><strong>优势与限制</strong>：</h4>
 <ul>
 <li>每条无向边只保存一次，不再像普通无向邻接表那样保存两份边表结点。</li>
 <li>删除边、删除顶点等操作方便，因为一条边结点知道自己的两个端点及两条后继链接。</li>
 <li>邻接多重表<strong>只适用于无向图</strong>。</li>
 <li>与十字链表类似，“方便删除”不等于任何情况下都是 $O(1)$；若没有已知边结点或前驱信息，仍要先沿关联边链定位。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/ea1229478479.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-邻接多重表.png"><img class="note-image" src="/assets/408/images/ea1229478479.png" alt="DS-L21-邻接多重表.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/ea1229478479.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-邻接多重表.png"><img class="note-image" src="/assets/408/images/ea1229478479.png" alt="DS-L21-邻接多重表.png" width="1237" height="668" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>遍历顶点 $i$ 的关联边时，每到一个边结点都要先判断 $i$ 等于 <code>ivex</code> 还是 <code>jvex</code>：前者沿 <code>ilink</code>，后者沿 <code>jlink</code>。同一边结点由两个端点共享。</p>
 </blockquote>
@@ -711,7 +711,7 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-44"><strong>选择口诀</strong>：</h5>
+<h4 id="section-44"><strong>选择口诀</strong>：</h4>
 <blockquote>
 <p>稠密图查边选矩阵；稀疏图遍历邻边选邻接表；有向图还要频繁查入边选十字链表；无向图还要频繁删边删点选邻接多重表。</p>
 </blockquote>
@@ -768,14 +768,14 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-47"><strong>易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%9B%BE%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C">#图基本操作</a></h5>
+<h4 id="section-47"><strong>易错点</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%9B%BE%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C">#图基本操作</a></h4>
 <ul>
 <li><code>AddEdge</code> 是添加边；原课件文字“向图中删除该边”为笔误，应按函数名和上下文理解为“添加该边”。</li>
 <li>对有向图，<code>Adjacent(G,x,y)</code> 判断的是 $x\to y$，不能把 $y\to x$ 当作同一条弧。</li>
 <li>删除顶点不只是删除顶点表项，还必须删除所有与该顶点关联的边或弧。</li>
 </ul>
 <h3 id="section-48">21.4.2 判断邻接：<code>Adjacent(G, x, y)</code></h3>
-<h5 id="section-49"><strong>邻接矩阵</strong>：</h5>
+<h4 id="section-49"><strong>邻接矩阵</strong>：</h4>
 <p>直接检查矩阵元素：</p>
 <p>$$
 A[x][y]
@@ -784,7 +784,7 @@ $$</p>
 <p>$$
 O(1)
 $$</p>
-<h5 id="section-50"><strong>邻接表</strong>：</h5>
+<h4 id="section-50"><strong>邻接表</strong>：</h4>
 <p>在顶点 $x$ 的边表中顺序查找 $y$。有向图检查的是 $x$ 的出边表，复杂度为 $O(\operatorname{OD}(x))$；无向图为 $O(\deg(x))$。最坏情况下课件统一记为：</p>
 <p>$$
 O(\lvert V\rvert)
@@ -833,13 +833,13 @@ $$</p>
 </tbody>
 </table></div>
 <h3 id="section-52">21.4.4 插入顶点：<code>InsertVertex(G, x)</code></h3>
-<h5 id="section-53"><strong>邻接矩阵</strong>：</h5>
+<h4 id="section-53"><strong>邻接矩阵</strong>：</h4>
 <ul>
 <li>若最大容量已经预留，且整张矩阵在建图时已经统一初始化为“无边”，插入孤立顶点只需写顶点表并增加 <code>vexnum</code>，课件记为 $O(1)$。</li>
 <li>若新增的行、列尚未初始化，则需要写入 $2\lvert V\rvert+1$ 个无边标记，时间为 $O(\lvert V\rvert)$。</li>
 <li>若容量不足而重新分配并复制整个矩阵，代价可达 $O(\lvert V\rvert^2)$。</li>
 </ul>
-<h5 id="section-54"><strong>邻接表</strong>：</h5>
+<h4 id="section-54"><strong>邻接表</strong>：</h4>
 <ul>
 <li>新增一个顶点表头，将 <code>first</code> 置空即可。</li>
 <li>时间复杂度：</li>
@@ -847,7 +847,7 @@ $$</p>
 <p>$$
 O(1)
 $$</p>
-<p><a class="note-image-link" href="/assets/408/images/96ef2d34822e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-插入顶点.png"><img class="note-image" src="/assets/408/images/96ef2d34822e.png" alt="DS-L21-插入顶点.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/96ef2d34822e.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L21-插入顶点.png"><img class="note-image" src="/assets/408/images/96ef2d34822e.png" alt="DS-L21-插入顶点.png" width="978" height="760" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>新顶点 $X$ 暂时没有关联边，所以对应的新行和新列都为 $0$；带权图则应填入约定的无边标记，并将对角线按题意设为 $0$。</p>
 </blockquote>
@@ -898,14 +898,14 @@ $$</p>
 <li>复杂度口径：邻接矩阵判重并写入都是 $O(1)$；邻接表在“题目已保证边不存在”或“允许平行边”且采用头插法时为 $O(1)$。若接口必须先确认边不存在，则普通邻接表还要先查找，代价为 $O(\operatorname{OD}(x))$ 或 $O(\deg(x))$，最坏 $O(\lvert V\rvert)$。</li>
 </ul>
 <h3 id="section-57">21.4.7 删除边与权值操作</h3>
-<h5 id="section-58"><strong>删除边</strong>：<code>RemoveEdge(G, x, y)</code></h5>
+<h4 id="section-58"><strong>删除边</strong>：<code>RemoveEdge(G, x, y)</code></h4>
 <ul>
 <li>邻接矩阵中将对应位置改为 $0$ 或 $\infty$；无向图同时修改两个对称位置，时间为 $O(1)$。</li>
 <li>有向邻接表在 $x$ 的出边表中查找并摘除 $y$，时间为 $O(\operatorname{OD}(x))$。</li>
 <li>无向邻接表需分别从 $x$、$y$ 的边表摘除对称结点，时间为 $O(\deg(x)+\deg(y))$。</li>
 <li>十字链表、邻接多重表能从两类关联链处理同一弧/边；若已持有目标结点及所需前驱，修改链接可为 $O(1)$，否则仍要计入定位目标和前驱的时间。</li>
 </ul>
-<h5 id="section-59"><strong>边权值</strong>：</h5>
+<h4 id="section-59"><strong>边权值</strong>：</h4>
 <ul>
 <li><code>Get_edge_value(G,x,y)</code>：读取边 $(x,y)$ 或弧 $\langle x,y\rangle$ 的权值。</li>
 <li><code>Set_edge_value(G,x,y,v)</code>：将对应边权改为 $v$。</li>
@@ -945,26 +945,26 @@ $$</p>
 </ul>
 <h2 id="section-62">21.5 题型与复盘</h2>
 <h3 id="section-63">21.5.1 常见题型</h3>
-<h5 id="section-64"><strong>题型一：由图写邻接矩阵或邻接表</strong></h5>
+<h4 id="section-64"><strong>题型一：由图写邻接矩阵或邻接表</strong></h4>
 <ul>
 <li>先给顶点确定编号顺序。</li>
 <li>无向图矩阵要检查对称性；无向边在邻接表中必须写两次。</li>
 <li>有向图按弧尾建立边表，不能反向写入。</li>
 <li>带权图的无边位置按题意填 $\infty$ 或其他约定值。</li>
 </ul>
-<h5 id="section-65"><strong>题型二：由邻接矩阵求度</strong></h5>
+<h4 id="section-65"><strong>题型二：由邻接矩阵求度</strong></h4>
 <ul>
 <li>无自环无向图：数任一行的非零元素；若允许自环，主对角线上的自环对度贡献 $2$。</li>
 <li>有向图：行和为出度，列和为入度，二者和为总度。</li>
 <li>注意权值不为 $0$ 的带权图依旧按“是否有边”计数，而不是把权值相加。</li>
 </ul>
-<h5 id="section-66"><strong>题型三：邻接矩阵幂的含义</strong></h5>
+<h4 id="section-66"><strong>题型三：邻接矩阵幂的含义</strong></h4>
 <ul>
 <li>$A^2[i][j]$：从 $i$ 到 $j$ 的长度为 $2$ 的游走数。</li>
 <li>$A^k[i][j]$：从 $i$ 到 $j$ 的长度为 $k$ 的游走数。</li>
 <li>游走长度按经过的边数计算，不是经过的顶点数；游走允许重复顶点或边。</li>
 </ul>
-<h5 id="section-67"><strong>题型四：存储结构选择</strong></h5>
+<h4 id="section-67"><strong>题型四：存储结构选择</strong></h4>
 <ul>
 <li>顶点很多、边很少：邻接表。</li>
 <li>顶点之间关系接近完全图、常判两点是否相邻：邻接矩阵。</li>
@@ -1033,6 +1033,6 @@ $$</p>
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

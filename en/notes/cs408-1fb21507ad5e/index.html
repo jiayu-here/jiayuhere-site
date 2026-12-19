@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-1fb21507ad5e/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-1fb21507ad5e/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -134,7 +134,7 @@
 </blockquote>
 <h2 id="section-1">26.1 二叉排序树</h2>
 <h3 id="section-2">26.1.1 定义与中序性质</h3>
-<h5 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91">#二叉排序树</a> <a class="note-concept-tag" href="/en/notes/?tag=%23BST">#BST</a></h5>
+<h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91">#二叉排序树</a> <a class="note-concept-tag" href="/en/notes/?tag=%23BST">#BST</a></h4>
 <blockquote>
 <p>描述：二叉排序树（Binary Search Tree，BST）是一棵空树，或满足以下性质的二叉树：任一结点的左子树关键字均小于该结点关键字，右子树关键字均大于该结点关键字，左右子树也分别是 BST。</p>
 </blockquote>
@@ -146,12 +146,12 @@ $$</p>
 <li>对 BST 做<strong>中序遍历</strong>会得到严格递增序列；这是判断一棵树是否满足 BST 关键字次序的直接方法。</li>
 <li>BST 的形状由插入顺序决定。同一批关键字可构成不同形状的 BST，不同插入序列也可能得到同一棵树。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/79adb7b65a57.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-BST性质.png"><img class="note-image" src="/assets/408/images/79adb7b65a57.png" alt="DS-L26-BST性质.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/79adb7b65a57.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-BST性质.png"><img class="note-image" src="/assets/408/images/79adb7b65a57.png" alt="DS-L26-BST性质.png" width="668" height="429" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>对任一结点，左子树所有关键字都小于它，右子树所有关键字都大于它；该条件必须对子树中的<strong>全部结点</strong>成立，而不只是比较直接孩子。</p>
 </blockquote>
 <h3 id="section-4">26.1.2 查找与插入</h3>
-<h5 id="section-5"><strong>查找过程</strong>：</h5>
+<h4 id="section-5"><strong>查找过程</strong>：</h4>
 <pre><code class="language-c">typedef struct BSTNode {
     KeyType key;
     struct BSTNode *lchild, *rchild;
@@ -172,7 +172,7 @@ BSTNode *BST_Search(BSTree T, KeyType key) {
 <li>非递归查找的额外空间为 $O(1)$；递归写法的调用栈深度为树高 $h$，空间为 $O(h)$。</li>
 <li>查找失败落到空指针时结束，不能在空指针上继续取 <code>key</code>。</li>
 </ul>
-<h5 id="section-6"><strong>插入过程</strong>：</h5>
+<h4 id="section-6"><strong>插入过程</strong>：</h4>
 <ol>
 <li>按普通 BST 查找规则向下走，直到遇到空指针。</li>
 <li>将新结点作为该空指针位置的叶结点。</li>
@@ -203,7 +203,7 @@ void Create_BST(BSTree *T, KeyType keys[], int n) {
 </code></pre>
 <p>例如依次插入 $50,66,60,26,21,30,70,68$，每个新键都从根开始比较并落到唯一的空指针位置；交换插入次序可能改变树形和 ASL。</p>
 <h3 id="section-7">26.1.3 删除</h3>
-<h5 id="section-8"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BST%E5%88%A0%E9%99%A4">#BST删除</a></h5>
+<h4 id="section-8"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23BST%E5%88%A0%E9%99%A4">#BST删除</a></h4>
 <blockquote>
 <p>描述：删除结点后既要保持连通结构，也要保持左小右大的 BST 性质。按被删结点的孩子数分为三类。</p>
 </blockquote>
@@ -233,14 +233,14 @@ void Create_BST(BSTree *T, KeyType keys[], int n) {
 </tr>
 </tbody>
 </table></div>
-<h5 id="section-9"><strong>直接前驱与直接后继</strong>：</h5>
+<h4 id="section-9"><strong>直接前驱与直接后继</strong>：</h4>
 <ul>
 <li>直接前驱：被删结点<strong>左子树中最右下</strong>的结点，即左子树最大关键字。</li>
 <li>直接后继：被删结点<strong>右子树中最左下</strong>的结点，即右子树最小关键字。</li>
 <li>只替换关键字再删除前驱/后继结点，或直接调整指针均可；答题时需交代清楚采取的方式。</li>
 <li>不能随便选左子树或右子树中的一个结点替代根。只有前驱/后继才能保证替换后两边仍满足大小关系。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/71e9bf8fbff6.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-BST删除.png"><img class="note-image" src="/assets/408/images/71e9bf8fbff6.png" alt="DS-L26-BST删除.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/71e9bf8fbff6.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-BST删除.png"><img class="note-image" src="/assets/408/images/71e9bf8fbff6.png" alt="DS-L26-BST删除.png" width="477" height="376" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>删除图中的 $z=50$ 时，可取其右子树最小结点 $p=60$ 作为直接后继：先用 $60$ 替换 $50$，再在原位置删除 $60$。后一步至多属于“叶结点”或“只有一个孩子”的简单情况。</p>
 </blockquote>
@@ -257,7 +257,7 @@ $$</p>
 <li>最坏时每个结点只有一个孩子，BST 退化为链表，$h=n$，查找、插入和删除都为 $O(n)$。</li>
 <li>没有给出树形或插入序列的概率模型时，不能笼统断言普通 BST 的“平均复杂度必为 $O(\log n)$”；随机插入等常见模型下才有期望 $O(\log n)$。</li>
 </ul>
-<h5 id="section-11"><strong>成功与失败 ASL</strong>：</h5>
+<h4 id="section-11"><strong>成功与失败 ASL</strong>：</h4>
 <ul>
 <li>成功查找按内部结点层数统计。图示 8 个关键字的层数分布为 $1,2,4,1$，故：</li>
 </ul>
@@ -272,7 +272,7 @@ $$</p>
 <li>含 $n$ 个内部结点的二叉树有 $n+1$ 个空指针位置，每个位置对应一个失败区间。</li>
 <li>失败结果画成外部结点时，真正发生的关键字比较停在其父结点，所以失败查找长度等于<strong>父结点层数</strong>；若把根深度记为 $0$，则等于外部结点深度。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/90824a2b9261.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-BST失败ASL.png"><img class="note-image" src="/assets/408/images/90824a2b9261.png" alt="DS-L26-BST失败ASL.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/90824a2b9261.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-BST失败ASL.png"><img class="note-image" src="/assets/408/images/90824a2b9261.png" alt="DS-L26-BST失败ASL.png" width="791" height="597" loading="lazy" decoding="async"></a></p>
 <p>图中 9 个失败区间里，7 个需比较 $3$ 次，2 个需比较 $4$ 次。若各失败区间等概率被查找，则：</p>
 <p>$$
 \begin{aligned}
@@ -284,7 +284,7 @@ $$</p>
 <hr>
 <h2 id="section-12">26.2 平衡二叉树（AVL）</h2>
 <h3 id="section-13">26.2.1 定义与高度</h3>
-<h5 id="section-14"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%B9%B3%E8%A1%A1%E4%BA%8C%E5%8F%89%E6%A0%91">#平衡二叉树</a> <a class="note-concept-tag" href="/en/notes/?tag=%23AVL%E6%A0%91">#AVL树</a></h5>
+<h4 id="section-14"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%B9%B3%E8%A1%A1%E4%BA%8C%E5%8F%89%E6%A0%91">#平衡二叉树</a> <a class="note-concept-tag" href="/en/notes/?tag=%23AVL%E6%A0%91">#AVL树</a></h4>
 <blockquote>
 <p>描述：AVL 树是一棵 BST，且任一结点左右子树高度之差的绝对值不超过 $1$。</p>
 </blockquote>
@@ -306,7 +306,7 @@ N_0=0,\quad N_1=1,\quad
 N_h=N_{h-1}+N_{h-2}+1\ (h\ge2)
 $$</p>
 <p>因此 $N_h=F_{h+2}-1$，AVL 树高度为 $O(\log n)$，查找、插入、删除的时间复杂度均为 $O(\log n)$。</p>
-<p><a class="note-image-link" href="/assets/408/images/c78d81b0fc90.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL平衡因子.png"><img class="note-image" src="/assets/408/images/c78d81b0fc90.png" alt="DS-L26-AVL平衡因子.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/c78d81b0fc90.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL平衡因子.png"><img class="note-image" src="/assets/408/images/c78d81b0fc90.png" alt="DS-L26-AVL平衡因子.png" width="675" height="560" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图中采用 $BF=h_{\text{左}}-h_{\text{右}}$：左高为正、右高为负。若题目采用相反定义，只是符号相反，树是否平衡与旋转方向不变。</p>
 </blockquote>
@@ -359,11 +359,11 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<p><a class="note-image-link" href="/assets/408/images/07798eafcaf0.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL四类旋转.png"><picture><source srcset="/assets/408/previews/07798eafcaf0.webp" type="image/webp"><img class="note-image" src="/assets/408/images/07798eafcaf0.png" alt="DS-L26-AVL四类旋转.png" loading="lazy" decoding="async"></picture></a></p>
+<p><a class="note-image-link" href="/assets/408/images/07798eafcaf0.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL四类旋转.png"><picture><source srcset="/assets/408/previews/07798eafcaf0.webp" type="image/webp"><img class="note-image" src="/assets/408/images/07798eafcaf0.png" alt="DS-L26-AVL四类旋转.png" width="3546" height="1127" loading="lazy" decoding="async"></picture></a></p>
 <blockquote>
 <p>上排是 LL、RR 单旋，下排是 LR、RL 双旋。判断类型只看从最小不平衡根 $A$ 到插入点的前两步方向；旋转后 $A,B,C$ 的中序次序必须保持不变。</p>
 </blockquote>
-<h5 id="section-17"><strong>LL 右旋的结构</strong>：</h5>
+<h4 id="section-17"><strong>LL 右旋的结构</strong>：</h4>
 <p>设 $B$ 为 $A$ 的左孩子，$T_2$ 为 $B$ 的右子树。右旋后 $B$ 成为该子树的新根，$A$ 成为 $B$ 的右孩子，$T_2$ 成为 $A$ 的左子树：</p>
 <pre><code class="language-text">        A                 B
        / \               / \
@@ -372,8 +372,8 @@ $$</p>
     T1 T2                 T2 T4
 </code></pre>
 <p>由于 $T_2$ 的全部关键字大于 $B$ 且小于 $A$，它移动后仍符合 BST 次序。</p>
-<h5 id="section-18"><strong>插入 67 的例子</strong>：</h5>
-<p><a class="note-image-link" href="/assets/408/images/efade23161b0.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL插入67.png"><img class="note-image" src="/assets/408/images/efade23161b0.png" alt="DS-L26-AVL插入67.png" loading="lazy" decoding="async"></a></p>
+<h4 id="section-18"><strong>插入 67 的例子</strong>：</h4>
+<p><a class="note-image-link" href="/assets/408/images/efade23161b0.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL插入67.png"><img class="note-image" src="/assets/408/images/efade23161b0.png" alt="DS-L26-AVL插入67.png" width="1738" height="726" loading="lazy" decoding="async"></a></p>
 <p>新结点 $67$ 插到 $68$ 的左侧后，沿祖先向上第一个失衡结点是 $70$，路径为“左-左”，属于 LL 型；对 $70$ 右单旋后，以 $68$ 为该局部子树的新根，$67&lt;68&lt;70$ 的中序次序不变。</p>
 <h3 id="section-19">题型：<a class="note-concept-tag" href="/en/notes/?tag=%23AVL%E6%8F%92%E5%85%A5%E4%B8%8E%E6%97%8B%E8%BD%AC">#AVL插入与旋转</a></h3>
 <h4 id="section-20">第一部分：解题方法</h4>
@@ -451,11 +451,11 @@ $$</p>
 <li>当 $BF(A)=+2, BF(B)=0$ 时仍对 $A$ 右单旋；当 $BF(A)=-2, BF(B)=0$ 时仍对 $A$ 左单旋。</li>
 <li>这个边界下，旋转后的局部子树高度与删除前相同，故更高祖先不再因本次删除继续失衡，可以停止向上传播；若 $BF(B)\ne0$，旋转后局部高度可能继续降低，仍须检查祖先。</li>
 </ul>
-<p><a class="note-image-link" href="/assets/408/images/ae616a0eec74.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL删除前.png"><img class="note-image" src="/assets/408/images/ae616a0eec74.png" alt="DS-L26-AVL删除前.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/ae616a0eec74.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL删除前.png"><img class="note-image" src="/assets/408/images/ae616a0eec74.png" alt="DS-L26-AVL删除前.png" width="943" height="637" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>删除使结点 $75$ 左侧高度下降后，$75$ 右重；其较高孩子为 $80$，较高方向继续在右侧，属于 RR 型。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/15b1f6deb245.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL删除后.png"><img class="note-image" src="/assets/408/images/15b1f6deb245.png" alt="DS-L26-AVL删除后.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/15b1f6deb245.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL删除后.png"><img class="note-image" src="/assets/408/images/15b1f6deb245.png" alt="DS-L26-AVL删除后.png" width="970" height="577" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>对 $75$ 左单旋后，$80$ 成为局部根，$75$ 与 $90$ 分居左右；随后仍需继续检查更高祖先是否失衡。</p>
 </blockquote>
@@ -520,7 +520,7 @@ $$</p>
 <p><strong>WARNING</strong> · “调整是常数时间”要分清对象
 一次旋转或染色是 $O(1)$；红黑树插入最多旋转 $2$ 次，删除修复在常见实现中最多旋转 $3$ 次，但颜色修复可能沿祖先链上传，因此整个插入、删除仍按 $O(\log n)$ 计，不能把完整调整过程写成无条件 $O(1)$。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/e17e17e3789c.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL红黑树对比.png"><img class="note-image" src="/assets/408/images/e17e17e3789c.png" alt="DS-L26-AVL红黑树对比.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/e17e17e3789c.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL红黑树对比.png"><img class="note-image" src="/assets/408/images/e17e17e3789c.png" alt="DS-L26-AVL红黑树对比.png" width="1643" height="863" loading="lazy" decoding="async"></a></p>
 <h3 id="section-28">26.4.2 五条定义性质</h3>
 <p>本节仍按关键字互异处理；若实现允许重复键，必须固定相等键策略。红黑树满足：</p>
 <ol>
@@ -535,7 +535,7 @@ $$</p>
 <p><strong>IMPORTANT</strong> · “黑路同”的方向
 比较的是同一结点到各后代 <code>NIL</code> 叶的路径，不是“任意结点到根”的路径，也不是“到任意普通结点”的路径。</p>
 </blockquote>
-<p><a class="note-image-link" href="/assets/408/images/42d3db26bbf9.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-红黑树性质.png"><img class="note-image" src="/assets/408/images/42d3db26bbf9.png" alt="DS-L26-红黑树性质.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/42d3db26bbf9.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-红黑树性质.png"><img class="note-image" src="/assets/408/images/42d3db26bbf9.png" alt="DS-L26-红黑树性质.png" width="1045" height="533" loading="lazy" decoding="async"></a></p>
 <p>一种常见结点定义为：</p>
 <pre><code class="language-c">typedef enum { RED, BLACK } Color;
 
@@ -557,7 +557,7 @@ typedef struct RBNode {
 h\le2\log_2(n+1)
 $$</p>
 <p>所以查找、插入和删除的最坏时间均为 $O(\log n)$。</p>
-<p><a class="note-image-link" href="/assets/408/images/2041b8998db4.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-红黑树高度界.png"><img class="note-image" src="/assets/408/images/2041b8998db4.png" alt="DS-L26-红黑树高度界.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/2041b8998db4.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-红黑树高度界.png"><img class="note-image" src="/assets/408/images/2041b8998db4.png" alt="DS-L26-红黑树高度界.png" width="1654" height="884" loading="lazy" decoding="async"></a></p>
 <hr>
 <h2 id="section-30">26.5 红黑树的插入与删除</h2>
 <h3 id="section-31">26.5.1 插入修复</h3>
@@ -652,7 +652,7 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<p><a class="note-image-link" href="/assets/408/images/407e1276edfb.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-红黑树插入结果.png"><img class="note-image" src="/assets/408/images/407e1276edfb.png" alt="DS-L26-红黑树插入结果.png" loading="lazy" decoding="async"></a></p>
+<p><a class="note-image-link" href="/assets/408/images/407e1276edfb.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-红黑树插入结果.png"><img class="note-image" src="/assets/408/images/407e1276edfb.png" alt="DS-L26-红黑树插入结果.png" width="751" height="515" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>最终中序序列为 $15,17,18,23,27,34$；所有红结点的孩子均黑，从根到各 <code>NIL</code> 的黑结点数相同。</p>
 </blockquote>
@@ -777,6 +777,6 @@ $$</p>
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

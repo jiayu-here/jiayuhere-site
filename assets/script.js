@@ -3,6 +3,11 @@ const siteNav = document.querySelector("#siteNav");
 const siteHeader = document.querySelector(".site-header");
 const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
 const t = (chinese, english) => isEnglish ? english : chinese;
+const normalizeSearch = (value) => String(value || "")
+  .replace(/[\uFF01-\uFF5E]/g, (character) => String.fromCharCode(character.charCodeAt(0) - 0xFEE0))
+  .replaceAll("\u3000", " ")
+  .normalize("NFC")
+  .toLowerCase();
 
 const newTabHint = t("（在新标签页打开）", " (opens in new tab)");
 const markNewTabLinks = (root = document) => {
@@ -184,6 +189,7 @@ const dialogInput = searchDialog.querySelector("input");
 const dialogStatus = searchDialog.querySelector(".search-dialog-status");
 const dialogResults = searchDialog.querySelector(".search-results");
 let searchIndexPromise;
+let searchRequest = 0;
 const debounce = (callback, delay = 120) => {
   let timer;
   return (...args) => {
@@ -197,13 +203,23 @@ const loadSearchIndex = () => {
     .then((response) => {
       if (!response.ok) throw new Error("Search index unavailable");
       return response.json();
+    })
+    .then((index) => {
+      if (!Array.isArray(index)) throw new Error("Invalid search index");
+      return index;
+    })
+    .catch((error) => {
+      searchIndexPromise = undefined;
+      throw error;
     });
   return searchIndexPromise;
 };
 
 const renderSearchResults = async () => {
   if (!dialogInput || !dialogStatus || !dialogResults) return;
-  const query = dialogInput.value.trim().toLowerCase();
+  const request = ++searchRequest;
+  const query = normalizeSearch(dialogInput.value).trim();
+  const isCurrentRequest = () => request === searchRequest && normalizeSearch(dialogInput.value).trim() === query;
   dialogResults.replaceChildren();
   if (!query) {
     dialogResults.setAttribute("aria-busy", "false");
@@ -217,13 +233,14 @@ const renderSearchResults = async () => {
   dialogStatus.textContent = t("正在搜索…", "Searching…");
   try {
     const index = await loadSearchIndex();
+    if (!isCurrentRequest()) return;
     const terms = query.split(/\s+/).filter(Boolean);
     const matches = index.map((item) => {
-      const title = String(item.title || "").toLowerCase();
-      const description = String(item.description || "").toLowerCase();
-      const category = String(item.category || "").toLowerCase();
-      const tags = (item.tags || []).map((tag) => String(tag).toLowerCase());
-      const keywords = String(item.keywords || "").toLowerCase();
+      const title = normalizeSearch(item.title);
+      const description = normalizeSearch(item.description);
+      const category = normalizeSearch(item.category);
+      const tags = (item.tags || []).map(normalizeSearch);
+      const keywords = normalizeSearch(item.keywords);
       const haystack = [title, description, category, ...tags, keywords].join(" ");
       if (!terms.every((term) => haystack.includes(term))) return null;
       let score = title === query ? 160 : title.startsWith(query) ? 110 : title.includes(query) ? 80 : 0;
@@ -262,10 +279,20 @@ const renderSearchResults = async () => {
       dialogResults.append(link);
     });
   } catch {
+    if (!isCurrentRequest()) return;
     dialogStatus.classList.add("is-error");
     dialogStatus.textContent = t("搜索内容暂时无法加载，请稍后重试。", "Search is temporarily unavailable. Please try again later.");
+    const retry = document.createElement("button");
+    retry.className = "button secondary-button";
+    retry.type = "button";
+    retry.textContent = t("重试搜索", "Retry search");
+    retry.addEventListener("click", () => {
+      dialogInput.focus();
+      renderSearchResults();
+    });
+    dialogResults.append(retry);
   } finally {
-    dialogResults.setAttribute("aria-busy", "false");
+    if (request === searchRequest) dialogResults.setAttribute("aria-busy", "false");
   }
 };
 
@@ -350,7 +377,7 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-const codeScrollAreas = [];
+const horizontalScrollAreas = [];
 const codeBlocks = document.querySelectorAll(".prose pre");
 codeBlocks.forEach((pre, index) => {
   const code = pre.querySelector("code");
@@ -388,8 +415,8 @@ codeBlocks.forEach((pre, index) => {
   }
   pre.before(wrapper);
   wrapper.append(button, status, pre);
-  codeScrollAreas.push({
-    pre,
+  horizontalScrollAreas.push({
+    element: pre,
     label: language
       ? t(
         `${language.toUpperCase()} 代码块 ${index + 1}/${codeBlocks.length}，可横向滚动`,
@@ -402,25 +429,40 @@ codeBlocks.forEach((pre, index) => {
   });
 });
 
-const syncCodeScrollAccess = () => {
-  codeScrollAreas.forEach(({ pre, label }) => {
-    if (pre.scrollWidth > pre.clientWidth + 1) {
-      pre.tabIndex = 0;
-      pre.setAttribute("role", "region");
-      pre.setAttribute("aria-label", label);
+const noteTables = document.querySelectorAll(".note-table-scroll");
+noteTables.forEach((element, index) => {
+  horizontalScrollAreas.push({
+    element,
+    content: element.querySelector("table"),
+    label: t(
+      `表格 ${index + 1}/${noteTables.length}，可横向滚动`,
+      `Table ${index + 1} of ${noteTables.length}, horizontally scrollable`
+    )
+  });
+});
+
+const syncHorizontalScrollAccess = () => {
+  horizontalScrollAreas.forEach(({ element, label }) => {
+    if (element.scrollWidth > element.clientWidth + 1) {
+      element.tabIndex = 0;
+      element.setAttribute("role", "region");
+      element.setAttribute("aria-label", label);
     } else {
-      pre.removeAttribute("tabindex");
-      pre.removeAttribute("role");
-      pre.removeAttribute("aria-label");
+      element.removeAttribute("tabindex");
+      element.removeAttribute("role");
+      element.removeAttribute("aria-label");
     }
   });
 };
-syncCodeScrollAccess();
-if (codeScrollAreas.length && "ResizeObserver" in window) {
-  const codeScrollObserver = new ResizeObserver(syncCodeScrollAccess);
-  codeScrollAreas.forEach(({ pre }) => codeScrollObserver.observe(pre));
-} else if (codeScrollAreas.length) {
-  window.addEventListener("resize", syncCodeScrollAccess, { passive: true });
+syncHorizontalScrollAccess();
+if (horizontalScrollAreas.length && "ResizeObserver" in window) {
+  const scrollObserver = new ResizeObserver(syncHorizontalScrollAccess);
+  horizontalScrollAreas.forEach(({ element, content }) => {
+    scrollObserver.observe(element);
+    if (content) scrollObserver.observe(content);
+  });
+} else if (horizontalScrollAreas.length) {
+  window.addEventListener("resize", syncHorizontalScrollAccess, { passive: true });
 }
 
 const systemFlowScrollAreas = [];
@@ -467,7 +509,7 @@ if (systemFlowScrollAreas.length && "ResizeObserver" in window) {
   window.addEventListener("resize", syncSystemFlowScrollAccess, { passive: true });
 }
 
-document.querySelectorAll(".prose h2[id]").forEach((heading) => {
+document.querySelectorAll(".prose :is(h2, h3, h4, h5, h6)[id]").forEach((heading) => {
   const sectionTitle = heading.textContent?.trim() || t("本节", "this section");
   const anchor = document.createElement("a");
   anchor.className = "section-anchor";
@@ -545,12 +587,12 @@ const closeAutoOpenedNoteGroups = () => {
 
 const updateContentList = ({ autoExpandMatchingNotes = false, expandAllMatchingNotes = false } = {}) => {
   if (!contentCards.length && !resourceItems.length) return;
-  const query = searchInput?.value.trim().toLowerCase() || "";
+  const query = normalizeSearch(searchInput?.value).trim();
   let visibleCount = 0;
 
   contentCards.forEach((card) => {
     const matchesFilter = activeFilter === "all" || card.dataset.category === activeFilter;
-    const searchableText = card.dataset.search || card.textContent?.toLowerCase() || "";
+    const searchableText = normalizeSearch(card.dataset.search || card.textContent);
     const matchesQuery = !query || searchableText.includes(query);
     const visible = matchesFilter && matchesQuery;
     card.classList.toggle("is-hidden", !visible);
@@ -561,7 +603,7 @@ const updateContentList = ({ autoExpandMatchingNotes = false, expandAllMatchingN
     const group = item.closest(".resource-group");
     const groupName = group?.querySelector("h2")?.textContent || "";
     const link = item.querySelector("a");
-    const searchableText = `${groupName} ${item.textContent || ""} ${link?.href || ""}`.toLowerCase();
+    const searchableText = normalizeSearch(`${groupName} ${item.textContent || ""} ${link?.href || ""}`);
     const visible = !query || searchableText.includes(query);
     item.classList.toggle("is-hidden", !visible);
     if (visible) visibleCount += 1;

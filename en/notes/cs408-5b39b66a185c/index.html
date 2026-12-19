@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-5b39b66a185c/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-5b39b66a185c/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -159,8 +159,8 @@ $$</p>
 <h2 id="section-3">5.3 激活函数</h2>
 <h3 id="section-4">5.3.1 阶跃函数</h3>
 <p>理想二值神经元可使用阶跃函数：</p>
-<h1 id="section-5">$$
-\operatorname{sgn}(x)</h1>
+<h2 id="section-5">$$
+\operatorname{sgn}(x)</h2>
 <p>\begin{cases}
 1,&amp;x\geq0,\
 0,&amp;x&lt;0.
@@ -184,7 +184,7 @@ $$</p>
 <li>Sigmoid 连续、单调、可导，输出范围为 $(0,1)$。</li>
 <li>当 $|x|$ 很大时导数接近 $0$，深层网络中可能出现梯度消失；本节 BP 推导仍以 Sigmoid 为例。</li>
 </ul>
-<h2 id="section-7">5.4 多层前馈网络</h2>
+<h3 id="section-7">5.4 多层前馈网络</h3>
 <ul>
 <li>含隐层的网络称为多层网络。</li>
 <li>前馈网络要求连接构成有向无环计算图，信息沿拓扑顺序从输入流向输出；它不含形成环的反馈连接，但可以有跨层跳连或残差连接。“只能连接相邻层”是特定分层网络结构的约束，不是前馈网络的定义。</li>
@@ -192,7 +192,7 @@ $$</p>
 <li>隐层和输出层神经元执行加权、阈值和激活计算，也称功能单元。</li>
 <li>输入特征有 $d$ 维时，输入层有 $d$ 个输入结点；输出有 $l$ 个分量时，输出层有 $l$ 个结点；中间可设置 $q$ 个隐层神经元。</li>
 </ul>
-<h2 id="section-8">5.5 万有逼近能力</h2>
+<h3 id="section-8">5.5 万有逼近能力</h3>
 <ul>
 <li>具有足够多神经元的单隐层前馈网络，在适当激活函数等条件下，能以任意精度逼近紧集上的连续函数。</li>
 <li>该结论说明满足条件的函数逼近问题存在神经网络表示解。</li>
@@ -200,7 +200,7 @@ $$</p>
 <li>隐层神经元数量仍需结合验证集、正则化和实际计算资源选择；源资料将常见方法概括为试错。</li>
 <li>源资料还从表达能力角度提到神经网络可表示图灵可计算过程；这同样是“存在性/表达能力”结论，不等于训练一定高效成功。</li>
 </ul>
-<h2 id="section-9">5.6 BP 算法的网络与符号</h2>
+<h3 id="section-9">5.6 BP 算法的网络与符号</h3>
 <p>给定训练集</p>
 <p>$$
 D=
@@ -249,7 +249,7 @@ E_k
 \sum_{j=1}^{l}
 \left(\hat y_j^k-y_j^k\right)^2.
 $$</p>
-<h2 id="section-10">5.7 参数数量</h2>
+<h3 id="section-10">5.7 参数数量</h3>
 <p>需要学习的参数包括：</p>
 <ul>
 <li>输入层到隐层的 $dq$ 个权重。</li>
@@ -262,13 +262,13 @@ $$</p>
 dq+ql+q+l
 =(d+l+1)q+l.
 $$</p>
-<h2 id="section-11">5.8 BP 误差逆传播</h2>
+<h3 id="section-11">5.8 BP 误差逆传播</h3>
 <p>BP 是迭代学习算法。每轮先前向计算输出和误差，再依据链式法则把误差信号从输出层传回隐层，最后沿目标函数负梯度方向更新参数。</p>
 <p>设学习率为 $\eta$，基本梯度更新形式为</p>
 <p>$$
 \Delta p=-\eta\frac{\partial E_k}{\partial p}.
 $$</p>
-<h3 id="section-12">5.8.1 输出层误差信号</h3>
+<h4 id="section-12">5.8.1 输出层误差信号</h4>
 <p>定义输出结点 $j$ 的误差信号</p>
 <p>$$
 g_j
@@ -292,8 +292,8 @@ g_j
 (y_j^k-\hat y_j^k).
 $$</p>
 <p>权重 $w_{hj}$ 的链式求导为</p>
-<h1 id="section-13">$$
-\frac{\partial E_k}{\partial w_{hj}}</h1>
+<h2 id="section-13">$$
+\frac{\partial E_k}{\partial w_{hj}}</h2>
 <p>\frac{\partial E_k}{\partial\hat y_j^k}
 \frac{\partial\hat y_j^k}{\partial\beta_j}
 \frac{\partial\beta_j}{\partial w_{hj}}.
@@ -352,14 +352,14 @@ $$</p>
 <li>更新 $w_{hj},\theta_j,v_{ih},\gamma_h$。</li>
 <li>对其他样本或下一轮迭代重复，直到满足停止条件。</li>
 </ol>
-<h2 id="section-16">5.9 学习率</h2>
+<h3 id="section-16">5.9 学习率</h3>
 <ul>
 <li>源资料给出 $\eta\in(0,1)$，并强调不能过大或过小。</li>
 <li>学习率过大可能跨过极小值并导致振荡或发散。</li>
 <li>学习率过小会使收敛非常缓慢，也可能在有限训练时间内看不到有效进展。</li>
 <li>实际训练还可使用学习率衰减、自适应优化和批量梯度等方法；本节公式对应最基本的逐样本梯度更新。</li>
 </ul>
-<h2 id="section-17">5.10 易错点</h2>
+<h3 id="section-17">5.10 易错点</h3>
 <ul>
 <li>前馈网络的“前馈”描述连接拓扑无环，不表示训练时没有误差反向传播。</li>
 <li>阈值形式是 $f(\text{加权和}-\theta)$；若改写为偏置 $b=-\theta$，更新符号也会相应变化。</li>
@@ -370,13 +370,13 @@ $$</p>
 <li>万有逼近定理只保证存在足够大的网络，不保证训练算法一定找到、也不保证泛化好。</li>
 <li>Sigmoid 在饱和区导数很小，容易造成梯度消失。</li>
 </ul>
-<h2 id="section-18">相关知识</h2>
+<h3 id="section-18">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/en/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/en/notes/cs408-3d652a68f786/">上一篇：决策树</a> · <a href="/en/notes/cs408-3815c94d76d9/">下一篇：支持向量机</a></li>
 <li><strong>关联专题</strong>：<a href="/en/notes/cs408-b1364442cb67/">神经网络与后向传播</a></li>
 </ul>
-<h2 id="section-19">5.11 本节复盘</h2>
+<h3 id="section-19">5.11 本节复盘</h3>
 <ul>
 <li>M-P 神经元先计算输入加权和，再减阈值并通过激活函数输出。</li>
 <li>阶跃函数不连续不可导；Sigmoid 平滑可导，且满足 $f'(x)=f(x)(1-f(x))$。</li>
@@ -401,6 +401,6 @@ $$</p>
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

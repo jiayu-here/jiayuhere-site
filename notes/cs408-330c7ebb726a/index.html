@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-330c7ebb726a/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-330c7ebb726a/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -195,8 +195,8 @@ $$</p>
 <li>找到训练集中与 $\boldsymbol{x}$ 最近的 $k$ 个点，邻域记为 $N_k(\boldsymbol{x})$。</li>
 <li>使用多数表决：</li>
 </ol>
-<h1 id="section-4">$$
-\hat y</h1>
+<h2 id="section-4">$$
+\hat y</h2>
 <p>\mathop{\arg\max}<em>{c_j}
 \sum</em>{\boldsymbol{x}_i\in N_k(\boldsymbol{x})}
 \mathbb I(y_i=c_j).
@@ -205,15 +205,15 @@ $$</p>
 <li>若票数相同，需要预先规定平票规则，例如选择距离总和更小的类别。</li>
 <li>距离加权投票可写为</li>
 </ul>
-<h1 id="section-5">$$
-\hat y</h1>
+<h2 id="section-5">$$
+\hat y</h2>
 <p>\mathop{\arg\max}<em>{c_j}
 \sum</em>{\boldsymbol{x}_i\in N_k(\boldsymbol{x})}
 \omega_i
 \mathbb I(y_i=c_j),
 $$</p>
 <p>其中 $\omega_i$ 随距离增大而减小。</p>
-<h2 id="section-6">10.4 最近邻误差界</h2>
+<h3 id="section-6">10.4 最近邻误差界</h3>
 <p>源资料指出，最近邻分类器的泛化错误率不超过贝叶斯最优分类器错误率的两倍。</p>
 <p>更精确地，在相应分布和渐近条件下，1-NN 的渐近错误率 $R_{\mathrm{1NN}}$ 满足 Cover-Hart 界：</p>
 <p>$$
@@ -227,7 +227,7 @@ $$</p>
 <ul>
 <li>这是渐近理论界，不表示任意有限样本、任意距离和任意维度下测试误差都严格不超过两倍。</li>
 </ul>
-<h2 id="section-7">10.5 距离度量</h2>
+<h3 id="section-7">10.5 距离度量</h3>
 <p>设</p>
 <p>$$
 \boldsymbol{x}_i
@@ -238,8 +238,8 @@ $$</p>
 =(x_j^{(1)},x_j^{(2)},\ldots,x_j^{(n)})^\mathrm T.
 $$</p>
 <p>$L_p$ 距离为</p>
-<h1 id="section-8">$$
-L_p(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+<h2 id="section-8">$$
+L_p(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\left(
 \sum_{l=1}^{n}
 \left|
@@ -250,8 +250,8 @@ x_i^{(l)}-x_j^{(l)}
 $$</p>
 <h3 id="section-9">10.5.1 欧氏距离</h3>
 <p>当 $p=2$：</p>
-<h1 id="section-10">$$
-L_2(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+<h2 id="section-10">$$
+L_2(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\left(
 \sum_{l=1}^{n}
 \left|
@@ -261,8 +261,8 @@ x_i^{(l)}-x_j^{(l)}
 $$</p>
 <h3 id="section-11">10.5.2 曼哈顿距离</h3>
 <p>当 $p=1$：</p>
-<h1 id="section-12">$$
-L_1(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+<h2 id="section-12">$$
+L_1(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\sum_{l=1}^{n}
 \left|
 x_i^{(l)}-x_j^{(l)}
@@ -270,8 +270,8 @@ x_i^{(l)}-x_j^{(l)}
 $$</p>
 <h3 id="section-13">10.5.3 切比雪夫距离</h3>
 <p>当 $p\rightarrow\infty$：</p>
-<h1 id="section-14">$$
-L_\infty(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+<h2 id="section-14">$$
+L_\infty(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\max_l
 \left|
 x_i^{(l)}-x_j^{(l)}
@@ -304,15 +304,15 @@ $$</p>
 <li>距离度量决定“近邻”的含义，可能直接改变分类边界。</li>
 <li>不同特征量纲差异较大时要先标准化。</li>
 </ul>
-<h2 id="section-15">10.6 $k$ 值选择</h2>
-<h3 id="section-16">10.6.1 较小的 $k$</h3>
+<h3 id="section-15">10.6 $k$ 值选择</h3>
+<h4 id="section-16">10.6.1 较小的 $k$</h4>
 <ul>
 <li>邻域小，只有非常相似的样本参与预测。</li>
 <li>近似误差较小，局部细节表达能力强。</li>
 <li>估计误差较大，对单个噪声点敏感。</li>
 <li>模型更复杂，容易过拟合。</li>
 </ul>
-<h3 id="section-17">10.6.2 较大的 $k$</h3>
+<h4 id="section-17">10.6.2 较大的 $k$</h4>
 <ul>
 <li>邻域大，更多较远样本参与预测。</li>
 <li>估计误差降低，结果更稳定。</li>
@@ -328,7 +328,7 @@ $$</p>
 <li>$k$ 应通过验证集或交叉验证选择。</li>
 <li>二分类常选择奇数 $k$ 减少平票，但多分类或类别数量分布复杂时仍可能平票。</li>
 </ul>
-<h2 id="section-18">10.7 多数表决与 0-1 损失</h2>
+<h3 id="section-18">10.7 多数表决与 0-1 损失</h3>
 <p>若预测邻域 $N_k(\boldsymbol{x})$ 为类别 $c_j$，该邻域上的经验误分类率为</p>
 <p>$$
 \frac{1}{k}
@@ -341,10 +341,10 @@ $$</p>
 =1-\mathbb I(y_i=c_j),
 $$</p>
 <p>有</p>
-<h1 id="section-19">$$
+<h2 id="section-19">$$
 \frac{1}{k}
 \sum_{\boldsymbol{x}_i\in N_k(\boldsymbol{x})}
-\mathbb I(y_i\neq c_j)</h1>
+\mathbb I(y_i\neq c_j)</h2>
 <p>1-
 \frac{1}{k}
 \sum_{\boldsymbol{x}_i\in N_k(\boldsymbol{x})}
@@ -353,14 +353,14 @@ $$</p>
 <ul>
 <li>因而在 0-1 损失下，选择邻域中票数最多的类别，等价于最小化邻域经验误分类率。</li>
 </ul>
-<h2 id="section-20">10.8 kd 树</h2>
+<h3 id="section-20">10.8 kd 树</h3>
 <p>kd 树是一种对 $k$ 维空间中的实例点进行组织，以便快速检索的二叉树结构。</p>
 <ul>
 <li>每个结点对应一个由坐标轴对齐边界确定的 $k$ 维超矩形区域。</li>
 <li>每次用垂直于某个坐标轴的超平面把区域分为两个子区域。</li>
 <li>实例点保存在相应结点中。</li>
 </ul>
-<h3 id="section-21">10.8.1 构造过程</h3>
+<h4 id="section-21">10.8.1 构造过程</h4>
 <ol>
 <li>根结点对应包含全部实例的超矩形。</li>
 <li>选择一个坐标轴和该轴上的切分点。</li>
@@ -371,7 +371,7 @@ $$</p>
 <ul>
 <li>常见实现轮换坐标轴，并选择该轴坐标的中位数，使树较平衡。</li>
 </ul>
-<h3 id="section-22">10.8.2 源资料构造示例</h3>
+<h4 id="section-22">10.8.2 源资料构造示例</h4>
 <p>数据集：</p>
 <p>$$
 T=
@@ -400,7 +400,7 @@ $$</p>
 (2,3)\quad(4,7)\quad(8,1)
 \end{array}
 $$</p>
-<h2 id="section-23">10.9 kd 树最近邻搜索</h2>
+<h3 id="section-23">10.9 kd 树最近邻搜索</h3>
 <p>给定目标点 $\boldsymbol{x}$：</p>
 <ol>
 <li>从根结点按切分坐标向下访问，找到包含目标点的叶结点。</li>
@@ -419,14 +419,14 @@ $$</p>
 <li>回到更高层 $A$，另一子区域 $C$ 与圆相交，需进入检查。</li>
 <li>区域内点 $E$ 比 $D$ 更近，因此把 $E$ 更新为最近邻。</li>
 </ul>
-<h2 id="section-24">10.10 kd 树效率与局限</h2>
+<h3 id="section-24">10.10 kd 树效率与局限</h3>
 <ul>
 <li>数据较随机、树较平衡且维度较低时，平均查询可接近 $O(\log N)$。</li>
 <li>最坏情况下需要检查大量结点，复杂度可退化为 $O(N)$。</li>
 <li>维度升高后，超球体容易与许多超矩形相交，剪枝能力下降，出现“维数灾难”。</li>
 <li>因而 kd 树适合中低维精确近邻搜索，高维数据常需近似近邻等方法。</li>
 </ul>
-<h2 id="section-25">10.11 易错点</h2>
+<h3 id="section-25">10.11 易错点</h3>
 <ul>
 <li>KNN 是有监督学习，K-Means 是无监督学习。</li>
 <li>KNN 的“训练开销接近 0”不表示没有存储开销；它通常要保存全部训练样本。</li>
@@ -438,13 +438,13 @@ $$</p>
 <li>kd 树搜索不能找到叶结点后立即停止，必须回溯并检查与当前超球体相交的兄弟区域。</li>
 <li>kd 树平均 $O(\log N)$ 依赖树平衡、维度和数据分布，最坏可退化为线性扫描。</li>
 </ul>
-<h2 id="section-26">相关知识</h2>
+<h3 id="section-26">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/notes/cs408-c3d6d4b33f5b/">上一篇：聚类</a> · <a href="/notes/cs408-937337386c65/">下一篇：PyTorch 总结</a></li>
 <li><strong>关联专题</strong>：<a href="/notes/cs408-c3d6d4b33f5b/">距离度量与聚类</a></li>
 </ul>
-<h2 id="section-27">10.12 本节复盘</h2>
+<h3 id="section-27">10.12 本节复盘</h3>
 <ul>
 <li>KNN 保存训练样本，预测时寻找最近的 $k$ 个邻居；分类投票，回归平均，也可按距离加权。</li>
 <li>KNN 是懒惰学习，训练简单但预测和存储开销较大。</li>
@@ -469,6 +469,6 @@ $$</p>
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

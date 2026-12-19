@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-a42ee6cb57ff/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-a42ee6cb57ff/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab 技术博客" href="../../feed.xml">
-  <link rel="icon" href="../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../site.webmanifest">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -284,15 +284,15 @@ $$</p>
 <ul>
 <li>常见标准化不合度为</li>
 </ul>
-<h1 id="section-8">$$
-\operatorname{dis}(h_i,h_j)</h1>
+<h2 id="section-8">$$
+\operatorname{dis}(h_i,h_j)</h2>
 <p>\frac{b+c}{a+b+c+d}.
 $$</p>
 <ul>
 <li>其他度量还包括相关系数、$Q$ 统计量和 $\kappa$ 统计量。</li>
 <li>多样性必须结合个体准确率理解，差异越大并不自动意味着集成越好。</li>
 </ul>
-<h2 id="section-9">8.8 随机森林</h2>
+<h3 id="section-9">8.8 随机森林</h3>
 <p>随机森林是以决策树为基学习器的并行集成。</p>
 <p>“随机”通常来自两方面：</p>
 <ol>
@@ -317,7 +317,7 @@ $$</p>
 <li>特征重要性只表示统计贡献，不等于因果解释，并可能受特征尺度、基数和相关性影响。</li>
 <li>随机森林常有较强稳健基线性能，但并非绝不会过拟合，也不能保证解决所有复杂任务。</li>
 </ul>
-<h2 id="section-10">8.9 AdaBoost</h2>
+<h3 id="section-10">8.9 AdaBoost</h3>
 <p>AdaBoost 是 Adaptive Boosting，即自适应增强。</p>
 <ul>
 <li>先训练弱学习器。</li>
@@ -362,7 +362,7 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-11">8.10 AdaBoost 算法</h2>
+<h3 id="section-11">8.10 AdaBoost 算法</h3>
 <p>给定训练集</p>
 <p>$$
 D={(\boldsymbol{x}<em>i,y_i)}</em>{i=1}^{m},
@@ -370,19 +370,19 @@ D={(\boldsymbol{x}<em>i,y_i)}</em>{i=1}^{m},
 y_i\in{-1,+1},
 $$</p>
 <p>基学习算法 $\mathcal L$ 和轮数 $T$。</p>
-<h3 id="section-12">8.10.1 初始化</h3>
+<h4 id="section-12">8.10.1 初始化</h4>
 <p>每个样本初始权重相同：</p>
 <p>$$
 D_1(i)=\frac{1}{m}.
 $$</p>
-<h3 id="section-13">8.10.2 第 $t$ 轮</h3>
+<h4 id="section-13">8.10.2 第 $t$ 轮</h4>
 <p>用当前分布训练弱学习器：</p>
 <p>$$
 h_t=\mathcal L(D,D_t).
 $$</p>
 <p>加权错误率：</p>
-<h1 id="section-14">$$
-\epsilon_t</h1>
+<h2 id="section-14">$$
+\epsilon_t</h2>
 <p>\sum_{i=1}^{m}
 D_t(i)
 \mathbb I
@@ -396,15 +396,15 @@ $$</p>
 $$</p>
 <p>该二分类弱学习器不优于随机猜测；$\epsilon_t=0.5$ 时 $\alpha_t=0$，本轮没有贡献，应停止、重新训练或换学习器。若 $\epsilon_t=0$，弱学习器已在当前加权训练集上完美分类，下面的对数公式会发散，应直接停止或在数值实现中裁剪误差。因此有限权重公式按 $0&lt;\epsilon_t&lt;0.5$ 使用。</p>
 <p>学习器权重：</p>
-<h1 id="section-15">$$
-\alpha_t</h1>
+<h2 id="section-15">$$
+\alpha_t</h2>
 <p>\frac{1}{2}
 \ln
 \frac{1-\epsilon_t}{\epsilon_t}.
 $$</p>
 <p>更新样本分布：</p>
-<h1 id="section-16">$$
-D_{t+1}(i)</h1>
+<h2 id="section-16">$$
+D_{t+1}(i)</h2>
 <p>\frac{
 D_t(i)
 \exp
@@ -417,8 +417,8 @@ Z_t
 $$</p>
 <p>其中 $Z_t$ 是归一化常数。</p>
 <p>等价地：</p>
-<h1 id="section-17">$$
-D_{t+1}(i)</h1>
+<h2 id="section-17">$$
+D_{t+1}(i)</h2>
 <p>\frac{D_t(i)}{Z_t}
 \begin{cases}
 e^{-\alpha_t},
@@ -428,22 +428,22 @@ e^{\alpha_t},
 \end{cases}
 $$</p>
 <p>归一化后，正确样本的权重可写为</p>
-<h1 id="section-18">$$
-w_i^{\mathrm{new}}</h1>
+<h2 id="section-18">$$
+w_i^{\mathrm{new}}</h2>
 <p>\frac{1}{2(1-\epsilon_t)}
 w_i^{\mathrm{old}},
 $$</p>
 <p>错误样本的权重为</p>
-<h1 id="section-19">$$
-w_i^{\mathrm{new}}</h1>
+<h2 id="section-19">$$
+w_i^{\mathrm{new}}</h2>
 <p>\frac{1}{2\epsilon_t}
 w_i^{\mathrm{old}}.
 $$</p>
 <p>因为 $\epsilon_t&lt;0.5$，错分样本权重会相对增大。</p>
 <h3 id="section-20">8.10.3 输出</h3>
 <p>最终强分类器为</p>
-<h1 id="section-21">$$
-H(\boldsymbol{x})</h1>
+<h2 id="section-21">$$
+H(\boldsymbol{x})</h2>
 <p>\operatorname{sign}
 \left(
 \sum_{t=1}^{T}
@@ -454,8 +454,8 @@ $$</p>
 <ul>
 <li>错误率越小，$\alpha_t$ 越大，该弱学习器在最终投票中权重越高。</li>
 </ul>
-<h2 id="section-22">8.11 AdaBoost、指数损失与过拟合</h2>
-<h3 id="section-23">8.11.1 统计观点</h3>
+<h3 id="section-22">8.11 AdaBoost、指数损失与过拟合</h3>
+<h4 id="section-23">8.11.1 统计观点</h4>
 <ul>
 <li>0-1 损失不连续，直接优化困难。</li>
 <li>AdaBoost 的样本权重更新与指数损失密切相关，可理解为逐步优化</li>
@@ -471,10 +471,10 @@ $$</p>
 <li>改变替代损失和优化方式可得到其他 Boosting 方法。</li>
 <li>这一观点解释了权重更新和函数优化的联系，但不能单独保证 AdaBoost 永不过拟合。</li>
 </ul>
-<h3 id="section-24">8.11.2 间隔观点</h3>
+<h4 id="section-24">8.11.2 间隔观点</h4>
 <p>对样本 $(\boldsymbol{x}_i,y_i)$，集成分类间隔可写为</p>
-<h1 id="section-25">$$
-\operatorname{margin}_i</h1>
+<h2 id="section-25">$$
+\operatorname{margin}_i</h2>
 <p>\frac{
 y_i\sum_{t=1}^{T}
 \alpha_t h_t(\boldsymbol{x}<em>i)
@@ -493,7 +493,7 @@ $$</p>
 <li>但它会持续提高错分样本权重，对标签噪声和异常点可能非常敏感，仍然可能过拟合。</li>
 <li>因而不能简单断言“AdaBoost 不会过拟合”；应结合噪声、基学习器复杂度、轮数和验证性能判断。</li>
 </ul>
-<h2 id="section-27">8.12 易错点</h2>
+<h3 id="section-27">8.12 易错点</h3>
 <ul>
 <li>集成不是模型越多越好；个体若高度相关或普遍很差，投票不能产生有效提升。</li>
 <li>同质模型表示算法类型相同，不表示训练数据、参数和预测完全相同。</li>
@@ -507,13 +507,13 @@ $$</p>
 <li>AdaBoost 的最终结果是加权符号和，不是简单等权多数票。</li>
 <li>AdaBoost 可能在训练误差为 $0$ 后继续改善间隔，但噪声和异常点仍可使其过拟合。</li>
 </ul>
-<h2 id="section-28">相关知识</h2>
+<h3 id="section-28">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/notes/cs408-ad7ab8f32e2a/">上一篇：贝叶斯决策论</a> · <a href="/notes/cs408-c3d6d4b33f5b/">下一篇：聚类</a></li>
 <li><strong>关联专题</strong>：<a href="/notes/cs408-598d9fb6fbb4/">AdaBoost 与特征选择</a></li>
 </ul>
-<h2 id="section-29">8.13 本节复盘</h2>
+<h3 id="section-29">8.13 本节复盘</h3>
 <ul>
 <li>集成学习用多个学习器共同预测，有效集成要求个体“好而不同”。</li>
 <li>误差-分歧分解表明，在适用条件下，个体误差越小、分歧越大，集成误差越低。</li>
@@ -538,6 +538,6 @@ $$</p>
     <nav class="footer-links" aria-label="页脚导航"><a href="../../about/index.html">关于我</a><a href="../../privacy/index.html">隐私说明</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../feed.xml">RSS</a><a href="../../sitemap.xml">站点地图</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../assets/script.js?v=20261025a"></script>
+  <script src="../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

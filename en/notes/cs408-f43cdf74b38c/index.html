@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-f43cdf74b38c/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-f43cdf74b38c/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -217,24 +217,24 @@ $$</p>
 <p>遍历通常先沿宽方向移动，到达一行末尾后再向下移动。</p>
 <h3 id="section-9">3.3.2 通用输出公式</h3>
 <p>输入高 $H_{in}$、核高 $K_h$、填充 $P_h$、步长 $S_h$、空洞率 $D_h$ 时：</p>
-<h1 id="section-10">$$
-H_{out}</h1>
+<h2 id="section-10">$$
+H_{out}</h2>
 <p>\left\lfloor
 \frac{H_{in}+2P_h-D_h(K_h-1)-1}{S_h}
 +1
 \right\rfloor.
 $$</p>
 <p>宽度同理：</p>
-<h1 id="section-11">$$
-W_{out}</h1>
+<h2 id="section-11">$$
+W_{out}</h2>
 <p>\left\lfloor
 \frac{W_{in}+2P_w-D_w(K_w-1)-1}{S_w}
 +1
 \right\rfloor.
 $$</p>
 <p>无空洞、无填充时退化为：</p>
-<h1 id="section-12">$$
-H_{out}</h1>
+<h2 id="section-12">$$
+H_{out}</h2>
 <p>\left\lfloor
 \frac{H_{in}-K_h}{S_h}
 \right\rfloor+1.
@@ -256,10 +256,10 @@ $$</p>
 <li>Padding 并不存在“$2\times2$ 核最多只能补一圈”的理论上限。</li>
 <li>填充大小应根据目标输出尺寸和模型设计决定；过大填充可能让大量计算落在人工边界上。</li>
 </ul>
-<h2 id="section-14">3.4 CNN 与全连接网络的区别</h2>
-<h3 id="section-15">3.4.1 局部连接</h3>
+<h3 id="section-14">3.4 CNN 与全连接网络的区别</h3>
+<h4 id="section-15">3.4.1 局部连接</h4>
 <p>全连接层中，每个输出神经元连接全部输入；卷积层中，每个输出位置只观察输入的局部感受野。</p>
-<h3 id="section-16">3.4.2 权重共享</h3>
+<h4 id="section-16">3.4.2 权重共享</h4>
 <p>同一卷积核在所有空间位置复用，使模型可以检测某种局部模式，无论它出现在图像哪里。</p>
 <p>若输入为 $H\times W\times C_{in}$，输出通道数为 $C_{out}$，卷积核为 $K_h\times K_w$，在 <code>groups=1</code> 且每个输出通道有一个偏置时，参数数目为：</p>
 <p>$$
@@ -268,8 +268,8 @@ $$</p>
 <p>与输入的 $H,W$ 无关。</p>
 <p>一般分组卷积的参数量为 $C_{out}(K_hK_wC_{in}/groups+1)$；若 <code>bias=False</code>，去掉末尾的 $C_{out}$ 个偏置。</p>
 <p>权重共享显著减少参数，但不意味着卷积结果完全平移不变：边界、步长、池化和下采样都会影响平移等变性。</p>
-<h2 id="section-17">3.5 LeNet-5</h2>
-<h3 id="section-18">3.5.1 课件中的简化结构</h3>
+<h3 id="section-17">3.5 LeNet-5</h3>
+<h4 id="section-18">3.5.1 课件中的简化结构</h4>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -323,7 +323,7 @@ $$</p>
 </table></div>
 <p>池化/降采样层把相邻 $2\times2$ 区域聚合成一个数，空间尺寸减半。现代实现常用平均池化或最大池化；课件按无参数池化计算。</p>
 <p>每个线性卷积或全连接变换之后通常需要非线性激活。否则相邻线性层可以合并，无法增加非线性表达能力。</p>
-<h3 id="section-19">3.5.2 尺寸计算</h3>
+<h4 id="section-19">3.5.2 尺寸计算</h4>
 <p>从 $14\times14\times6$ 经 $5\times5$、步长 1、无填充卷积：</p>
 <p>$$
 14-5+1=10,
@@ -334,7 +334,7 @@ $$</p>
 5\times5\times16=400
 $$</p>
 <p>个数，展平后连接 120 个神经元。</p>
-<h3 id="section-20">3.5.3 参数量</h3>
+<h4 id="section-20">3.5.3 参数量</h4>
 <p>按课件的“C3 全连接到全部 6 个输入通道、池化无参数”简化版本：</p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -385,7 +385,7 @@ $$</p>
 <li>大型全连接层常主导参数量。</li>
 </ul>
 <p>这不是所有现代 CNN 的固定规律；使用全局平均池化后，全连接参数可大幅减少。</p>
-<h3 id="section-21">3.5.4 功能分工</h3>
+<h4 id="section-21">3.5.4 功能分工</h4>
 <ul>
 <li>卷积与池化：逐层提取和压缩特征。</li>
 <li>全连接层：把高层特征映射为类别分数。</li>
@@ -393,7 +393,7 @@ $$</p>
 <li>深层特征偏向形状、部件和整体语义。</li>
 <li>最后用 Softmax/交叉熵进行十分类。</li>
 </ul>
-<h2 id="section-22">3.6 Caffe 实现 LeNet 的历史流程</h2>
+<h3 id="section-22">3.6 Caffe 实现 LeNet 的历史流程</h3>
 <p>源课件使用 Caffe，是较早的深度学习框架。流程包括：</p>
 <ol>
 <li><code>create_lmdb.sh</code>：把 MNIST 图片转换为 LMDB/LevelDB。</li>
@@ -423,8 +423,8 @@ rms_decay: 0.98
 <li><code>base_lr: 0.01</code> 是基础学习率。</li>
 <li>这套脚本具有历史价值；新项目通常使用 PyTorch 等现代框架，不必为了复现知识点而依赖 Caffe。</li>
 </ul>
-<h2 id="section-23">3.7 AlexNet</h2>
-<h3 id="section-24">3.7.1 背景与结构</h3>
+<h3 id="section-23">3.7 AlexNet</h3>
+<h4 id="section-24">3.7.1 背景与结构</h4>
 <p>AlexNet 在 ILSVRC-2012 中显著降低 ImageNet 分类错误率，推动深度 CNN 普及。</p>
 <ul>
 <li>输入常在不同实现中记为 $224\times224$ 或 $227\times227$；差异来自裁剪与卷积尺寸约定。</li>
@@ -434,15 +434,15 @@ rms_decay: 0.98
 <li>参数约 6000 万，不是 6 亿。</li>
 </ul>
 <p>课件所说“与 LeNet 没有本质区别”，是指二者都遵循卷积、池化、全连接的基本范式；AlexNet 在规模、激活、正则化、数据和算力上都明显升级。</p>
-<h3 id="section-25">3.7.2 结果口径</h3>
+<h4 id="section-25">3.7.2 结果口径</h4>
 <p>课件记录 Top-1 错误率约 $37.5%$、Top-5 错误率约 $16.4%$。不同文献会因单模型/集成和测试口径给出约 $15.3%-17.0%$ 的 Top-5 数字：</p>
 <ul>
 <li>AlexNet 论文摘要常见单模型结果为 Top-1 $37.5%$、Top-5 $17.0%$。</li>
 <li>ILSVRC-2012 获胜集成系统常被引用为 Top-5 $15.3%$。</li>
 </ul>
 <p>因此比较时必须说明数据划分和是否集成，不能把多个口径混在一起。</p>
-<h2 id="section-26">3.8 AlexNet 的关键改进</h2>
-<h3 id="section-27">3.8.1 ReLU</h3>
+<h3 id="section-26">3.8 AlexNet 的关键改进</h3>
+<h4 id="section-27">3.8.1 ReLU</h4>
 <p>AlexNet 用 ReLU 代替 Sigmoid/tanh：</p>
 <ul>
 <li>正半轴梯度为 1，缓解饱和区梯度消失。</li>
@@ -450,7 +450,7 @@ rms_decay: 0.98
 <li>可产生稀疏激活。</li>
 </ul>
 <p>但 ReLU 不保证“每层恰好一半神经元激活”，其激活比例由数据和参数决定。</p>
-<h3 id="section-28">3.8.2 最大池化</h3>
+<h4 id="section-28">3.8.2 最大池化</h4>
 <p>最大池化在局部窗口内取最大值：</p>
 <p>$$
 y=\max(x_1,x_2,\ldots,x_k).
@@ -463,10 +463,10 @@ $$</p>
 </ul>
 <p>AlexNet 使用重叠最大池化；LeNet 课件示例使用不重叠降采样。重叠池化在当时实验中改善泛化，但不能普遍断言一定优于不重叠池化。</p>
 <p>最大池化偏向保留最强局部响应；平均池化保留区域平均信息。把它们简单分别等同于“纹理”和“背景”只是一种直观说法，不是严格结论。</p>
-<h3 id="section-29">3.8.3 Dropout</h3>
+<h4 id="section-29">3.8.3 Dropout</h4>
 <p>训练时，对激活乘 Bernoulli 掩码。现代 inverted Dropout：</p>
-<h1 id="section-30">$$
-\tilde h</h1>
+<h2 id="section-30">$$
+\tilde h</h2>
 <p>\frac{m\odot h}{1-p},
 \qquad
 m_i\sim\operatorname{Bernoulli}(1-p).
@@ -490,8 +490,8 @@ $$</p>
 <p>原 AlexNet 使用两块 GTX 580 GPU 并行训练，约需数天。GPU 擅长卷积和矩阵乘法的大规模并行计算，是其可训练性的关键条件之一。</p>
 <h3 id="section-33">3.8.6 其他历史组件</h3>
 <p>AlexNet 还使用局部响应归一化（LRN）。该设计在后续网络中大多被 BatchNorm 等方法取代。</p>
-<h2 id="section-34">3.9 感受野与 VGGNet</h2>
-<h3 id="section-35">3.9.1 感受野</h3>
+<h3 id="section-34">3.9 感受野与 VGGNet</h3>
+<h4 id="section-35">3.9.1 感受野</h4>
 <p>某层一个神经元的感受野，是它在原始输入上能影响到的区域。</p>
 <p>若第 $l$ 层核大小为 $k_l$、步长为 $s_l$，记输入上的跳距为 $j_l$、感受野为 $r_l$：</p>
 <p>$$
@@ -501,7 +501,7 @@ $$</p>
 r_l=r_{l-1}+(k_l-1)j_{l-1}.
 $$</p>
 <p>初始 $j_0=r_0=1$。</p>
-<h3 id="section-36">3.9.2 堆叠 $3\times3$ 卷积</h3>
+<h4 id="section-36">3.9.2 堆叠 $3\times3$ 卷积</h4>
 <p>在步长 1、无空洞条件下：</p>
 <ul>
 <li>两层 $3\times3$ 的感受野是 $5\times5$。</li>
@@ -515,7 +515,7 @@ $$</p>
 </ul>
 <p>三层小核还插入三次非线性，表达能力更强。若比较两层 $3\times3$ 与一层 $5\times5$，参数则是 $18C^2$ 对 $25C^2$。</p>
 <p>VGG16/VGG19 通过重复小卷积核和池化构建更深网络，结构规整，但计算量和全连接参数较大。</p>
-<h2 id="section-37">3.10 GoogLeNet 与 Inception</h2>
+<h3 id="section-37">3.10 GoogLeNet 与 Inception</h3>
 <p>Inception 模块并行执行不同尺度操作：</p>
 <ul>
 <li>$1\times1$ 卷积。</li>
@@ -531,14 +531,14 @@ $$</p>
 <li>控制模块输出通道规模。</li>
 </ul>
 <p>GoogLeNet 使用 Inception 模块构建深网络，并通过全局平均池化等方法减少大型全连接层。</p>
-<h2 id="section-38">3.11 ResNet 残差网络</h2>
-<h3 id="section-39">3.11.1 退化问题</h3>
+<h3 id="section-38">3.11 ResNet 残差网络</h3>
+<h4 id="section-39">3.11.1 退化问题</h4>
 <p>研究发现，普通 56 层网络可能在训练集和测试集上都比 20 层网络误差更高。这不是单纯过拟合，而是深层网络难以优化的退化问题。</p>
 <p>理论上，多出来的层至少可以学习恒等映射，使深网络不差于浅网络；但普通堆叠层很难自动学到精确恒等映射。</p>
-<h3 id="section-40">3.11.2 残差块</h3>
+<h4 id="section-40">3.11.2 残差块</h4>
 <p>残差块学习：</p>
-<h1 id="section-41">$$
-\boldsymbol{y}</h1>
+<h2 id="section-41">$$
+\boldsymbol{y}</h2>
 <p>F(\boldsymbol{x})+\boldsymbol{x}.
 $$</p>
 <ul>
@@ -547,7 +547,7 @@ $$</p>
 <li>当形状不同，可用 $1\times1$ 投影或下采样匹配维度。</li>
 </ul>
 <p>ResNet-152 获得 ILSVRC-2015 冠军，常见报道的 Top-5 错误率约为 $3.57%$。</p>
-<h2 id="section-42">3.12 CNN 的人脸识别应用</h2>
+<h3 id="section-42">3.12 CNN 的人脸识别应用</h3>
 <p>课件以 2014-2015 年 DeepID 系列为例：CNN 从人脸中学习身份表征，再完成验证或识别。</p>
 <ul>
 <li>课件给出 LFW 上约 $99.15%$ 的识别率，并与人工基准约 $97.52%$ 比较。</li>
@@ -555,7 +555,7 @@ $$</p>
 <li>ROC 曲线以假阳性率为横轴、真阳性率为纵轴，适合比较不同阈值下的人脸验证性能。</li>
 </ul>
 <p>课件还展示了身份证场景的实时识别设想：在嵌入式平台上以每帧约 20-30 ms 处理，并通过特定场景数据继续优化。真实性能取决于模型、硬件、分辨率和评测协议。</p>
-<h2 id="section-43">3.13 迁移学习</h2>
+<h3 id="section-43">3.13 迁移学习</h3>
 <p>当目标数据不足时，可分阶段迁移：</p>
 <ol>
 <li>先用大规模通用人脸数据训练特征提取器。</li>
@@ -569,7 +569,7 @@ $$</p>
 <li>数据差异较大或目标数据较多时，再逐步解冻更多层。</li>
 </ul>
 <p>低层边缘与纹理通常更通用，高层身份和场景特征更依赖数据分布。</p>
-<h2 id="section-44">3.14 易错点</h2>
+<h3 id="section-44">3.14 易错点</h3>
 <ul>
 <li>深度学习框架中的“卷积”通常实际是互相关，不翻转卷积核。</li>
 <li>普通卷积（<code>groups=1</code>）的滤波器覆盖全部输入通道；分组卷积中每个输出通道只连接本组的 $C_{in}/groups$ 个输入通道。滤波器个数决定输出通道数。</li>
@@ -586,13 +586,13 @@ $$</p>
 <li>ResNet 解决的是深层网络优化退化问题，不只是普通意义上的测试集过拟合。</li>
 <li>DeepID 系列不同版本和评测协议不能混用一个识别率。</li>
 </ul>
-<h2 id="section-45">相关知识</h2>
+<h3 id="section-45">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/en/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/en/notes/cs408-b1364442cb67/">上一篇：神经网络与后向传播</a> · <a href="/en/notes/cs408-d168b88f4e02/">下一篇：强化学习</a></li>
 <li><strong>关联专题</strong>：<a href="/en/notes/cs408-7b66c3b26ed2/">目标检测</a> · <a href="/en/notes/cs408-6b01fbe86253/">语义分割</a></li>
 </ul>
-<h2 id="section-46">3.15 本节复盘</h2>
+<h3 id="section-46">3.15 本节复盘</h3>
 <ul>
 <li>CNN 通过局部连接和空间权重共享学习卷积核，比全连接网络更适合图像结构。</li>
 <li>普通卷积核覆盖全部输入通道；分组卷积只覆盖所属通道组。一个输出滤波器生成一个特征图，多个滤波器形成多个输出通道。</li>
@@ -619,6 +619,6 @@ $$</p>
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

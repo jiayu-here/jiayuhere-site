@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-b05bacc57032/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-b05bacc57032/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -391,8 +391,8 @@ R\subseteq D_1\times\cdots\times D_r,
 S\subseteq E_1\times\cdots\times E_s.
 $$</p>
 <p>笛卡尔积为：</p>
-<h1 id="section-29">$$
-R\times S</h1>
+<h2 id="section-29">$$
+R\times S</h2>
 <p>{(t_R,t_S)\mid t_R\in R,\ t_S\in S}.
 $$</p>
 <p>若：</p>
@@ -411,10 +411,10 @@ $$</p>
 $$</p>
 <p>课件图中一个 2 行关系与一个 2 行关系做笛卡尔积，得到 4 行；纯笛卡尔积只枚举所有组合，通常没有直接业务含义。</p>
 <p>若两关系有同名属性，需要用关系名前缀区分。</p>
-<h2 id="section-30">2.10 选择</h2>
+<h3 id="section-30">2.10 选择</h3>
 <p>选择（Selection）按条件筛选元组：</p>
-<h1 id="section-31">$$
-\sigma_F(R)</h1>
+<h2 id="section-31">$$
+\sigma_F(R)</h2>
 <p>{t\mid t\in R\land F(t)}.
 $$</p>
 <p>课件从学生关系中选择女生：</p>
@@ -428,7 +428,7 @@ $$</p>
 <li>属性列不变。</li>
 <li>结果元组数不超过原关系。</li>
 </ul>
-<h2 id="section-32">2.11 投影</h2>
+<h3 id="section-32">2.11 投影</h3>
 <p>投影（Projection）选择指定属性列：</p>
 <p>$$
 \pi_{A_1,A_2,\ldots,A_k}(R).
@@ -448,10 +448,10 @@ $$</p>
 <p><strong>NOTE</strong>
 SQL 默认是多重集合语义，<code>SELECT Age</code> 会保留重复行；要对应关系代数投影，应使用 <code>SELECT DISTINCT Age</code>。</p>
 </blockquote>
-<h2 id="section-33">2.12 $\theta$ 连接</h2>
+<h3 id="section-33">2.12 $\theta$ 连接</h3>
 <p>$\theta$ 连接是在笛卡尔积上按比较条件筛选：</p>
-<h1 id="section-34">$$
-R\bowtie_{A\ \theta\ B}S</h1>
+<h2 id="section-34">$$
+R\bowtie_{A\ \theta\ B}S</h2>
 <p>\sigma_{R.A\ \theta\ S.B}(R\times S),
 $$</p>
 <p>其中：</p>
@@ -463,10 +463,10 @@ $$</p>
 \text{分数}&gt;\text{分数线}.
 $$</p>
 <p>系统先形成组合，再保留满足比较关系的元组。例如分数 75 可与分数线 60 匹配，但不能与 80 匹配。</p>
-<h2 id="section-35">2.13 等值连接</h2>
+<h3 id="section-35">2.13 等值连接</h3>
 <p>等值连接是 $\theta$ 连接中 $\theta$ 为等号的特殊情况：</p>
-<h1 id="section-36">$$
-R\bowtie_{R.A=S.B}S</h1>
+<h2 id="section-36">$$
+R\bowtie_{R.A=S.B}S</h2>
 <p>\sigma_{R.A=S.B}(R\times S).
 $$</p>
 <p>课件学生表与教师表按：</p>
@@ -484,7 +484,7 @@ $$</p>
 <p><strong>WARNING</strong>
 等值连接不是“去列、去值相同的行”。它是按相等条件筛选笛卡尔积元组；是否删除重复连接列是自然连接与等值连接的重要区别。</p>
 </blockquote>
-<h2 id="section-37">2.14 自然连接</h2>
+<h3 id="section-37">2.14 自然连接</h3>
 <p>自然连接自动对两个关系中<strong>所有同名属性</strong>做等值匹配，并在结果中只保留一份同名属性：</p>
 <p>$$
 R\bowtie S.
@@ -532,7 +532,7 @@ $$</p>
 <p><strong>WARNING</strong>
 自然连接的同名属性会全部参与匹配，实际 SQL 中常优先显式写 <code>JOIN ... ON ...</code>，避免无意同名列改变语义。</p>
 </blockquote>
-<h2 id="section-38">2.15 各运算对行列的影响</h2>
+<h3 id="section-38">2.15 各运算对行列的影响</h3>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -581,7 +581,7 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-39">2.16 易错点</h2>
+<h3 id="section-39">2.16 易错点</h3>
 <ul>
 <li>超码只要求唯一，候选码还要求最小；候选码是最小超码。</li>
 <li>主码是被选中的候选码，一个关系可以有多个候选码但只选一个主码。</li>
@@ -596,12 +596,12 @@ $$</p>
 <li>等值连接通常保留两边连接列，自然连接自动匹配全部同名属性并删除重复列。</li>
 <li>SQL 默认保留重复行，与纯关系代数集合语义不同。</li>
 </ul>
-<h2 id="section-40">相关知识</h2>
+<h3 id="section-40">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/en/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/en/notes/cs408-eea268c88872/">上一篇：数据库绪论</a> · <a href="/en/notes/cs408-4c822339ea7b/">下一篇：数据库安全性</a></li>
 </ul>
-<h2 id="section-41">2.17 本节复盘</h2>
+<h3 id="section-41">2.17 本节复盘</h3>
 <ul>
 <li>关系模式由关系名、属性和域组成；元组是关系中的一行，关系是笛卡尔积的有限子集。</li>
 <li>超码唯一标识元组，候选码是最小超码，主码是选定候选码，其余候选码为替代码。</li>
@@ -627,6 +627,6 @@ $$</p>
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

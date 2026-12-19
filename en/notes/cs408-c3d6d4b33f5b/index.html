@@ -89,10 +89,10 @@
   <link rel="alternate" hreflang="en" href="https://www.jiayuhere.com/en/notes/cs408-c3d6d4b33f5b/">
   <link rel="alternate" hreflang="x-default" href="https://www.jiayuhere.com/notes/cs408-c3d6d4b33f5b/">
   <link rel="alternate" type="application/rss+xml" title="Jiayu Lab Technical Blog" href="../../../en/feed.xml">
-  <link rel="icon" href="../../../favicon.ico?v=20261025a" sizes="any">
+  <link rel="icon" href="../../../favicon.ico?v=20261220a" sizes="any">
   <link rel="apple-touch-icon" href="../../../assets/images/app-icon-192.png" sizes="192x192">
   <link rel="manifest" href="../../../site.webmanifest">
-  <link rel="stylesheet" href="../../../assets/styles.css?v=20261025a">
+  <link rel="stylesheet" href="../../../assets/styles.css?v=20261220a">
   <script>
     window.MathJax = {
       tex: {
@@ -193,8 +193,8 @@ $$</p>
 \boldsymbol{x}_i=\boldsymbol{x}_j.
 $$</p>
 <p>对称性：</p>
-<h1 id="section-3">$$
-\operatorname{dist}(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+<h2 id="section-3">$$
+\operatorname{dist}(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\operatorname{dist}(\boldsymbol{x}_j,\boldsymbol{x}_i).
 $$</p>
 <p>三角不等式：</p>
@@ -208,9 +208,9 @@ $$</p>
 <ul>
 <li>某些任务会使用不满足全部性质的相似度或不相似度，此时严格说不再是数学意义上的距离。</li>
 </ul>
-<h2 id="section-4">9.3 K-Means</h2>
+<h3 id="section-4">9.3 K-Means</h3>
 <p>K-Means 是基于原型的无监督聚类方法，使用每个簇的均值向量作为中心。</p>
-<h3 id="section-5">9.3.1 算法过程</h3>
+<h4 id="section-5">9.3.1 算法过程</h4>
 <ol>
 <li>选择 $K$ 个初始中心 $\boldsymbol{\mu}_1,\ldots,\boldsymbol{\mu}_K$；实践中常从样本中选取（如 K-Means++），但数学上初始中心不必强制等于某个样本。</li>
 <li>对每个样本，计算到各中心的平方欧氏距离，并分到最近中心对应的簇。</li>
@@ -218,15 +218,15 @@ $$</p>
 <li>重复分配与更新，直到中心不再改变、簇分配稳定或目标函数变化小于阈值。</li>
 </ol>
 <p>典型目标是最小化簇内平方误差：</p>
-<h1 id="section-6">$$
-J</h1>
+<h2 id="section-6">$$
+J</h2>
 <p>\sum_{k=1}^{K}
 \sum_{\boldsymbol{x}\in C_k}
 |\boldsymbol{x}-\boldsymbol{\mu}_k|_2^2.
 $$</p>
 <p>在分配固定时，均值是使簇内平方距离最小的中心：</p>
-<h1 id="section-7">$$
-\boldsymbol{\mu}_k</h1>
+<h2 id="section-7">$$
+\boldsymbol{\mu}_k</h2>
 <p>\frac{1}{|C_k|}
 \sum_{\boldsymbol{x}\in C_k}
 \boldsymbol{x}.
@@ -237,7 +237,7 @@ $$</p>
 <li>初始化不同可能收敛到不同局部最优解，常需多次随机初始化。</li>
 <li>K-Means 关注整个数据集的全局簇结构。</li>
 </ul>
-<h2 id="section-8">9.4 聚类与 KNN 的区别</h2>
+<h3 id="section-8">9.4 聚类与 KNN 的区别</h3>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -277,11 +277,11 @@ $$</p>
 <ul>
 <li>两者名称都含 $K$，但参数意义和学习任务完全不同。</li>
 </ul>
-<h2 id="section-9">9.5 常见数值距离</h2>
+<h3 id="section-9">9.5 常见数值距离</h3>
 <p>闵可夫斯基距离为</p>
-<h1 id="section-10">$$
+<h2 id="section-10">$$
 \operatorname{dist}_{\mathrm{mk}}
-(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\left(
 \sum_{u=1}^{n}
 |x_{iu}-x_{ju}|^p
@@ -291,9 +291,9 @@ $$</p>
 <ul>
 <li>当 $p=2$ 时是欧氏距离：</li>
 </ul>
-<h1 id="section-11">$$
+<h2 id="section-11">$$
 \operatorname{dist}_2
-(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\left(
 \sum_{u=1}^{n}
 |x_{iu}-x_{ju}|^2
@@ -302,16 +302,16 @@ $$</p>
 <ul>
 <li>当 $p=1$ 时是曼哈顿距离：</li>
 </ul>
-<h1 id="section-12">$$
+<h2 id="section-12">$$
 \operatorname{dist}_1
-(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\sum_{u=1}^{n}
 |x_{iu}-x_{ju}|.
 $$</p>
 <ul>
 <li>不同距离对应不同几何形状和归纳偏好；若特征量纲差异很大，应先标准化，否则大尺度特征会主导距离。</li>
 </ul>
-<h2 id="section-13">9.6 无序属性与 VDM</h2>
+<h3 id="section-13">9.6 无序属性与 VDM</h3>
 <p>对无序属性，数值差没有自然意义，可使用 Value Difference Metric（VDM）。</p>
 <p>令：</p>
 <ul>
@@ -320,11 +320,11 @@ $$</p>
 <li>$k$：类别数。</li>
 </ul>
 <p>属性 $u$ 上两个离散取值 $a,b$ 的 VDM 为</p>
-<h1 id="section-14">$$
-\operatorname{VDM}_p(a,b)</h1>
-<h2 id="section-15">\sum_{i=1}^{k}
+<h2 id="section-14">$$
+\operatorname{VDM}_p(a,b)</h2>
+<h3 id="section-15">\sum_{i=1}^{k}
 \left|
-\frac{m_{u,a,i}}{m_{u,a}}</h2>
+\frac{m_{u,a,i}}{m_{u,a}}</h3>
 <p>\frac{m_{u,b,i}}{m_{u,b}}
 \right|^p.
 $$</p>
@@ -333,11 +333,11 @@ $$</p>
 <li>若二者与类别的关联方式差异很大，VDM 较大。</li>
 <li>VDM 使用类别频率，因此严格说适合有类别统计可用的混合属性距离设计；纯无监督场景需要改用其他类别无关的离散相似度或迭代估计。</li>
 </ul>
-<h2 id="section-16">9.7 混合属性距离</h2>
+<h3 id="section-16">9.7 混合属性距离</h3>
 <p>若前 $n_c$ 个属性为连续属性，后面的属性为无序离散属性，可组合闵可夫斯基距离与 VDM：</p>
-<h1 id="section-17">$$
+<h2 id="section-17">$$
 \operatorname{MinkovDM}_p
-(\boldsymbol{x}_i,\boldsymbol{x}_j)</h1>
+(\boldsymbol{x}_i,\boldsymbol{x}_j)</h2>
 <p>\left(
 \sum_{u=1}^{n_c}
 |x_{iu}-x_{ju}|^p
@@ -349,33 +349,33 @@ $$</p>
 <ul>
 <li>连续与离散部分的数值范围可能不同，实践中常需归一化或设置权重。</li>
 </ul>
-<h2 id="section-18">9.8 聚类方法概述</h2>
-<h3 id="section-19">9.8.1 原型聚类</h3>
+<h3 id="section-18">9.8 聚类方法概述</h3>
+<h4 id="section-19">9.8.1 原型聚类</h4>
 <ul>
 <li>假设聚类结构可由一组原型刻画。</li>
 <li>先初始化原型，再反复分配样本和更新原型。</li>
 <li>代表方法包括 K-Means、学习向量量化（LVQ）和高斯混合聚类。</li>
 </ul>
-<h3 id="section-20">9.8.2 密度聚类</h3>
+<h4 id="section-20">9.8.2 密度聚类</h4>
 <ul>
 <li>假设簇可通过样本分布的紧密程度确定。</li>
 <li>从密度角度考察样本的可连接性，并不断扩展连通区域。</li>
 <li>代表方法包括 DBSCAN、OPTICS、DENCLUE。</li>
 </ul>
-<h3 id="section-21">9.8.3 层次聚类</h3>
+<h4 id="section-21">9.8.3 层次聚类</h4>
 <ul>
 <li>在不同层次上对数据集进行划分，形成树状聚类结构。</li>
 <li>AGNES 采用自底向上的凝聚过程。</li>
 <li>DIANA 采用自顶向下的分裂过程。</li>
 </ul>
-<h2 id="section-22">9.9 聚类质量没有绝对标准</h2>
+<h3 id="section-22">9.9 聚类质量没有绝对标准</h3>
 <ul>
 <li>聚类结果的好坏依赖用户目标、距离定义、簇形状假设和评价指标。</li>
 <li>同一数据可以按颜色、形状、密度或业务价值形成不同但合理的聚类。</li>
 <li>只要更换任务标准，就可能出现让既有算法失效的新数据结构，因此不能脱离用途宣称某种聚类算法绝对最好。</li>
 <li>源资料引用的观点是：“The goodness of clustering depends on the opinion of the user.”</li>
 </ul>
-<h2 id="section-23">9.10 易错点</h2>
+<h3 id="section-23">9.10 易错点</h3>
 <ul>
 <li>聚类不是分类：聚类没有预先给出的类别标签，簇编号本身没有固定语义。</li>
 <li>K-Means 的 $K$ 是簇数，KNN 的 $k$ 是邻居数。</li>
@@ -386,13 +386,13 @@ $$</p>
 <li>密度聚类能处理非球形簇；K-Means 更偏好由均值和平方距离描述的近似凸形簇。</li>
 <li>聚类质量取决于任务定义，内部指标好不等于业务上有意义。</li>
 </ul>
-<h2 id="section-24">相关知识</h2>
+<h3 id="section-24">相关知识</h3>
 <ul>
 <li><strong>科目导航</strong>：<a href="/en/notes/cs408-53cbe59d76f3/">复试常考科目导航</a></li>
 <li><strong>阅读顺序</strong>：<a href="/en/notes/cs408-a42ee6cb57ff/">上一篇：集成学习</a> · <a href="/en/notes/cs408-330c7ebb726a/">下一篇：KNN</a></li>
 <li><strong>关联专题</strong>：<a href="/en/notes/cs408-330c7ebb726a/">KNN 与局部邻域</a></li>
 </ul>
-<h2 id="section-25">9.11 本节复盘</h2>
+<h3 id="section-25">9.11 本节复盘</h3>
 <ul>
 <li>聚类是不依赖标签的无监督分组，可独立探索结构，也可作为监督学习的前置过程。</li>
 <li>合法距离通常满足非负、同一、对称和三角不等式。</li>
@@ -417,6 +417,6 @@ $$</p>
     <nav class="footer-links" aria-label="Footer navigation"><a href="../../../en/about/index.html">About</a><a href="../../../en/privacy/index.html">Privacy</a><a href="https://github.com/jiayu-here" target="_blank" rel="me noreferrer">GitHub</a><a href="../../../en/feed.xml">RSS</a><a href="../../../sitemap.xml">Sitemap</a></nav>
     <p class="copyright">© <span data-current-year></span> Jiayu Lab</p>
   </footer>
-  <script src="../../../assets/script.js?v=20261025a"></script>
+  <script src="../../../assets/script.js?v=20261220a"></script>
 </body>
 </html>

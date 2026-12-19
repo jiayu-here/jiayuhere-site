@@ -4,6 +4,9 @@ const markdown = new MarkdownIt({ html: false, linkify: true });
 const escape = markdown.utils.escapeHtml;
 const originalFence = markdown.renderer.rules.fence;
 const conceptPattern = /(?<![\p{L}\p{N}_/])#([\p{L}_][\p{L}\p{N}_/-]*)/gu;
+export const imageSizeAttributes = ({ width, height } = {}) =>
+  width && height ? ` width="${width}" height="${height}"` : "";
+
 markdown.renderer.rules.table_open = () => '<div class="note-table-scroll"><table>\n';
 markdown.renderer.rules.table_close = () => '</table></div>\n';
 markdown.renderer.rules.blockquote_open = (tokens, index) => {
@@ -47,22 +50,15 @@ markdown.renderer.rules.image = (tokens, index, _options, environment) => {
   const src = token.attrGet("src") || "";
   const alt = token.content || "";
   const safeSrc = escape(src);
-  const image = `<img class="note-image" src="${safeSrc}" alt="${escape(alt)}" loading="lazy" decoding="async">`;
-  const preview = src.startsWith("/assets/408/images/")
-    ? src.replace("/images/", "/previews/").replace(/\.png$/i, ".webp")
-    : "";
-  const picture = preview && largeImagePreviews.has(preview)
+  const source = environment.images?.get(src);
+  const image = `<img class="note-image" src="${safeSrc}" alt="${escape(alt)}"${imageSizeAttributes(source)} loading="lazy" decoding="async">`;
+  const preview = source?.preview;
+  const picture = preview
     ? `<picture><source srcset="${escape(preview)}" type="image/webp">${image}</picture>`
     : image;
   return src.startsWith("/assets/408/")
     ? `<a class="note-image-link" href="${safeSrc}" target="_blank" rel="noreferrer" aria-label="${environment.locale === "en" ? "Open original image" : "打开原图"}: ${escape(alt)}">${picture}</a>`
     : image;
-};
-
-let largeImagePreviews = new Set();
-
-export const set408ImagePreviews = (previews) => {
-  largeImagePreviews = new Set(previews);
 };
 
 const normalizedHeading = (value) => value
@@ -74,13 +70,19 @@ const normalizedHeading = (value) => value
 
 const headingsIn = (tokens) => {
   const headings = [];
+  const ancestors = [];
   for (let index = 0; index < tokens.length; index += 1) {
     const token = tokens[index];
     if (token.type !== "heading_open") continue;
     const text = tokens[index + 1]?.content || "";
     const id = `section-${headings.length + 1}`;
+    const sourceLevel = Number(token.tag.slice(1));
+    while (ancestors.length && ancestors.at(-1) >= sourceLevel) ancestors.pop();
+    ancestors.push(sourceLevel);
+    const level = Math.min(6, ancestors.length + 1);
+    token.tag = tokens[index + 2].tag = `h${level}`;
     token.attrSet("id", id);
-    headings.push({ id, text, sourceLevel: Number(token.tag.slice(1)), level: Number(token.tag.slice(1)) });
+    headings.push({ id, text, sourceLevel, level });
   }
   return headings;
 };
@@ -129,9 +131,9 @@ export const headingAnchorFor408 = (body, title) => {
   return headings.find((heading) => normalizedHeading(heading.text) === target)?.id || "";
 };
 
-export const render408Markdown = (body, locale = "zh") => {
+export const render408Markdown = (body, locale = "zh", images) => {
   const tokens = markdown.parse(body, {});
   prepareCallouts(tokens);
   const headings = headingsIn(tokens);
-  return { html: markdown.renderer.render(tokens, markdown.options, { locale }), headings };
+  return { html: markdown.renderer.render(tokens, markdown.options, { locale, images }), headings };
 };
