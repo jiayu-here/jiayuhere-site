@@ -138,26 +138,32 @@
 </blockquote>
 <p><strong>常见括号类型</strong></p>
 <ul>
-<li>小括号：
-$$
-(\quad )
-$$</li>
-<li>中括号：
-$$
-[\quad ]
-$$</li>
-<li>大括号：
-$$
-{\quad }
-$$</li>
+<li>小括号：</li>
 </ul>
+<div class="math-display">$$
+(\quad )
+$$</div>
+<ul>
+<li>中括号：</li>
+</ul>
+<div class="math-display">$$
+[\quad ]
+$$</div>
+<ul>
+<li>大括号：</li>
+</ul>
+<div class="math-display">$$
+\{\quad \}
+$$</div>
 <p><strong>为什么用栈</strong></p>
 <ul>
 <li>后出现的左括号要先被匹配。</li>
-<li>这正好符合栈的后进先出规则：
-$$
+<li>这正好符合栈的后进先出规则：</li>
+</ul>
+<div class="math-display">$$
 \text{LIFO}
-$$</li>
+$$</div>
+<ul>
 <li>因此可以用栈保存“还没有被匹配的左括号”。</li>
 </ul>
 <p><a class="note-image-link" href="/assets/408/images/afa7920ace5d.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L09-括号LIFO匹配.png"><img class="note-image" src="/assets/408/images/afa7920ace5d.png" alt="DS-L09-括号LIFO匹配.png" width="1050" height="190" loading="lazy" decoding="async"></a></p>
@@ -171,11 +177,11 @@ $$</li>
 <h3 id="section-5">9.2.1 扫描左括号</h3>
 <ul>
 <li>当输入字符是左括号时，将其压入栈中。</li>
-<li>左括号包括：
-$$
-(\quad [\quad {
-$$</li>
+<li>左括号包括：</li>
 </ul>
+<div class="math-display">$$
+(\quad [\quad \{
+$$</div>
 <p><strong>含义</strong></p>
 <ul>
 <li>当前左括号还没有遇到对应的右括号。</li>
@@ -184,11 +190,11 @@ $$</li>
 <h3 id="section-6">9.2.2 扫描右括号</h3>
 <ul>
 <li>当输入字符是右括号时，需要让栈顶的左括号出栈。</li>
-<li>右括号包括：
-$$
-)\quad ]\quad }
-$$</li>
+<li>右括号包括：</li>
 </ul>
+<div class="math-display">$$
+)\quad ]\quad \}
+$$</div>
 <p><strong>匹配关系</strong></p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -222,13 +228,13 @@ $$</li>
 <li>处理完所有输入字符后，如果栈为空，说明所有左括号都已匹配。</li>
 <li>如果栈非空，说明仍然有左括号没有被匹配。</li>
 </ul>
-<p>扫描结束后的判定：
-$$
+<p>扫描结束后的判定：</p>
+<div class="math-display">$$
 \text{栈空}\Rightarrow \text{匹配成功}
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 \text{栈非空}\Rightarrow \text{匹配失败}
-$$</p>
+$$</div>
 <h2 id="section-8">9.3 三种匹配失败情况</h2>
 <h3 id="section-9">9.3.1 右括号多余</h3>
 <p><strong>情况</strong></p>
@@ -435,10 +441,10 @@ bool Pop(SqStack &amp;S, char &amp;x);
 </tr>
 </tbody>
 </table></div>
-<p>结果：
-$$
+<p>结果：</p>
+<div class="math-display">$$
 \text{匹配成功}
-$$</p>
+$$</div>
 <p><strong>例题 2：判断 <code>([)]</code> 是否匹配</strong></p>
 <p>扫描过程：</p>
 <div class="note-table-scroll"><table>
@@ -467,10 +473,10 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<p>结果：
-$$
+<p>结果：</p>
+<div class="math-display">$$
 \text{匹配失败}
-$$</p>
+$$</div>
 <h4 id="section-20">第三部分：知识点复盘</h4>
 <ul>
 <li>括号匹配问题的关键不是统计数量，而是判断顺序和类型。</li>

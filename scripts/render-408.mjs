@@ -4,6 +4,41 @@ const markdown = new MarkdownIt({ html: false, linkify: true });
 const escape = markdown.utils.escapeHtml;
 const originalFence = markdown.renderer.rules.fence;
 const conceptPattern = /(?<![\p{L}\p{N}_/])#([\p{L}_][\p{L}\p{N}_/-]*)/gu;
+// Keep TeX opaque to Markdown (notably standalone "=" lines, \\ and _).
+markdown.block.ruler.before("table", "display_math", (state, start, end, silent) => {
+  const line = (i) => state.src.slice(state.bMarks[i] + state.tShift[i], state.eMarks[i]).trimEnd();
+  if (state.sCount[start] - state.blkIndent >= 4 || !line(start).startsWith("$$")) return false;
+  // An unindented formula after a list item starts a new outer block.
+  if (silent && state.sCount[start] < state.blkIndent) return true;
+  let last = start;
+  while (!(line(last).endsWith("$$") && (last > start || line(last).length > 2))) {
+    if (++last >= end || (!state.isEmpty(last) && state.sCount[last] < state.blkIndent)) return false;
+  }
+  if (!silent) {
+    const token = state.push("display_math", "div", 0);
+    token.content = state.getLines(start, last + 1, state.blkIndent, false).trim();
+    token.map = [start, last + 1];
+    state.line = last + 1;
+  }
+  return true;
+}, { alt: ["paragraph", "reference", "blockquote", "list"] });
+markdown.renderer.rules.display_math = (tokens, i) => '<div class="math-display">' + escape(tokens[i].content) + "</div>\n";
+
+markdown.inline.ruler.before("escape", "inline_math", (state, silent) => {
+  const start = state.pos;
+  if (state.src[start] !== "$") return false;
+  let end = start + 1;
+  while (end < state.posMax && state.src[end] !== "\n") {
+    if (state.src[end] === "\\") end++;
+    else if (state.src[end] === "$") break;
+    end++;
+  }
+  if (end === start + 1 || end >= state.posMax || state.src[end] !== "$") return false;
+  if (!silent) state.push("inline_math", "", 0).content = state.src.slice(start, end + 1);
+  state.pos = end + 1;
+  return true;
+});
+markdown.renderer.rules.inline_math = (tokens, i) => escape(tokens[i].content);
 export const imageSizeAttributes = ({ width, height } = {}) =>
   width && height ? ` width="${width}" height="${height}"` : "";
 

@@ -238,7 +238,7 @@
 </tbody>
 </table></div>
 <p>若生成多项式 $G(x)$ 的最高次数为 $r$，发送端把数据 $M$ 左移 $r$ 位，再做模 2 除法：</p>
-<p>$$R=(M\cdot 2^r)\bmod G$$</p>
+<div class="math-display">$$R=(M\cdot 2^r)\bmod G$$</div>
 <p>发送序列为 $M\cdot2^r+R$。模 2 加减均为异或，不产生进位或借位。接收端用同一 $G$ 相除；余数非 0 可判错，余数为 0 只表示“未检出错误”，并非数学上绝对无错。</p>
 <p>CRC 是<strong>检错</strong>机制，不自动纠错；FCS 是帧中实际携带的检错序列。校验失败后是否重传由可靠传输协议决定。</p>
 <h3 id="section-4">3.1.3 可靠传输</h3>
@@ -278,15 +278,15 @@
 </tbody>
 </table></div>
 <p>其中 $m$ 为帧序号位数，序号空间为 $2^m$。一般约束为：</p>
-<p>$$GBN:\quad W_S\le2^m-1$$</p>
-<p>$$SR:\quad W_S+W_R\le2^m$$</p>
+<div class="math-display">$$GBN:\quad W_S\le2^m-1$$</div>
+<div class="math-display">$$SR:\quad W_S+W_R\le2^m$$</div>
 <p>若 SR 收发窗口相等，则 $W_S=W_R\le2^{m-1}$。<code>ACK i</code> 可能表示“已经确认到帧 $i$”，也可能表示“下一期待帧为 $i$”；必须先读题目定义。</p>
 <p>设 $T_D$、$T_A$ 分别为数据帧和确认帧的发送时延，$T_p$ 为<strong>单向传播时延</strong>。忽略处理与排队时延时，停止等待利用率为：</p>
-<p>$$U=\frac{T_D}{T_D+2T_p+T_A}$$</p>
+<div class="math-display">$$U=\frac{T_D}{T_D+2T_p+T_A}$$</div>
 <p>若发送窗口为 $W$，忽略处理时间，流水线发送时间利用率为：</p>
-<p>$$U=\min\left(1,\frac{WT_D}{T_D+2T_p+T_A}\right)$$</p>
+<div class="math-display">$$U=\min\left(1,\frac{WT_D}{T_D+2T_p+T_A}\right)$$</div>
 <p>满流水至少需要：</p>
-<p>$$W_{min}=\left\lceil\frac{T_D+2T_p+T_A}{T_D}\right\rceil$$</p>
+<div class="math-display">$$W_{min}=\left\lceil\frac{T_D+2T_p+T_A}{T_D}\right\rceil$$</div>
 <p>若题目给的是“往返传播时延”，可直接用它替换 $2T_p$；若给的是从开始发送数据帧到完整收到 ACK 的实测确认周期，则该数值通常已含 $T_D$、$T_A$，不能再重复相加。这里不把含处理、排队和发送时延的广义网络 RTT 与 $2T_p$ 混为一谈。</p>
 <p>流水线协议可同时发送多帧，提升链路利用率；窗口大小受序号位数、带宽时延积和接收缓冲限制。若题目问有效载荷 goodput，还需在 $U\times R$ 基础上乘 $L_{payload}/L_{frame}$，不能把首部、尾部和填充当作有效载荷。</p>
 <h2 id="section-5">3.2 点对点协议 PPP</h2>
@@ -373,8 +373,8 @@
 </tbody>
 </table></div>
 <ul>
-<li><strong>纯 ALOHA</strong>：随时发送，碰撞后随机重传；易受干扰时间为两倍帧时，最大吞吐量 $1/(2e)\approx18.4%$。</li>
-<li><strong>时隙 ALOHA</strong>：只能在时隙边界发送，最大吞吐量 $1/e\approx36.8%$。</li>
+<li><strong>纯 ALOHA</strong>：随时发送，碰撞后随机重传；易受干扰时间为两倍帧时，最大吞吐量 $1/(2e)\approx18.4\%$。</li>
+<li><strong>时隙 ALOHA</strong>：只能在时隙边界发送，最大吞吐量 $1/e\approx36.8\%$。</li>
 <li><strong>1-坚持 CSMA</strong>：信道空闲立即发送，忙则持续监听；容易在刚转为空闲时集中碰撞。</li>
 <li><strong>非坚持 CSMA</strong>：忙时随机等待后再监听，碰撞较少但时延和空闲浪费可能增大。</li>
 <li><strong>$p$-坚持 CSMA</strong>：时隙信道空闲时以概率 $p$ 发送，以 $1-p$ 推迟到下一时隙。</li>
@@ -498,12 +498,12 @@
 <li>最小帧长保证发送端在发送结束前能检测最远端冲突；最远端往返传播时间决定槽时间。</li>
 </ul>
 <p>设最远两站单向传播时延为 $\tau$、链路速率为 $R$：</p>
-<p>$$T_{frame}\ge2\tau,\qquad L_{min}\ge2\tau R$$</p>
-<p>争用期（槽时间）为 $2\tau$。传统以太网将其取为 512 bit time；10 Mb/s 下为 $51.2,\mu s$。发生第 $i$ 次碰撞后：</p>
-<p>$$k=\min(i,10),\qquad r\in{0,1,\ldots,2^k-1}$$</p>
-<p>$$T_{backoff}=r\times512\text{ bit time}$$</p>
+<div class="math-display">$$T_{frame}\ge2\tau,\qquad L_{min}\ge2\tau R$$</div>
+<p>争用期（槽时间）为 $2\tau$。传统以太网将其取为 512 bit time；10 Mb/s 下为 $51.2\,\mu s$。发生第 $i$ 次碰撞后：</p>
+<div class="math-display">$$k=\min(i,10),\qquad r\in\{0,1,\ldots,2^k-1\}$$</div>
+<div class="math-display">$$T_{backoff}=r\times512\text{ bit time}$$</div>
 <p>发送站检测到碰撞后立即停止当前帧、发送强化干扰信号，再退避重传；连续碰撞 16 次仍失败则放弃并向上层报告。常用近似效率公式为：</p>
-<p>$$\eta\approx\frac{1}{1+5a},\qquad a=\frac{\tau}{T_{frame}}$$</p>
+<div class="math-display">$$\eta\approx\frac{1}{1+5a},\qquad a=\frac{\tau}{T_{frame}}$$</div>
 <p>它用于估算传播时延相对帧发送时间对效率的影响；若题目给出另一模型或精确参数，以题设为准。</p>
 <h3 id="section-17">3.3.4 集线器、网桥与交换机</h3>
 <div class="note-table-scroll"><table>
@@ -741,7 +741,7 @@
 <li>SIFS 小于 DIFS，使 ACK、CTS 等即时控制帧优先于普通竞争发送。</li>
 </ul>
 <p>帧间间隔优先级为：</p>
-<p>$$SIFS&lt;PIFS&lt;DIFS$$</p>
+<div class="math-display">$$SIFS&lt;PIFS&lt;DIFS$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -772,7 +772,7 @@
 <li>RTS/CTS 主要缓解隐藏站：旁听 RTS 或 CTS 的站按 Duration 设置 NAV，在预约期内保持静默。它不能消除控制帧碰撞、误码或所有无线冲突。</li>
 </ul>
 <p>CTS 发出后的 NAV 为：</p>
-<p>$$NAV_{CTS}=SIFS+T_{DATA}+SIFS+T_{ACK}$$</p>
+<div class="math-display">$$NAV_{CTS}=SIFS+T_{DATA}+SIFS+T_{ACK}$$</div>
 <pre class="mermaid">sequenceDiagram
     participant S as 发送站
     participant A as AP/接收站

@@ -135,20 +135,20 @@
 <h2 id="section-1">4.1 三组核心公式</h2>
 <h3 id="section-2">4.1.1 码元速率与比特率</h3>
 <p>若一个码元有 $M$ 个可区分状态，则每个码元可携带：</p>
-<p>$$k=\log_2M\quad(bit/码元)$$</p>
+<div class="math-display">$$k=\log_2M\quad(bit/码元)$$</div>
 <p>比特率 $R_b$ 与码元速率 $R_B$ 的关系为：</p>
-<p>$$R_b=R_B\log_2M,\qquad R_B=\frac{R_b}{\log_2M}$$</p>
+<div class="math-display">$$R_b=R_B\log_2M,\qquad R_B=\frac{R_b}{\log_2M}$$</div>
 <p>码元速率的单位是 Baud，比特率的单位是 bit/s。只有 $M=2$ 时，两者数值才相同。</p>
 <h3 id="section-3">4.1.2 奈奎斯特定理</h3>
 <p>带宽为 $W$ 的理想无噪声低通信道，最高码元速率为：</p>
-<p>$$R_{B,max}=2W\quad(Baud)$$</p>
+<div class="math-display">$$R_{B,max}=2W\quad(Baud)$$</div>
 <p>若每个码元有 $M$ 种状态，最高比特率为：</p>
-<p>$$C_N=2W\log_2M\quad(bit/s)$$</p>
+<div class="math-display">$$C_N=2W\log_2M\quad(bit/s)$$</div>
 <h3 id="section-4">4.1.3 香农定理</h3>
 <p>带宽为 $W$、线性信噪比为 $S/N$ 的有噪声信道，其理论容量为：</p>
-<p>$$C_S=W\log_2\left(1+\frac{S}{N}\right)\quad(bit/s)$$</p>
+<div class="math-display">$$C_S=W\log_2\left(1+\frac{S}{N}\right)\quad(bit/s)$$</div>
 <p>若题目给出分贝值，必须先转换：</p>
-<p>$$SNR_{dB}=10\log_{10}\frac{S}{N},\qquad \frac{S}{N}=10^{SNR_{dB}/10}$$</p>
+<div class="math-display">$$SNR_{dB}=10\log_{10}\frac{S}{N},\qquad \frac{S}{N}=10^{SNR_{dB}/10}$$</div>
 <h2 id="section-5">4.2 解题判断</h2>
 <div class="note-table-scroll"><table>
 <thead>
@@ -181,53 +181,53 @@
 </tbody>
 </table></div>
 <h2 id="section-6">4.3 典型方法：2017 年真题</h2>
-<p><strong>条件</strong>：若无噪声信道的极限数据率不小于信噪比为 $30,dB$ 时的极限数据率，求信号状态数 $n$ 的最小值。</p>
+<p><strong>条件</strong>：若无噪声信道的极限数据率不小于信噪比为 $30\,dB$ 时的极限数据率，求信号状态数 $n$ 的最小值。</p>
 <p>先转换信噪比：</p>
-<p>$$\frac{S}{N}=10^{30/10}=1000$$</p>
+<div class="math-display">$$\frac{S}{N}=10^{30/10}=1000$$</div>
 <p>由题意：</p>
-<p>$$2W\log_2n\ge W\log_2(1+1000)$$</p>
+<div class="math-display">$$2W\log_2n\ge W\log_2(1+1000)$$</div>
 <p>约去 $W$：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-2\log_2n&amp;\ge\log_2(1001)\
+2\log_2n&amp;\ge\log_2(1001)\\
 n&amp;\ge\sqrt{1001}\approx31.64
 \end{aligned}
-$$</p>
+$$</div>
 <p>因此状态数至少为：</p>
-<p>$$n_{min}=32$$</p>
+<div class="math-display">$$n_{min}=32$$</div>
 <h2 id="section-7">4.4 历年真题</h2>
 <h3 id="section-8">4.4.1 2009 年：QAM 状态数</h3>
-<p><strong>条件</strong>：无噪声信道带宽 $W=3,kHz$，QAM 采用 4 个相位，每个相位有 4 种幅度。</p>
+<p><strong>条件</strong>：无噪声信道带宽 $W=3\,kHz$，QAM 采用 4 个相位，每个相位有 4 种幅度。</p>
 <p>总状态数为：</p>
-<p>$$M=4\times4=16$$</p>
+<div class="math-display">$$M=4\times4=16$$</div>
 <p>最高数据率：</p>
-<p>$$C_N=2\times3,kHz\times\log_2 16=24,kb/s$$</p>
-<p><strong>答案：B，$24,kb/s$。</strong></p>
+<div class="math-display">$$C_N=2\times3\,kHz\times\log_2 16=24\,kb/s$$</div>
+<p><strong>答案：B，$24\,kb/s$。</strong></p>
 <h3 id="section-9">4.4.2 2011 年：由比特率求波特率</h3>
-<p><strong>条件</strong>：数据传输速率为 $2400,b/s$，采用 4 个相位调制。</p>
+<p><strong>条件</strong>：数据传输速率为 $2400\,b/s$，采用 4 个相位调制。</p>
 <p>每个码元携带：</p>
-<p>$$\log_2 4=2,bit$$</p>
+<div class="math-display">$$\log_2 4=2\,bit$$</div>
 <p>波特率为：</p>
-<p>$$R_B=\frac{2400}{2}=1200,Baud$$</p>
-<p><strong>答案：B，$1200,Baud$。</strong></p>
+<div class="math-display">$$R_B=\frac{2400}{2}=1200\,Baud$$</div>
+<p><strong>答案：B，$1200\,Baud$。</strong></p>
 <h3 id="section-10">4.4.3 2016 年：香农容量的百分比</h3>
-<p><strong>条件</strong>：信道带宽 $8,kHz$，信噪比 $30,dB$，实际数据率约为理论最大值的 $50%$。</p>
-<p>$$\frac{S}{N}=1000$$</p>
+<p><strong>条件</strong>：信道带宽 $8\,kHz$，信噪比 $30\,dB$，实际数据率约为理论最大值的 $50\%$。</p>
+<div class="math-display">$$\frac{S}{N}=1000$$</div>
 <p>理论容量约为：</p>
-<p>$$C_S=8,kHz\times\log_2(1001)\approx80,kb/s$$</p>
+<div class="math-display">$$C_S=8\,kHz\times\log_2(1001)\approx80\,kb/s$$</div>
 <p>实际数据率约为：</p>
-<p>$$R=80,kb/s\times50%=40,kb/s$$</p>
-<p><strong>答案：C，$40,kb/s$。</strong></p>
+<div class="math-display">$$R=80\,kb/s\times50\%=40\,kb/s$$</div>
+<p><strong>答案：C，$40\,kb/s$。</strong></p>
 <h3 id="section-11">4.4.4 2022 年：多进制 ASK</h3>
-<p><strong>条件</strong>：带宽为 $200,kHz$ 的无噪声信道，采用 4 个幅值的 ASK 调制。</p>
+<p><strong>条件</strong>：带宽为 $200\,kHz$ 的无噪声信道，采用 4 个幅值的 ASK 调制。</p>
 <p>4 个幅值就是 $M=4$ 个码元状态：</p>
-<p>$$C_N=2\times200,kHz\times\log_2 4=800,kb/s$$</p>
-<p><strong>答案：C，$800,kb/s$。</strong></p>
+<div class="math-display">$$C_N=2\times200\,kHz\times\log_2 4=800\,kb/s$$</div>
+<p><strong>答案：C，$800\,kb/s$。</strong></p>
 <h2 id="section-12">4.5 易错点</h2>
 <ul>
 <li>$W$ 的单位 Hz 不是 Baud；$2W$ 才是理想低通信道的最高码元速率。</li>
 <li>奈奎斯特公式中的 $M$ 是<strong>总状态数</strong>，不是相位数、幅值数中的任意一个。</li>
-<li>$30,dB$ 不能直接代入香农公式，应先换成线性值 $1000$。</li>
+<li>$30\,dB$ 不能直接代入香农公式，应先换成线性值 $1000$。</li>
 <li>求实际速率时，先求理论容量，再乘题目给定的利用比例。</li>
 <li>题目只给比特率和调制状态数时，不需要奈奎斯特或香农公式，直接做比特率与波特率换算。</li>
 <li>比较两种理论上限时不要漏掉奈奎斯特公式前面的系数 2。</li>

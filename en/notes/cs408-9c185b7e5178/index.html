@@ -338,14 +338,14 @@
 <p>逻辑结构设计把基本 E-R 图转换为目标 DBMS 支持的数据模型。关系数据库中，结果是二维表形式的关系模式。</p>
 <h3 id="section-12">6.4.1 实体型的转换</h3>
 <p>每个实体型通常转换为一个关系模式：</p>
-<p>$$
+<div class="math-display">$$
 \text{实体关系}(\text{实体属性},\ldots).
-$$</p>
+$$</div>
 <p>实体的码转换为关系的候选码或主码。</p>
 <p>例如：</p>
-<p>$$
+<div class="math-display">$$
 \operatorname{Student}(\underline{Sno},Sname,Sex,Age).
-$$</p>
+$$</div>
 <h3 id="section-13">6.4.2 联系的转换</h3>
 <p>“联系可以转换为独立关系”是总原则，但不同基数有更直接的实现方法。</p>
 <div class="note-table-scroll"><table>
@@ -375,18 +375,18 @@ $$</p>
 </tbody>
 </table></div>
 <p>例如“学生选修课程”是 $m:n$ 联系：</p>
-<p>$$
+<div class="math-display">$$
 \operatorname{Enroll}(
 \underline{Sno},
 \underline{Cno},
 Grade
 ).
-$$</p>
+$$</div>
 <p>其中 <code>Sno</code> 和 <code>Cno</code> 分别引用学生表和课程表。</p>
 <p>多值属性也应独立成表。例如一个教师有多个电话号码：</p>
-<p>$$
+<div class="math-display">$$
 \operatorname{TeacherPhone}(\underline{Tno},\underline{Phone}).
-$$</p>
+$$</div>
 <h3 id="section-14">6.4.3 逻辑结构优化与验证</h3>
 <p>转换后还需：</p>
 <ul>

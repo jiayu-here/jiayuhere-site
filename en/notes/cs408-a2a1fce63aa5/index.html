@@ -141,28 +141,28 @@
 <h2 id="section-2">2.2 泛化误差、经验误差与过拟合</h2>
 <h3 id="section-3">2.2.1 泛化误差</h3>
 <p>泛化误差是在未来样本上的期望损失。若真实联合分布为 $P(X,Y)$，学习到的模型为 $\hat f$，则</p>
-<p>$$
+<div class="math-display">$$
 R_{\mathrm{exp}}(\hat f)
 =\mathbb E_{(X,Y)\sim P}
 \left[L(Y,\hat f(X))\right].
-$$</p>
+$$</div>
 <ul>
-<li>若 $X,Y$ 都具有连续联合密度 $p(x,y)$，才可写成 $\int!!\int L(y,\hat f(x))p(x,y),\mathrm dx,\mathrm dy$。</li>
-<li>分类任务中的 $Y$ 通常离散，此时应对类别求和；若 $X$ 连续，则写成 $\sum_y\int L(y,\hat f(x))p(x,y),\mathrm dx$。</li>
+<li>若 $X,Y$ 都具有连续联合密度 $p(x,y)$，才可写成 $\int\!\!\int L(y,\hat f(x))p(x,y)\,\mathrm dx\,\mathrm dy$。</li>
+<li>分类任务中的 $Y$ 通常离散，此时应对类别求和；若 $X$ 连续，则写成 $\sum_y\int L(y,\hat f(x))p(x,y)\,\mathrm dx$。</li>
 <li>真实分布通常未知，因此泛化误差不能直接精确计算。</li>
 <li>使用训练数据估计未来性能的前提，是训练数据与未来数据之间存在稳定联系，通常假设它们来自相同分布。</li>
 </ul>
 <h3 id="section-4">2.2.2 经验误差</h3>
 <p>训练集</p>
-<p>$$
-D={(\boldsymbol{x}<em>i,y_i)}</em>{i=1}^{N}
-$$</p>
+<div class="math-display">$$
+D=\{(\boldsymbol{x}_i,y_i)\}_{i=1}^{N}
+$$</div>
 <p>上的平均损失称为经验风险或训练误差：</p>
-<p>$$
+<div class="math-display">$$
 R_{\mathrm{emp}}(\hat f)
 =\frac{1}{N}\sum_{i=1}^{N}
 L(y_i,\hat f(\boldsymbol{x}_i)).
-$$</p>
+$$</div>
 <ul>
 <li>经验误差只反映模型对已知训练样本的拟合程度。</li>
 <li>模型最终要处理未来、未见的数据，因此经验误差不能替代泛化误差。</li>
@@ -236,11 +236,11 @@ $$</p>
 <li>正则化是模型选择的典型方法，也是结构风险最小化的实现。</li>
 <li>它在经验风险上增加与模型复杂度相关的正则化项或罚项：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 \min_{f\in\mathcal F}
 \frac{1}{N}\sum_{i=1}^{N}L(y_i,f(\boldsymbol{x}_i))
 +\lambda J(f).
-$$</p>
+$$</div>
 <ul>
 <li>第一项衡量训练拟合误差，第二项 $J(f)$ 衡量模型复杂度，$\lambda$ 控制两者的权衡。</li>
 <li>正则化项一般是模型复杂度的单调递增函数，例如参数向量的范数。</li>
@@ -268,7 +268,7 @@ $$</p>
 <li>把数据集 $D$ 分成 $k$ 个大小相近、分布尽量一致的互斥子集。</li>
 <li>进行 $k$ 轮训练，每轮用一个子集测试，其余 $k-1$ 个子集训练。</li>
 <li>最终结果取 $k$ 轮测试结果的平均值。</li>
-<li>$10$ 折交叉验证可用约 $90%$ 数据训练，并保证每个样本恰好被测试一次。</li>
+<li>$10$ 折交叉验证可用约 $90\%$ 数据训练，并保证每个样本恰好被测试一次。</li>
 <li>留一法是 $k=m$ 的特殊情况，每轮只留一个样本测试。其训练集最接近完整数据集，但计算开销大，而且单个测试样本使单轮结果的方差较大。</li>
 <li>源资料以男女样本为例说明：即使每轮训练集含 $99$ 个样本，若唯一测试样本恰好属于受分布波动影响的类别，单轮精度仍可能极端，因此“训练集更接近完整集”不等于“测试估计一定更稳定”。</li>
 </ul>
@@ -278,17 +278,17 @@ $$</p>
 <li>一些样本会被重复抽到，一些样本一次也没有被抽到。</li>
 <li>某个样本在一次抽取中未被选中的概率为 $1-\frac{1}{m}$，连续 $m$ 次都未被选中的概率为</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 \left(1-\frac{1}{m}\right)^m.
-$$</p>
+$$</div>
 <p>当 $m\rightarrow\infty$ 时，</p>
-<p>$$
+<div class="math-display">$$
 \lim_{m\to\infty}
 \left(1-\frac{1}{m}\right)^m
 =\frac{1}{e}\approx0.368.
-$$</p>
+$$</div>
 <ul>
-<li>因而约 $36.8%$ 的原始样本不会出现在自助训练集中，可用于包外估计（out-of-bag estimation）。</li>
+<li>因而约 $36.8\%$ 的原始样本不会出现在自助训练集中，可用于包外估计（out-of-bag estimation）。</li>
 <li>自助法能在训练集仍含 $m$ 个抽样项的情况下保留测试样本，适合数据量较小的场景。</li>
 <li>缺点是有放回采样改变了原始训练数据的分布。</li>
 </ul>
@@ -327,37 +327,37 @@ $$</p>
 </tbody>
 </table></div>
 <ul>
-<li>源资料给出一种示例划分：$60%$ 训练集、$20%$ 验证集、$20%$ 测试集。</li>
+<li>源资料给出一种示例划分：$60\%$ 训练集、$20\%$ 验证集、$20\%$ 测试集。</li>
 <li>超参数确定后，应把训练集与验证集合并，重新训练最终模型，再在从未参与选择的测试集上报告结果。</li>
 </ul>
 <h2 id="section-14">2.7 平均损失、训练误差与测试误差</h2>
 <p>设训练集大小为 $N$，测试集大小为 $N'$。</p>
 <p>训练集平均损失：</p>
-<p>$$
+<div class="math-display">$$
 R_{\mathrm{emp}}(\hat f)
 =\frac{1}{N}\sum_{i=1}^{N}L(y_i,\hat f(\boldsymbol{x}_i)).
-$$</p>
+$$</div>
 <p>测试集平均损失：</p>
-<p>$$
+<div class="math-display">$$
 e_{\mathrm{test}}
 =\frac{1}{N'}\sum_{i=1}^{N'}
 L(y_i,\hat f(\boldsymbol{x}_i)).
-$$</p>
+$$</div>
 <p>若使用 0-1 损失，测试错误率为</p>
-<p>$$
+<div class="math-display">$$
 e_{\mathrm{test}}
 =\frac{1}{N'}
 \sum_{i=1}^{N'}
 \mathbb I\left(y_i\neq\hat f(\boldsymbol{x}_i)\right),
-$$</p>
+$$</div>
 <p>测试准确率为</p>
-<p>$$
+<div class="math-display">$$
 r_{\mathrm{test}}
 =\frac{1}{N'}
 \sum_{i=1}^{N'}
-\mathbb I\left(y_i=\hat f(\boldsymbol{x}<em>i)\right)
-=1-e</em>{\mathrm{test}}.
-$$</p>
+\mathbb I\left(y_i=\hat f(\boldsymbol{x}_i)\right)
+=1-e_{\mathrm{test}}.
+$$</div>
 <h2 id="section-15">2.8 性能度量</h2>
 <ul>
 <li>性能度量是衡量模型泛化能力的评价标准。</li>
@@ -366,25 +366,25 @@ $$</p>
 </ul>
 <h3 id="section-16">2.8.1 回归任务</h3>
 <p>回归常用均方误差：</p>
-<p>$$
+<div class="math-display">$$
 E(f;D)
 =\frac{1}{m}\sum_{i=1}^{m}
 \left(f(\boldsymbol{x}_i)-y_i\right)^2.
-$$</p>
+$$</div>
 <h3 id="section-17">2.8.2 分类错误率与精度</h3>
 <p>错误率：</p>
-<p>$$
+<div class="math-display">$$
 E(f;D)
 =\frac{1}{m}\sum_{i=1}^{m}
 \mathbb I\left(f(\boldsymbol{x}_i)\neq y_i\right).
-$$</p>
+$$</div>
 <p>精度：</p>
-<p>$$
+<div class="math-display">$$
 \operatorname{acc}(f;D)
 =\frac{1}{m}\sum_{i=1}^{m}
 \mathbb I\left(f(\boldsymbol{x}_i)=y_i\right)
 =1-E(f;D).
-$$</p>
+$$</div>
 <h2 id="section-18">2.9 比较检验</h2>
 <ul>
 <li>单个测试性能值不能直接证明一个学习器的泛化性能一定更好。</li>
@@ -427,36 +427,36 @@ $$</p>
 </ul>
 <h3 id="section-20">2.10.1 查准率</h3>
 <p>查准率（precision）表示所有“预测为正”的样本中，真正为正的比例：</p>
-<p>$$
+<div class="math-display">$$
 P=\frac{TP}{TP+FP}.
-$$</p>
+$$</div>
 <h3 id="section-21">2.10.2 查全率</h3>
 <p>查全率（recall）表示所有真实正样本中，被模型找出的比例：</p>
-<p>$$
+<div class="math-display">$$
 R=\frac{TP}{TP+FN}.
-$$</p>
+$$</div>
 <h3 id="section-22">2.10.3 $F_1$ 与 $F_\beta$</h3>
 <p>$F_1$ 是查准率与查全率的调和平均：</p>
-<p>$$
+<div class="math-display">$$
 F_1=\frac{2PR}{P+R}
 =\frac{2TP}{2TP+FP+FN}.
-$$</p>
+$$</div>
 <p>若样本总数为 $m=TP+TN+FP+FN$，也可写为</p>
-<p>$$
+<div class="math-display">$$
 F_1=\frac{2TP}{m+TP-TN}.
-$$</p>
+$$</div>
 <p>调和平均会对较小的分量更敏感，因此不会像算术平均那样轻易忽略较低的 $P$ 或 $R$。</p>
 <p>带权形式为</p>
-<p>$$
+<div class="math-display">$$
 F_\beta
 =\frac{(1+\beta^2)PR}{\beta^2P+R},
-$$</p>
+$$</div>
 <p>等价地，</p>
-<p>$$
+<div class="math-display">$$
 \frac{1}{F_\beta}
 =\frac{1}{1+\beta^2}
 \left(\frac{1}{P}+\frac{\beta^2}{R}\right).
-$$</p>
+$$</div>
 <ul>
 <li>当 $\beta&gt;1$ 时，更重视查全率。</li>
 <li>当 $\beta&lt;1$ 时，更重视查准率。</li>
@@ -468,7 +468,7 @@ $$</p>
 <li>验证集用于调参，测试集用于最终评价；若用测试集反复选模型，测试结果已不再客观。</li>
 <li>留出法的训练集小于完整数据集，所得评估对应的是较少数据训练出的模型。</li>
 <li>留一法训练集虽大，但单轮只有一个测试样本，评估不一定稳定。</li>
-<li>自助法中约 $36.8%$ 是“未被抽中”的原始样本，不是训练集中只含 $63.2%$ 个抽样位置；训练集仍抽取了 $m$ 次，只是存在重复。</li>
+<li>自助法中约 $36.8\%$ 是“未被抽中”的原始样本，不是训练集中只含 $63.2\%$ 个抽样位置；训练集仍抽取了 $m$ 次，只是存在重复。</li>
 <li>accuracy 适合类分布较均衡、误判代价相近的任务；类别不均衡时应结合 precision、recall、$F_\beta$ 等指标。</li>
 <li>precision 的分母是“预测为正”，recall 的分母是“真实为正”。</li>
 <li>$\beta&gt;1$ 强调 recall，$\beta&lt;1$ 强调 precision。</li>
@@ -483,7 +483,7 @@ $$</p>
 <li>好模型的核心是泛化能力强；泛化误差是未来样本上的期望损失，经验误差是训练集上的平均损失。</li>
 <li>在嵌套模型、充分优化等常见设定下，过拟合可表现为复杂度增加时训练误差继续下降而测试误差反而上升；该曲线是典型现象，不是无条件定律。</li>
 <li>正则化通过“经验风险加复杂度罚项”在拟合能力与复杂度之间权衡。</li>
-<li>留出法简单但受划分影响；$k$ 折交叉验证让每个样本都被测试；自助法通过有放回采样留下约 $36.8%$ 包外样本。</li>
+<li>留出法简单但受划分影响；$k$ 折交叉验证让每个样本都被测试；自助法通过有放回采样留下约 $36.8\%$ 包外样本。</li>
 <li>训练集学习参数，验证集选超参数，测试集只做最终评价；选定参数后应合并训练集和验证集重新训练。</li>
 <li>回归常用均方误差，分类可用错误率、准确率以及由混淆矩阵得到的 precision、recall、$F_\beta$。</li>
 <li>单个测试值不能充分证明算法优劣，应结合随机重复实验和统计比较检验。</li>

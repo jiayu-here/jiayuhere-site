@@ -809,9 +809,9 @@ std::size_t treeHeightByLevel(const BTNode* root) {
 <p>原稿空树判断写成 <code>bt == true</code>，既不表达空指针，也会产生错误语义。</p>
 <h3 id="section-35">题 29：计算叶结点带权路径长度</h3>
 <p>若根深度为 0，深度 $d$ 的叶结点权值 $w$ 对 WPL 的贡献为 $wd$：</p>
-<p>$$
+<div class="math-display">$$
 \operatorname{WPL}=\sum_{\text{叶 }i} w_i d_i.
-$$</p>
+$$</div>
 <pre><code class="language-cpp">long long weightedPathLength(const BTNode* root, int depth = 0) {
     if (root == nullptr) {
         return 0;

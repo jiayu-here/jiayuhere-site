@@ -139,16 +139,16 @@
 <li>按磁头是否能径向移动，可分为活动头磁盘与固定头磁盘；后者每磁道可配独立磁头。按盘片能否拆换，还可分为可换盘片磁盘与固定盘片磁盘。这两种分类维度不同。</li>
 <li>磁盘地址通常为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 (\text{柱面号/磁道号},\ \text{盘面号/磁头号},\ \text{扇区号})
-$$</p>
+$$</div>
 <ul>
 <li>位数计算：若字段有 $N$ 种可能取值，需要 $\lceil\log_2N\rceil$ 位；盘片数与盘面数需正确换算（每盘片通常双面）。</li>
 </ul>
 <h2 id="section-2">13.2 访问时间与调度</h2>
-<p>$$
+<div class="math-display">$$
 T_{access}=T_{seek}+T_{rotation}+T_{transfer}
-$$</p>
+$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -204,13 +204,13 @@ $$</p>
 <h2 id="section-4">13.4 图示复核、公式与典型题</h2>
 <h3 id="section-5">访问时间的分解</h3>
 <p>磁盘一次访问的平均时间由寻道、旋转延迟和传输三部分组成：</p>
-<p>$$
+<div class="math-display">$$
 T_a=T_s+T_r+T_t
-$$</p>
+$$</div>
 <p>设启动磁头臂的固定时间为 $s$，磁头匀速跨过一个磁道需 $m$，本次跨越 $n$ 个磁道；磁盘转速为 $r$ 转/秒（或先换算为转/秒），本磁道有 $N$ 字节，本次传输 $b$ 字节，则：</p>
-<p>$$
+<div class="math-display">$$
 T_s=s+mn,\qquad T_r=\frac{1}{2r},\qquad T_t=\frac{1}{r}\cdot\frac{b}{N}=\frac{b}{rN}
-$$</p>
+$$</div>
 <p>调度算法直接影响的是 $T_s$；在其他条件不变时，$T_r$ 与 $T_t$ 都与转速 $r$ 近似成反比，通常不能由操作系统的磁臂调度消除。</p>
 <h3 id="section-6">CHS 地址题（2022）</h3>
 <p>磁盘地址的三个字段是<strong>柱面号（磁道号）</strong>、<strong>磁头号（盘面号）</strong>、<strong>扇区号</strong>。例：4 个双面盘片、每盘面 20,000 条磁道、每磁道 500 个扇区时：</p>
@@ -242,27 +242,27 @@ $$</p>
 </table></div>
 <h3 id="section-7">FCFS 与 SSTF 手算</h3>
 <p>FCFS 按到达顺序服务。若初始磁头在 100，请求序列为 $55,58,39,18,90,160,150,38,184$，则服务顺序不变，总移动量为：</p>
-<p>$$45+3+19+21+72+70+10+112+146=498$$</p>
+<div class="math-display">$$45+3+19+21+72+70+10+112+146=498$$</div>
 <p>平均寻道长度为 $498/9\approx55.3$ 个磁道。</p>
 <p>SSTF 每次选与当前磁头距离最近的请求，是局部贪心，并不保证总寻道距离全局最小。2021 题中，磁道范围 0--199、初始 184、请求为 $184,187,176,182,199$；初始位置的同号请求不产生移动，之后顺序为：</p>
-<p>$$184\to182\to187\to176\to199$$</p>
+<div class="math-display">$$184\to182\to187\to176\to199$$</div>
 <p>总移动量为 $2+5+11+23=41$。SSTF 平均寻道时间较短，但持续到达的邻近请求可能使远端请求饥饿。</p>
 <h3 id="section-8">SCAN 与 C-SCAN 手算</h3>
 <ul>
 <li>
 <p><strong>SCAN</strong> 沿当前方向服务，到物理端点后才反向（电梯算法）。2009 题中，初始 105 且向磁道号增加方向移动，请求为 $35,45,12,68,110,180,170,195$，服务序列为：</p>
-<p>$$110\to170\to180\to195\to68\to45\to35\to12$$</p>
+<div class="math-display">$$110\to170\to180\to195\to68\to45\to35\to12$$</div>
 <p>未给最大磁道号时，题目通常只要求给出请求服务顺序；若计算距离且给出了端点，则必须把前往端点的移动也计入。</p>
 </li>
 <li>
 <p>2015 题中，共 200 个磁道（0--199），初始 58，方向为从外向内，即磁道号增加方向；请求为 $130,42,180,15,199$。SCAN 的轨迹为：</p>
-<p>$$58\xrightarrow{72}130\xrightarrow{50}180\xrightarrow{19}199\xrightarrow{157}42\xrightarrow{27}15$$</p>
+<div class="math-display">$$58\xrightarrow{72}130\xrightarrow{50}180\xrightarrow{19}199\xrightarrow{157}42\xrightarrow{27}15$$</div>
 <p>总移动量为 $325$。这里 199 是物理内侧端点，故到达它后才允许反向。</p>
 </li>
 <li>
 <p><strong>C-SCAN</strong> 只在一个方向服务，到端点后快速返回另一端，返回过程的移动距离也要计入。2024 题中，磁道号 0--399，已完成 200 号请求且向减小方向移动，待请求为 $300,120,110,0,160,210,399$：</p>
-<p>$$200\to160\to120\to110\to0\quad(200)$$</p>
-<p>$$0\to399\quad(399),\qquad399\to300\to210\quad(189)$$</p>
+<div class="math-display">$$200\to160\to120\to110\to0\quad(200)$$</div>
+<div class="math-display">$$0\to399\quad(399),\qquad399\to300\to210\quad(189)$$</div>
 <p>故总移动量为 $200+399+189=788$。</p>
 </li>
 </ul>

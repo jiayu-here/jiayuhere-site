@@ -149,26 +149,26 @@
 <p>原资料列出的显示器参数要分开理解：<strong>屏幕尺寸</strong>是可视区域对角线长度，常用英寸表示；<strong>分辨率</strong>是横向与纵向像素数；<strong>灰度级/色深</strong>决定每像素可表达的亮度或颜色数量；<strong>刷新率</strong>是每秒更新画面的次数，单位 Hz。屏幕尺寸不直接决定像素总数，刷新率也不改变单帧的存储容量，但会影响持续读取带宽。</p>
 <h3 id="section-5">6.2.1 显存容量</h3>
 <p>设水平、垂直分辨率为 $H,V$，每个像素的颜色/灰度位数为 $b$，帧缓冲数为 $n$，则：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-\text{一帧像素数}&amp;=H\times V\
-\text{一帧大小（bit）}&amp;=H\times V\times b\
+\text{一帧像素数}&amp;=H\times V\\
+\text{一帧大小（bit）}&amp;=H\times V\times b\\
 \text{VRAM 容量（最低）}&amp;=n\times H\times V\times b
 \end{aligned}
-$$</p>
+$$</div>
 <ul>
 <li>若题目只给“分辨率”和“灰度级”，先把灰度级转换成每像素位数：$b=\log_2(\text{灰度级数})$。</li>
 <li>分辨率越高、灰度级/色深越多、采用双缓冲等更多帧缓冲时，所需显存越大。</li>
-<li>单位换算：$8,bit=1,B$；计算得到 bit 后要除以 8 才是字节数。</li>
+<li>单位换算：$8\,bit=1\,B$；计算得到 bit 后要除以 8 才是字节数。</li>
 </ul>
 <h3 id="section-6">6.2.2 刷新带宽</h3>
 <p>一帧数据每秒必须读取 $f$ 次（帧频/刷新率），仅刷新读取所需带宽为：</p>
-<p>$$BW_{refresh}=H\times V\times b\times f$$</p>
+<div class="math-display">$$BW_{refresh}=H\times V\times b\times f$$</div>
 <p>该式的单位为 bit/s；换算为 B/s 需除以 8。题目所称 VRAM 带宽是显存的读写传输能力，而非只看显存容量。</p>
 <blockquote>
-<p>例：$1600\times1200$、24 bit 色深、85 Hz 的刷新读取带宽为
-$$1600\times1200\times24\times85=3916.8,Mb/s$$
-若显存总带宽中只有 50% 可用于刷新，则总带宽至少为 $3916.8/0.5=7833.6,Mb/s$，约 $7834,Mb/s$。</p>
+<p>例：$1600\times1200$、24 bit 色深、85 Hz 的刷新读取带宽为</p>
+<div class="math-display">$$1600\times1200\times24\times85=3916.8\,Mb/s$$</div>
+<p>若显存总带宽中只有 50% 可用于刷新，则总带宽至少为 $3916.8/0.5=7833.6\,Mb/s$，约 $7834\,Mb/s$。</p>
 </blockquote>
 <ul>
 <li>集成显卡常从系统主存划出一部分作为显存，因此其显示带宽会与 CPU 等共享内存带宽。</li>

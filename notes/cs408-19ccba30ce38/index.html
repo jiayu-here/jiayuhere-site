@@ -156,9 +156,9 @@ struct LNode {
 <p>队列 $Q$ 中已有若干元素，栈 $S$ 为空。编写算法，利用 $S$ 将 $Q$ 中的元素逆置。</p>
 <h3 id="section-4">1.2 核心思路</h3>
 <p>设队头到队尾依次为</p>
-<p>$$
+<div class="math-display">$$
 a_1,a_2,\ldots,a_n.
-$$</p>
+$$</div>
 <p>先依次出队并压栈，栈顶到栈底便为 $a_n,a_{n-1},\ldots,a_1$；再依次出栈并入队，队列顺序即被逆置。</p>
 <h3 id="section-5">1.3 可运行实现</h3>
 <pre><code class="language-cpp">void reverseQueue(std::queue&lt;int&gt;&amp; q, std::stack&lt;int&gt;&amp; s) {
@@ -282,9 +282,9 @@ struct SharedStack {
 </tbody>
 </table></div>
 <p>两栈共用唯一的空闲区，因此统一判满条件为</p>
-<p>$$
+<div class="math-display">$$
 top[0]+1=top[1].
-$$</p>
+$$</div>
 <h3 id="section-15">3.3 入栈与出栈</h3>
 <pre><code class="language-cpp">bool push(SharedStack&amp; s, int which, int value) {
     if (which &lt; 0 || which &gt; 1) {
@@ -326,7 +326,7 @@ bool pop(SharedStack&amp; s, int which, int&amp; value) {
 <ul>
 <li>两个栈顶始终从数组两端向中间逼近；区间 <code>top[0]+1 ... top[1]-1</code> 是全部剩余空间。</li>
 <li>当两个栈顶相邻时，剩余空间长度为 0，故必须拒绝任一栈继续入栈。</li>
-<li>入栈和出栈都只进行常数次判断、赋值和下标移动，时间复杂度均为 $O(1)$；结构本身占用 $O(\text{MAX_SIZE})$。</li>
+<li>入栈和出栈都只进行常数次判断、赋值和下标移动，时间复杂度均为 $O(1)$；结构本身占用 $O(\text{MAX\_SIZE})$。</li>
 </ul>
 <blockquote>
 <p><strong>DANGER</strong> · 原稿错误

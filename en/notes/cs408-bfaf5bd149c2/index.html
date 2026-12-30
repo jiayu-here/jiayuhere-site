@@ -202,7 +202,7 @@
 <li><strong>存储体</strong>：若干存储单元的集合。</li>
 </ul>
 <p>关系为：<code>存储元 -&gt; 存储单元 -&gt; 存储体</code>。一个单元保存的位数是<strong>字长</strong>，单元总数（存储字数）刻画地址空间大小。</p>
-<p>$$\text{存储容量}=\text{存储字数}\times\text{字长}$$</p>
+<div class="math-display">$$\text{存储容量}=\text{存储字数}\times\text{字长}$$</div>
 <ul>
 <li>$1\text{ B}=8\text{ b}$；题中若写“$64K\times32$ 位”，应先明确是 $64K$ 个单元、每单元 32 位，再换算为字节。</li>
 <li>单位成本常用“每位价格”衡量：$\text{每位价格}=\text{总成本}/\text{总容量}$。</li>
@@ -235,7 +235,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>$$\text{数据传输率}=\frac{\text{一次传送的数据宽度}}{\text{存取周期}}$$</p>
+<div class="math-display">$$\text{数据传输率}=\frac{\text{一次传送的数据宽度}}{\text{存取周期}}$$</div>
 <ul>
 <li>存取操作完成后通常还需恢复内部状态，因此存取周期一般大于存取时间；破坏性读出存储器的恢复时间较长，差异尤其明显。</li>
 <li>计算带宽时先统一数据宽度与时间单位，区分“每次访问传几位”与“一个存储单元有几位”。</li>

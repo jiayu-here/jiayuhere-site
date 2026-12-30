@@ -157,9 +157,9 @@ int Search_Seq(SSTable ST, ElemType key) {
 <li>时间复杂度为 $O(n)$；额外空间复杂度为 $O(1)$。</li>
 <li>等概率成功查找时，第 $i$ 个被比较到的元素查找长度为 $i$：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 ASL_{\text{成功}}=\frac{1+2+\cdots+n}{n}=\frac{n+1}{2}
-$$</p>
+$$</div>
 <h3 id="section-5">25.1.2 哨兵优化</h3>
 <h4 id="section-6"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%93%A8%E5%85%B5">#哨兵</a></h4>
 <blockquote>
@@ -196,15 +196,15 @@ int Search_Seq_Sentinel(SSTable ST, ElemType key) {
 <li>这只能改善<strong>成功查找</strong>的平均长度；查找失败仍要比较到足以确定不存在的位置。</li>
 <li>若记录频繁增删或概率会变化，为维持这种次序而付出的成本也应纳入考虑。</li>
 </ul>
-<p>例如 6 个关键字的查找概率分别为 $15%,5%,10%,40%,28%,2%$。按概率从大到小排列为 $29,37,7,19,13,43$ 后：</p>
-<p>$$
+<p>例如 6 个关键字的查找概率分别为 $15\%,5\%,10\%,40\%,28\%,2\%$。按概率从大到小排列为 $29,37,7,19,13,43$ 后：</p>
+<div class="math-display">$$
 \begin{aligned}
 ASL_{\text{成功}}
-&amp;=1\times0.40+2\times0.28+3\times0.15\
-&amp;\quad+4\times0.10+5\times0.05+6\times0.02\
+&amp;=1\times0.40+2\times0.28+3\times0.15\\
+&amp;\quad+4\times0.10+5\times0.05+6\times0.02\\
 &amp;=2.18
 \end{aligned}
-$$</p>
+$$</div>
 <hr>
 <h2 id="section-10">25.2 折半查找</h2>
 <h3 id="section-11">25.2.1 使用条件与过程</h3>
@@ -257,13 +257,13 @@ int Binary_Search(SSTable L, ElemType key) {
 <p>圆形结点是 $n$ 个成功结点，方形外部结点是 $n+1$ 个失败结果。使用向下取整时，偶数规模子问题表现为左少右多。</p>
 </blockquote>
 <p>含 $n\ge1$ 个成功结点时，根按第 $1$ 层计，判定树高度为：</p>
-<p>$$
+<div class="math-display">$$
 h=\left\lceil\log_2(n+1)\right\rceil
-$$</p>
+$$</div>
 <p>因此成功与失败的查找长度均不超过 $h$，折半查找时间复杂度为：</p>
-<p>$$
+<div class="math-display">$$
 O(\log n)
-$$</p>
+$$</div>
 <h4 id="section-17"><strong>常见误区</strong>：</h4>
 <ul>
 <li>“有序”是必要条件，但不是充分条件；链表有序也不适合直接二分。</li>
@@ -280,15 +280,15 @@ $$</p>
 </ol>
 <h4 id="section-20">第二部分：典型例题</h4>
 <p>长度为 $11$ 的有序表，成功结点各层数为 $1,2,4,4$；若各关键字等概率被查找，则：</p>
-<p>$$
+<div class="math-display">$$
 ASL_{\text{成功}}=
 \frac{1\times1+2\times2+3\times4+4\times4}{11}=3
-$$</p>
+$$</div>
 <p>若 $12$ 个失败区间等概率被查找，其中 $4$ 个需比较 $3$ 次、$8$ 个需比较 $4$ 次，则：</p>
-<p>$$
+<div class="math-display">$$
 ASL_{\text{失败}}=
 \frac{3\times4+4\times8}{12}=\frac{11}{3}
-$$</p>
+$$</div>
 <p>若根结点记为第 $1$ 层，图中对应的外部失败结点实际上分别位于第 $4$、$5$ 层；外部结点本身不进行关键字比较，因此不能把外部层数直接代入分子。</p>
 <h4 id="section-21">第三部分：2017 统考判定树辨析</h4>
 <p><a class="note-image-link" href="/assets/408/images/647ceff4ca64.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L25-判定树真题.png"><img class="note-image" src="/assets/408/images/647ceff4ca64.png" alt="DS-L25-判定树真题.png" width="928" height="317" loading="lazy" decoding="async"></a></p>
@@ -317,17 +317,17 @@ $$</p>
 <p>源 PDF 图中的 14 个元素分为 5 块，索引最大值和区间依次为 <code>10:[0,1]</code>、<code>20:[2,5]</code>、<code>30:[6,8]</code>、<code>40:[9,10]</code>、<code>50:[11,13]</code>。例如查找 27 时，第一个最大值不小于 27 的索引项是 <code>30:[6,8]</code>，只需在该块的 <code>27,22,30</code> 中顺序查找，而不必扫描其他块。</p>
 <h3 id="section-25">25.3.2 均匀分块的 ASL</h3>
 <p>设表长为 $n$，均分为 $b$ 块，每块有 $s$ 个元素，则 $n=bs$。在成功查找、各记录等概率，且索引表和块内都采用顺序查找时：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-ASL_{\text{成功}} &amp;= ASL_{\text{索引}}+ASL_{\text{块内}}\
-&amp;=\frac{b+1}{2}+\frac{s+1}{2}\
+ASL_{\text{成功}} &amp;= ASL_{\text{索引}}+ASL_{\text{块内}}\\
+&amp;=\frac{b+1}{2}+\frac{s+1}{2}\\
 &amp;=\frac{n}{2s}+\frac{s}{2}+1
 \end{aligned}
-$$</p>
+$$</div>
 <p>将 $s$ 暂按正实数处理，算式在 $s=\sqrt n$ 时取得理论最小值：</p>
-<p>$$
+<div class="math-display">$$
 ASL_{\min}=\sqrt n+1
-$$</p>
+$$</div>
 <ul>
 <li>这个结论有前提：均匀分块、等概率、两阶段都顺序查找。</li>
 <li>实际块长 $s$ 和块数 $b$ 必须是整数；若还要求 $n=bs$ 且每块完全等长，应在可行的整数分块方案中选接近 $\sqrt n$ 的值。$\sqrt n+1$ 是连续变量模型的下界，不保证任意 $n$ 都能恰好达到。</li>
@@ -343,7 +343,7 @@ $$</p>
 <ul>
 <li>顺序查找适用面最广，等概率成功时 $ASL=\frac{n+1}{2}$，时间复杂度 $O(n)$。</li>
 <li>折半查找要求<strong>有序顺序表</strong>，每次缩小一半区间，时间复杂度 $O(\log n)$。</li>
-<li>分块查找在“块间有序、块内无序”之间折中；均匀分块的最佳块长约为 $\sqrt n$。</li>
+<li>分块查找要求块间有序，块内不必有序。仅在等长分块、记录等概率被成功查找，且索引和块内都顺序扫描时，最佳可行块长才取接近 $\sqrt n$ 的值。</li>
 <li>先判断前提，再讨论效率；不要只因“有序”或“树很平衡”就跳过具体实现条件。</li>
 </ul>
 </div><nav class="article-pagination" aria-label="Adjacent content">

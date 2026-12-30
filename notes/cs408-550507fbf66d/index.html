@@ -177,21 +177,21 @@
 <p>描述：
 线性表是具有相同数据类型的 $n(n\ge 0)$ 个数据元素的有限序列，其中 $n$ 为表长。当 $n=0$ 时，线性表是空表。</p>
 </blockquote>
-<p><strong>一般表示</strong>
-$$
+<p><strong>一般表示</strong></p>
+<div class="math-display">$$
 L=(a_1,a_2,\cdots,a_i,a_{i+1},\cdots,a_n)
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>$L$：线性表的名称。</li>
 <li>$a_i$：线性表中的第 $i$ 个元素。</li>
 <li>$n$：线性表的长度，也叫表长。</li>
-<li>当 $n=0$ 时：
-$$
-L=()
-$$
-此时称为空表。</li>
+<li>当 $n=0$ 时：</li>
 </ul>
+<div class="math-display">$$
+L=()
+$$</div>
+<p>此时称为空表。</p>
 <p><strong>表头和表尾</strong></p>
 <ul>
 <li>$a_1$ 是表头元素。</li>
@@ -210,14 +210,18 @@ $$
 </ul>
 <p><strong>例子</strong></p>
 <ul>
-<li>线性表：
-$$
+<li>线性表：</li>
+</ul>
+<div class="math-display">$$
 L=(10,20,30,40)
-$$</li>
-<li>表长：
-$$
+$$</div>
+<ul>
+<li>表长：</li>
+</ul>
+<div class="math-display">$$
 n=4
-$$</li>
+$$</div>
+<ul>
 <li>第 1 个元素是 $10$。</li>
 <li>第 3 个元素是 $30$。</li>
 <li>第 3 个元素若用数组保存，通常对应数组下标 $2$。</li>
@@ -268,10 +272,12 @@ $$</li>
 <ul>
 <li>插入位置 $i$ 是线性表位序，不是数组下标。</li>
 <li>从逻辑上看，插入后原第 $i$ 个元素及其后续元素的位序依次加 1；<strong>顺序表</strong>实现通常要将这些元素在数组中后移，<strong>链表</strong>在定位插入位置后主要调整链接，不必整体搬移后续元素。</li>
-<li>合法插入位置通常为：
-$$
+<li>合法插入位置通常为：</li>
+</ul>
+<div class="math-display">$$
 1\le i\le L.length+1
-$$</li>
+$$</div>
+<ul>
 <li>当 $i=L.length+1$ 时，表示在表尾插入。</li>
 </ul>
 <h3 id="section-12">3.2.4 删除</h3>
@@ -284,11 +290,11 @@ $$</li>
 <ul>
 <li><code>&amp;e</code> 的作用是把删除的元素“带回来”。</li>
 <li>删除位置 $i$ 必须是已有元素的位置。</li>
-<li>合法删除位置通常为：
-$$
-1\le i\le L.length
-$$</li>
+<li>合法删除位置通常为：</li>
 </ul>
+<div class="math-display">$$
+1\le i\le L.length
+$$</div>
 <h3 id="section-14">3.2.5 按值查找</h3>
 <h4 id="section-15"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23LocateElem">#LocateElem</a></h4>
 <blockquote>
@@ -409,10 +415,12 @@ $$</li>
 <h2 id="section-21">3.5 本节复盘</h2>
 <p><strong>必须掌握</strong></p>
 <ul>
-<li>线性表的定义：
-$$
+<li>线性表的定义：</li>
+</ul>
+<div class="math-display">$$
 L=(a_1,a_2,\cdots,a_i,a_{i+1},\cdots,a_n)
-$$</li>
+$$</div>
+<ul>
 <li>表长 $n$ 可以为 0。</li>
 <li>$n=0$ 时，线性表是空表。</li>
 <li>第一个元素是表头元素，最后一个元素是表尾元素。</li>

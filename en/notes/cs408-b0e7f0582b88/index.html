@@ -230,9 +230,9 @@ VLAN1、VLAN2、VLAN3 之间：不能直接通信，必须经过三层转发
 </tbody>
 </table></div>
 <p>最大帧长为：</p>
-<p>$$
+<div class="math-display">$$
 6+6+2+1500+4=1518\ \mathrm{B}
-$$</p>
+$$</div>
 <p>802.1Q 在源 MAC 与类型字段之间插入 4 B VLAN 标签：</p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -257,9 +257,9 @@ $$</p>
 </tbody>
 </table></div>
 <p>最大帧长相应变为：</p>
-<p>$$
+<div class="math-display">$$
 1518+4=1522\ \mathrm{B}
-$$</p>
+$$</div>
 <p>802.1Q 标记帧的最小有效载荷可降为 42 B，使最小帧仍为 64 B；若在已有 46 B 载荷的最小普通帧上直接插入标签，得到的是 68 B 帧。原 PDF 图中把带标签帧载荷也固定标成 <code>46–1500 B</code>，只覆盖后一种情况，不能当作所有带标签帧的下限。可参照 <a href="https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/nx-os-software/200692-Troubleshoot-the-Corrupted-Ethernet-Pack.html">Cisco 对带标签最小帧和填充长度的说明</a>。</p>
 <h2 id="section-9">4.4 2024 年真题：H4 的 ARP 表</h2>
 <h3 id="section-10">4.4.1 主机与 VLAN 对应关系</h3>

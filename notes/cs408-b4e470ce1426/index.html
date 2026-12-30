@@ -187,23 +187,23 @@
 <li>A 在 SIFS 后发送 DATA，AP 再在 SIFS 后回复 ACK。</li>
 </ol>
 <p>NAV 是虚拟载波监听的倒计时器。各帧中的 Duration/NAV 剩余时间为：</p>
-<p>$$NAV_{RTS}=SIFS+T_{CTS}+SIFS+T_{DATA}+SIFS+T_{ACK}$$</p>
-<p>$$NAV_{CTS}=SIFS+T_{DATA}+SIFS+T_{ACK}$$</p>
-<p>$$NAV_{DATA}=SIFS+T_{ACK}$$</p>
+<div class="math-display">$$NAV_{RTS}=SIFS+T_{CTS}+SIFS+T_{DATA}+SIFS+T_{ACK}$$</div>
+<div class="math-display">$$NAV_{CTS}=SIFS+T_{DATA}+SIFS+T_{ACK}$$</div>
+<div class="math-display">$$NAV_{DATA}=SIFS+T_{ACK}$$</div>
 <p>RTS/CTS 能显著缓解隐蔽站碰撞，但控制帧本身仍可能碰撞，也不能消除所有无线冲突。</p>
 <h2 id="section-5">5.5 2024 年真题：CTS 中的 NAV</h2>
-<p><strong>条件</strong>：DIFS 为 $128,\mu s$，SIFS 为 $28,\mu s$；RTS、CTS、ACK 的发送时延分别为 $3、2、2,\mu s$。数据帧总长 $1998,B$，速率 $54,Mb/s$，忽略传播时延。题目问其他终端旁听到 AP 发出的、寻址给发送站 A 的 CTS 时设置的 NAV。</p>
+<p><strong>条件</strong>：DIFS 为 $128\,\mu s$，SIFS 为 $28\,\mu s$；RTS、CTS、ACK 的发送时延分别为 $3、2、2\,\mu s$。数据帧总长 $1998\,B$，速率 $54\,Mb/s$，忽略传播时延。题目问其他终端旁听到 AP 发出的、寻址给发送站 A 的 CTS 时设置的 NAV。</p>
 <p>数据帧发送时延：</p>
-<p>$$T_{DATA}=\frac{1998\times8}{54\times10^6}=296,\mu s$$</p>
+<div class="math-display">$$T_{DATA}=\frac{1998\times8}{54\times10^6}=296\,\mu s$$</div>
 <p>CTS 发出后剩余的交换为 SIFS、DATA、SIFS、ACK：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-NAV_{CTS}&amp;=28+296+28+2\
-&amp;=354,\mu s
+NAV_{CTS}&amp;=28+296+28+2\\
+&amp;=354\,\mu s
 \end{aligned}
-$$</p>
+$$</div>
 <p>DIFS、RTS 和 CTS 自身已经过去，不能再计入 CTS 的 NAV。</p>
-<p><strong>答案：B，$354,\mu s$。</strong></p>
+<p><strong>答案：B，$354\,\mu s$。</strong></p>
 <h2 id="section-6">5.6 802.11 的可靠传输与地址字段</h2>
 <h3 id="section-7">5.6.1 链路层可靠性</h3>
 <p>在典型的普通单播数据帧交换中，802.11 接收端正确收到帧后，在 SIFS 后返回 ACK。发送端若未收到 ACK，就认为该帧或确认可能丢失，并按规则退避重传；达到重试上限仍失败时会放弃该帧。因此，这是提高本无线链路交付可靠性的链路层机制，而非保证每帧必达，也不能替代 TCP 的端到端可靠传输。组播、广播通常没有这种逐帧 ACK；块确认等机制也不按“每个数据帧立即回复一个 ACK”的方式工作。</p>
@@ -265,17 +265,17 @@ $$</p>
 地址 3 = A 的 MAC 地址
 </code></pre>
 <h2 id="section-9">5.7 模拟题：完整 RTS/CTS 交换时间</h2>
-<p><strong>条件</strong>：DIFS=$128,\mu s$，SIFS=$28,\mu s$，RTS/CTS/ACK 的发送时延分别为 $3、2、2,\mu s$；数据帧 $1100,B$，速率 $11,Mb/s$。忽略传播时延、误码、碰撞和随机退避时间。</p>
-<p>$$T_{DATA}=\frac{1100\times8}{11\times10^6}=800,\mu s$$</p>
+<p><strong>条件</strong>：DIFS=$128\,\mu s$，SIFS=$28\,\mu s$，RTS/CTS/ACK 的发送时延分别为 $3、2、2\,\mu s$；数据帧 $1100\,B$，速率 $11\,Mb/s$。忽略传播时延、误码、碰撞和随机退避时间。</p>
+<div class="math-display">$$T_{DATA}=\frac{1100\times8}{11\times10^6}=800\,\mu s$$</div>
 <p>从决定发送到收到 ACK，依次经历：</p>
-<p>$$DIFS+RTS+SIFS+CTS+SIFS+DATA+SIFS+ACK$$</p>
-<p>$$
+<div class="math-display">$$DIFS+RTS+SIFS+CTS+SIFS+DATA+SIFS+ACK$$</div>
+<div class="math-display">$$
 \begin{aligned}
-T&amp;=128+3+28+2+28+800+28+2\
-&amp;=1019,\mu s
+T&amp;=128+3+28+2+28+800+28+2\\
+&amp;=1019\,\mu s
 \end{aligned}
-$$</p>
-<p><strong>答案：B，$1019,\mu s$。</strong></p>
+$$</div>
+<p><strong>答案：B，$1019\,\mu s$。</strong></p>
 <h2 id="section-10">5.8 易错点</h2>
 <ul>
 <li>CSMA/CA 不是完全消除碰撞，而是通过监听、退避、预约和确认降低碰撞概率。</li>
@@ -295,7 +295,7 @@ $$</p>
 <ul>
 <li>802.11 使用 CSMA/CA；普通单播交换通常使用 ACK 与重传，但组播/广播及块确认等模式不能概括为“所有帧逐帧 ACK”。SIFS 响应优先级高于 DIFS 普通竞争。</li>
 <li>RTS/CTS 通过 Duration 字段设置 NAV，缓解互相听不到的隐蔽站冲突。</li>
-<li>2024 年 CTS NAV 为 $28+296+28+2=354,\mu s$。</li>
+<li>2024 年 CTS NAV 为 $28+296+28+2=354\,\mu s$。</li>
 <li>RTS/CTS 完整交换时间按 <code>DIFS-RTS-SIFS-CTS-SIFS-DATA-SIFS-ACK</code> 顺序累加。</li>
 <li>AP 转发给无线站时去往 DS=0、来自 DS=1，地址 3 是原始源站 MAC 地址。</li>
 </ul>

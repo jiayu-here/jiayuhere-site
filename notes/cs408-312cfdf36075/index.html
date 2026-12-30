@@ -133,30 +133,30 @@
 <h3 id="section-2">20.1.1 图的定义</h3>
 <h4 id="section-3"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%9B%BE">#图</a></h4>
 <blockquote>
-<p>描述：图是由顶点集合和边集合组成的一种非线性数据结构，通常记为：
-$$
+<p>描述：图是由顶点集合和边集合组成的一种非线性数据结构，通常记为：</p>
+<div class="math-display">$$
 G=(V,E)
-$$</p>
+$$</div>
 </blockquote>
 <ul>
 <li>$G$：Graph，表示一个图。</li>
 <li>$V$：Vertex set，表示顶点集合。</li>
 <li>$E$：Edge set，表示边集合，也可以理解为顶点之间关系的集合。</li>
 </ul>
-<p>若：
-$$
-V={v_1,v_2,\cdots,v_n}
-$$</p>
+<p>若：</p>
+<div class="math-display">$$
+V=\{v_1,v_2,\cdots,v_n\}
+$$</div>
 <p>则：</p>
 <ul>
 <li>$\lvert V\rvert$ 表示图中顶点的个数，也称为图的<strong>阶</strong>。</li>
 <li>$\lvert E\rvert$ 表示图中边的条数。</li>
 <li>图中的每一条边都要依附于顶点，边本身不能脱离顶点而存在。</li>
 </ul>
-<p>对有向图而言，可能的弧来自顶点的有序对，因此应写成：
-$$
+<p>对有向图而言，可能的弧来自顶点的有序对，因此应写成：</p>
+<div class="math-display">$$
 E\subseteq V\times V
-$$</p>
+$$</div>
 <p>无向边则用顶点的无序对表示。这里的“子集”非常重要：它只限定边的端点必须来自 $V$，并不表示任意两个顶点之间必然有边；只有完全图才把所有允许的顶点对都取为边。</p>
 <h4 id="section-4"><strong>易错点</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E7%A9%BA%E5%9B%BE">#空图</a></h4>
 <blockquote>
@@ -168,14 +168,14 @@ $$</p>
 <li>只有顶点、没有边的图是合法图。</li>
 <li>没有顶点的结构不能称为图。</li>
 </ul>
-<p>因此：
-$$
+<p>因此：</p>
+<div class="math-display">$$
 V\ne \varnothing
-$$</p>
-<p>但可以有：
-$$
+$$</div>
+<p>但可以有：</p>
+<div class="math-display">$$
 E=\varnothing
-$$</p>
+$$</div>
 <h4 id="section-5"><strong>基本术语</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%9B%BE%E6%9C%AF%E8%AF%AD">#图术语</a></h4>
 <div class="note-table-scroll"><table>
 <thead>
@@ -241,14 +241,14 @@ $$</p>
 <blockquote>
 <p>描述：若图 $G$ 中的每条边都没有方向，则称 $G$ 为无向图。</p>
 </blockquote>
-<p>无向图中的边是一个无序对，记作：
-$$
+<p>无向图中的边是一个无序对，记作：</p>
+<div class="math-display">$$
 (v,w)
-$$</p>
-<p>因为没有方向，所以：
-$$
+$$</div>
+<p>因为没有方向，所以：</p>
+<div class="math-display">$$
 (v,w)=(w,v)
-$$</p>
+$$</div>
 <p>在无向图中：</p>
 <ul>
 <li>若边 $(v,w)$ 存在，则称顶点 $v$ 和顶点 $w$ <strong>相邻</strong>。</li>
@@ -260,29 +260,29 @@ $$</p>
 <p>描述：无向边只表示“两个顶点之间有关系”，不区分关系从谁指向谁。</p>
 </blockquote>
 <p>例如社交网络中的“好友关系”通常可以看作无向关系：</p>
-<p>$$
+<div class="math-display">$$
 A\text{ 是 }B\text{ 的好友}\Longleftrightarrow B\text{ 是 }A\text{ 的好友}
-$$</p>
+$$</div>
 <hr>
 <h3 id="section-10">20.2.2 有向图</h3>
 <h4 id="section-11"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E6%9C%89%E5%90%91%E5%9B%BE">#有向图</a></h4>
 <blockquote>
 <p>描述：若图 $G$ 中的每条边都有方向，则称 $G$ 为有向图。</p>
 </blockquote>
-<p>有向图中的边也称为<strong>弧</strong>，用有序对表示：
-$$
+<p>有向图中的边也称为<strong>弧</strong>，用有序对表示：</p>
+<div class="math-display">$$
 &lt;v,w&gt;
-$$</p>
+$$</div>
 <p>其中：</p>
 <ul>
 <li>$v$ 称为弧尾。</li>
 <li>$w$ 称为弧头。</li>
 <li>$&lt;v,w&gt;$ 表示从顶点 $v$ 指向顶点 $w$ 的一条弧。</li>
 </ul>
-<p>因为有向边有方向，所以：
-$$
+<p>因为有向边有方向，所以：</p>
+<div class="math-display">$$
 &lt;v,w&gt;\ne &lt;w,v&gt;
-$$</p>
+$$</div>
 <p>在有向图中：</p>
 <ul>
 <li>若弧 $&lt;v,w&gt;$ 存在，则称 $v$ <strong>邻接到</strong> $w$。</li>
@@ -294,13 +294,13 @@ $$</p>
 <p>描述：有向边不仅表示两个顶点有关系，还表示这个关系的方向。</p>
 </blockquote>
 <p>例如网页链接关系：</p>
-<p>$$
+<div class="math-display">$$
 A\text{ 页面链接到 }B\text{ 页面}
-$$</p>
+$$</div>
 <p>不代表：</p>
-<p>$$
+<div class="math-display">$$
 B\text{ 页面也链接到 }A\text{ 页面}
-$$</p>
+$$</div>
 <hr>
 <h3 id="section-13">20.2.3 简单图</h3>
 <h4 id="section-14"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E7%AE%80%E5%8D%95%E5%9B%BE">#简单图</a></h4>
@@ -312,14 +312,14 @@ $$</p>
 <li>不存在重复边。</li>
 <li>不存在自回路，即不存在从某个顶点指向自身的边。</li>
 </ul>
-<p>无向简单图中不允许：
-$$
+<p>无向简单图中不允许：</p>
+<div class="math-display">$$
 (v,v)
-$$</p>
-<p>有向简单图中不允许：
-$$
+$$</div>
+<p>有向简单图中不允许：</p>
+<div class="math-display">$$
 &lt;v,v&gt;
-$$</p>
+$$</div>
 <h4 id="section-15"><strong>易错点</strong>：</h4>
 <blockquote>
 <p>描述：408 中默认讨论的图一般是简单图，除非题目明确说明允许多重边或自回路。</p>
@@ -395,10 +395,10 @@ $$</p>
 <li>$TD(v)$ 表示 Total Degree，即总度数。</li>
 <li>在无向图中，每一条边都会让它的两个端点的度各增加 $1$。</li>
 </ul>
-<p>若无向图有 $n$ 个顶点、$e$ 条边，则：
-$$
+<p>若无向图有 $n$ 个顶点、$e$ 条边，则：</p>
+<div class="math-display">$$
 \sum_{i=1}^{n}TD(v_i)=2e
-$$</p>
+$$</div>
 <h4 id="section-22"><strong>为什么是 $2e$</strong>：</h4>
 <blockquote>
 <p>描述：无向边有两个端点，所以统计所有顶点的度时，每条边会被统计两次。</p>
@@ -420,18 +420,18 @@ $$</p>
 <blockquote>
 <p>描述：有向图中，以顶点 $v$ 为起点的弧的数目称为 $v$ 的出度，记作 $OD(v)$。</p>
 </blockquote>
-<p>有向图中顶点 $v$ 的总度为：
-$$
+<p>有向图中顶点 $v$ 的总度为：</p>
+<div class="math-display">$$
 TD(v)=ID(v)+OD(v)
-$$</p>
-<p>若有向图有 $n$ 个顶点、$e$ 条弧，则：
-$$
+$$</div>
+<p>若有向图有 $n$ 个顶点、$e$ 条弧，则：</p>
+<div class="math-display">$$
 \sum_{i=1}^{n}ID(v_i)=\sum_{i=1}^{n}OD(v_i)=e
-$$</p>
-<p>进一步有：
-$$
+$$</div>
+<p>进一步有：</p>
+<div class="math-display">$$
 \sum_{i=1}^{n}TD(v_i)=2e
-$$</p>
+$$</div>
 <h4 id="section-26"><strong>为什么入度和出度之和都等于 $e$</strong>：</h4>
 <blockquote>
 <p>描述：每一条有向边都只有一个弧尾和一个弧头。</p>
@@ -481,10 +481,10 @@ $$</p>
 <blockquote>
 <p>描述：从顶点 $v_p$ 到顶点 $v_q$ 的路径，是一个顶点序列。</p>
 </blockquote>
-<p>一般写作：
-$$
+<p>一般写作：</p>
+<div class="math-display">$$
 v_p,v_{i_1},v_{i_2},\cdots,v_q
-$$</p>
+$$</div>
 <p>这个序列表示：</p>
 <ul>
 <li>$v_p$ 到 $v_{i_1}$ 之间有边。</li>
@@ -496,18 +496,18 @@ $$</p>
 <blockquote>
 <p>描述：路径长度是路径上边或弧的数目。</p>
 </blockquote>
-<p>如果路径经过的顶点序列为：
-$$
+<p>如果路径经过的顶点序列为：</p>
+<div class="math-display">$$
 v_0,v_1,v_2,\cdots,v_k
-$$</p>
-<p>则路径长度为：
-$$
+$$</div>
+<p>则路径长度为：</p>
+<div class="math-display">$$
 k
-$$</p>
-<p>因为该路径包含：
-$$
+$$</div>
+<p>因为该路径包含：</p>
+<div class="math-display">$$
 (v_0,v_1),(v_1,v_2),\cdots,(v_{k-1},v_k)
-$$</p>
+$$</div>
 <p>共 $k$ 条边。</p>
 <hr>
 <h3 id="section-32">20.4.2 回路与简单路径</h3>
@@ -515,10 +515,10 @@ $$</p>
 <blockquote>
 <p>描述：若一条长度大于 $0$ 的路径的第一个顶点和最后一个顶点相同，则称该路径为回路，也称为环。</p>
 </blockquote>
-<p>即：
-$$
+<p>即：</p>
+<div class="math-display">$$
 v_0=v_k
-$$</p>
+$$</div>
 <h4 id="section-34"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E7%AE%80%E5%8D%95%E8%B7%AF%E5%BE%84">#简单路径</a></h4>
 <blockquote>
 <p>描述：若路径序列中各顶点不重复出现，则称该路径为简单路径。</p>
@@ -539,10 +539,10 @@ $$</p>
 <p>描述：从顶点 $u$ 到顶点 $v$ 的距离，是 $u$ 到 $v$ 的最短路径长度。</p>
 </blockquote>
 <p>若 $u$ 到 $v$ 之间存在路径，则距离为最短路径上的边数。</p>
-<p>若 $u$ 到 $v$ 之间不存在路径，则距离记为：
-$$
+<p>若 $u$ 到 $v$ 之间不存在路径，则距离记为：</p>
+<div class="math-display">$$
 \infty
-$$</p>
+$$</div>
 <h4 id="section-38"><strong>注意</strong>：</h4>
 <ul>
 <li>距离强调的是最短路径。</li>
@@ -561,19 +561,19 @@ $$</p>
 <blockquote>
 <p>描述：若无向图中任意两个顶点都是连通的，则称该图为连通图。</p>
 </blockquote>
-<p>也就是说，对任意：
-$$
+<p>也就是说，对任意：</p>
+<div class="math-display">$$
 v,w\in V
-$$</p>
+$$</div>
 <p>都存在从 $v$ 到 $w$ 的路径。</p>
 <h4 id="section-42"><strong>常考性质</strong>：</h4>
 <blockquote>
 <p>描述：对于 $n$ 个顶点的无向图，若它是连通图，则至少需要 $n-1$ 条边。</p>
 </blockquote>
-<p>公式：
-$$
+<p>公式：</p>
+<div class="math-display">$$
 e_{\min}=n-1
-$$</p>
+$$</div>
 <p>原因：</p>
 <ul>
 <li>要让 $n$ 个顶点全部连通，最少可以构成一棵树。</li>
@@ -586,14 +586,14 @@ $$</p>
 <blockquote>
 <p>描述：有向图中，若顶点 $v$ 到顶点 $w$ 有路径，且顶点 $w$ 到顶点 $v$ 也有路径，则称 $v$ 和 $w$ 是强连通的。</p>
 </blockquote>
-<p>即同时满足：
-$$
+<p>即同时满足：</p>
+<div class="math-display">$$
 v\leadsto w
-$$</p>
-<p>和：
-$$
+$$</div>
+<p>和：</p>
+<div class="math-display">$$
 w\leadsto v
-$$</p>
+$$</div>
 <h4 id="section-45"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%BC%BA%E8%BF%9E%E9%80%9A%E5%9B%BE">#强连通图</a></h4>
 <blockquote>
 <p>描述：若有向图中任意两个顶点都是强连通的，则称该图为强连通图。</p>
@@ -607,10 +607,10 @@ $$</p>
 <blockquote>
 <p>描述：对于 $n\ge 2$ 个顶点的有向图，若它是强连通图，则至少需要 $n$ 条弧。</p>
 </blockquote>
-<p>公式：
-$$
+<p>公式：</p>
+<div class="math-display">$$
 e_{\min}=n
-$$</p>
+$$</div>
 <p>原因：</p>
 <ul>
 <li>最少可以让所有顶点构成一个有向环。</li>
@@ -624,10 +624,10 @@ $$</p>
 <blockquote>
 <p>描述：若一个 $n\ge 2$ 顶点无向简单图是不连通的，则它最多有 $C_{n-1}^{2}$ 条边。</p>
 </blockquote>
-<p>公式：
-$$
+<p>公式：</p>
+<div class="math-display">$$
 e_{\max}=C_{n-1}^{2}=\frac{(n-1)(n-2)}{2}
-$$</p>
+$$</div>
 <h4 id="section-49"><strong>为什么这样取最大</strong>：</h4>
 <blockquote>
 <p>描述：要让图不连通，又让边数尽可能多，就让其中 $n-1$ 个顶点构成完全图，剩下 $1$ 个顶点孤立。</p>
@@ -638,18 +638,18 @@ $$</p>
 <li>剩余 $1$ 个顶点不能和它们相连，否则整个图就连通了。</li>
 <li>所以最多边数是 $n-1$ 个顶点的无向完全图边数。</li>
 </ul>
-<p>即：
-$$
+<p>即：</p>
+<div class="math-display">$$
 C_{n-1}^{2}
-$$</p>
+$$</div>
 <h4 id="section-50"><strong>题目反推</strong>：</h4>
 <blockquote>
 <p>描述：若一个 $n$ 顶点无向简单图的边数大于 $C_{n-1}^{2}$，则它一定连通。</p>
 </blockquote>
-<p>写作：
-$$
+<p>写作：</p>
+<div class="math-display">$$
 e&gt;C_{n-1}^{2}\Longrightarrow G\text{ 一定连通}
-$$</p>
+$$</div>
 <hr>
 <h2 id="section-51">20.5 子图、连通分量、生成树和生成森林</h2>
 <h3 id="section-52">20.5.1 子图</h3>
@@ -657,14 +657,14 @@ $$</p>
 <blockquote>
 <p>描述：设图 $G=(V,E)$ 和图 $G'=(V',E')$，若 $V'\subseteq V$ 且 $E'\subseteq E$，则称 $G'$ 是 $G$ 的子图。</p>
 </blockquote>
-<p>即：
-$$
+<p>即：</p>
+<div class="math-display">$$
 V'\subseteq V,\quad E'\subseteq E
-$$</p>
-<p>则：
-$$
+$$</div>
+<p>则：</p>
+<div class="math-display">$$
 G'\subseteq G
-$$</p>
+$$</div>
 <h4 id="section-54"><strong>注意</strong>：</h4>
 <ul>
 <li>子图首先必须是一个图。</li>
@@ -677,14 +677,14 @@ $$</p>
 <blockquote>
 <p>描述：若子图 $G'$ 包含原图 $G$ 的全部顶点，则称 $G'$ 为 $G$ 的生成子图。</p>
 </blockquote>
-<p>生成子图满足：
-$$
+<p>生成子图满足：</p>
+<div class="math-display">$$
 V(G')=V(G)
-$$</p>
-<p>但边集合可以是原图边集合的子集：
-$$
+$$</div>
+<p>但边集合可以是原图边集合的子集：</p>
+<div class="math-display">$$
 E(G')\subseteq E(G)
-$$</p>
+$$</div>
 <h4 id="section-57"><strong>理解</strong>：</h4>
 <blockquote>
 <p>描述：生成子图不能删顶点，只能删边。</p>
@@ -713,10 +713,10 @@ $$</p>
 <blockquote>
 <p>描述：有向图中的极大强连通子图称为强连通分量。</p>
 </blockquote>
-<p>强连通分量内部任意两个顶点 $v,w$ 都要满足：
-$$
+<p>强连通分量内部任意两个顶点 $v,w$ 都要满足：</p>
+<div class="math-display">$$
 v\leadsto w,\quad w\leadsto v
-$$</p>
+$$</div>
 <h4 id="section-63"><strong>理解</strong>：</h4>
 <ul>
 <li>连通分量用于无向图。</li>
@@ -736,10 +736,10 @@ $$</p>
 <li>边数尽可能少。</li>
 <li>不含回路。</li>
 </ul>
-<p>若连通图有 $n$ 个顶点，则它的生成树一定有：
-$$
+<p>若连通图有 $n$ 个顶点，则它的生成树一定有：</p>
+<div class="math-display">$$
 n-1
-$$</p>
+$$</div>
 <p>条边。</p>
 <p><a class="note-image-link" href="/assets/408/images/a3f6327e4234.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L20-生成树.png"><img class="note-image" src="/assets/408/images/a3f6327e4234.png" alt="DS-L20-生成树.png" width="1082" height="492" loading="lazy" decoding="async"></a></p>
 <p><strong>图示说明</strong></p>
@@ -794,23 +794,23 @@ $$</p>
 <blockquote>
 <p>描述：在非连通图中，各个连通分量的生成树组成的集合称为生成森林。</p>
 </blockquote>
-<p>若一个无向图有 $k$ 个连通分量，且共有 $n$ 个顶点，则它的生成森林共有：
-$$
+<p>若一个无向图有 $k$ 个连通分量，且共有 $n$ 个顶点，则它的生成森林共有：</p>
+<div class="math-display">$$
 n-k
-$$</p>
+$$</div>
 <p>条边。</p>
 <h4 id="section-70"><strong>推导</strong>：</h4>
-<p>设第 $i$ 个连通分量有 $n_i$ 个顶点，则它的生成树有：
-$$
+<p>设第 $i$ 个连通分量有 $n_i$ 个顶点，则它的生成树有：</p>
+<div class="math-display">$$
 n_i-1
-$$</p>
+$$</div>
 <p>条边。</p>
-<p>所以整个生成森林的边数为：
-$$
+<p>所以整个生成森林的边数为：</p>
+<div class="math-display">$$
 \sum_{i=1}^{k}(n_i-1)
 =\sum_{i=1}^{k}n_i-k
 =n-k
-$$</p>
+$$</div>
 <h4 id="section-71"><strong>生成树与生成森林对比</strong>：</h4>
 <div class="note-table-scroll"><table>
 <thead>
@@ -857,14 +857,14 @@ $$</p>
 <blockquote>
 <p>描述：带权路径长度是路径上各条边权值之和。</p>
 </blockquote>
-<p>若路径上各边权值为：
-$$
+<p>若路径上各边权值为：</p>
+<div class="math-display">$$
 w_1,w_2,\cdots,w_k
-$$</p>
-<p>则该路径的带权路径长度为：
-$$
+$$</div>
+<p>则该路径的带权路径长度为：</p>
+<div class="math-display">$$
 \sum_{i=1}^{k}w_i
-$$</p>
+$$</div>
 <h4 id="section-77"><strong>注意</strong>：</h4>
 <ul>
 <li>无权图中的路径长度通常指边数。</li>
@@ -877,18 +877,18 @@ $$</p>
 <blockquote>
 <p>描述：无向图中，若任意两个不同顶点之间都存在一条边，则称该图为无向完全图。</p>
 </blockquote>
-<p>若无向完全图有 $n$ 个顶点，则边数为：
-$$
+<p>若无向完全图有 $n$ 个顶点，则边数为：</p>
+<div class="math-display">$$
 C_n^2=\frac{n(n-1)}{2}
-$$</p>
+$$</div>
 <h4 id="section-80"><strong>一般无向简单图的边数范围</strong>：</h4>
 <blockquote>
 <p>描述：无向简单图最多达到无向完全图的边数。</p>
 </blockquote>
-<p>所以：
-$$
+<p>所以：</p>
+<div class="math-display">$$
 0\le e\le C_n^2=\frac{n(n-1)}{2}
-$$</p>
+$$</div>
 <p>其中：</p>
 <ul>
 <li>$e=0$ 表示只有顶点、没有边。</li>
@@ -900,26 +900,26 @@ $$</p>
 <blockquote>
 <p>描述：有向图中，若任意两个不同顶点之间都存在方向相反的两条弧，则称该图为有向完全图。</p>
 </blockquote>
-<p>对任意两个不同顶点 $v,w$，有向完全图中都同时存在：
-$$
+<p>对任意两个不同顶点 $v,w$，有向完全图中都同时存在：</p>
+<div class="math-display">$$
 &lt;v,w&gt;
-$$</p>
-<p>和：
-$$
+$$</div>
+<p>和：</p>
+<div class="math-display">$$
 &lt;w,v&gt;
-$$</p>
-<p>若有向完全图有 $n$ 个顶点，则弧数为：
-$$
+$$</div>
+<p>若有向完全图有 $n$ 个顶点，则弧数为：</p>
+<div class="math-display">$$
 2C_n^2=n(n-1)
-$$</p>
+$$</div>
 <h4 id="section-83"><strong>一般有向简单图的边数范围</strong>：</h4>
 <blockquote>
 <p>描述：有向简单图最多达到有向完全图的弧数。</p>
 </blockquote>
-<p>所以：
-$$
+<p>所以：</p>
+<div class="math-display">$$
 0\le e\le n(n-1)
-$$</p>
+$$</div>
 <p>其中：</p>
 <ul>
 <li>$e=0$ 表示只有顶点、没有弧。</li>
@@ -1013,25 +1013,23 @@ $$</p>
 <p>描述：看到“度数和”，先判断是无向图还是有向图。</p>
 </blockquote>
 <ul>
-<li>
-<p>无向图：
-$$
-e=\frac{1}{2}\sum TD(v_i)
-$$</p>
-</li>
-<li>
-<p>有向图：
-$$
-e=\sum ID(v_i)=\sum OD(v_i)
-$$</p>
-</li>
-<li>
-<p>有向图如果给的是总度：
-$$
-e=\frac{1}{2}\sum TD(v_i)
-$$</p>
-</li>
+<li>无向图：</li>
 </ul>
+<div class="math-display">$$
+e=\frac{1}{2}\sum TD(v_i)
+$$</div>
+<ul>
+<li>有向图：</li>
+</ul>
+<div class="math-display">$$
+e=\sum ID(v_i)=\sum OD(v_i)
+$$</div>
+<ul>
+<li>有向图如果给的是总度：</li>
+</ul>
+<div class="math-display">$$
+e=\frac{1}{2}\sum TD(v_i)
+$$</div>
 <h4 id="section-91"><strong>易错点</strong>：</h4>
 <ul>
 <li>有向图的入度和出度都等于边数。</li>
@@ -1075,18 +1073,18 @@ $$</p>
 <blockquote>
 <p>描述：无向简单图要保证一定连通，就要超过“不连通时的最多边数”。</p>
 </blockquote>
-<p>不连通时最多：
-$$
+<p>不连通时最多：</p>
+<div class="math-display">$$
 C_{n-1}^{2}
-$$</p>
-<p>因此，一定连通的条件是：
-$$
+$$</div>
+<p>因此，一定连通的条件是：</p>
+<div class="math-display">$$
 e&gt;C_{n-1}^{2}
-$$</p>
-<p>即最少需要：
-$$
+$$</div>
+<p>即最少需要：</p>
+<div class="math-display">$$
 C_{n-1}^{2}+1
-$$</p>
+$$</div>
 <p>条边，才能保证图一定连通。</p>
 <h4 id="section-97"><strong>构造反例思路</strong>：</h4>
 <ul>

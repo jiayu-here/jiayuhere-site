@@ -153,58 +153,62 @@
 <p>描述：
 计算正整数阶乘时，$n!$ 可以转化为 $n\times(n-1)!$，直到遇到边界条件。</p>
 </blockquote>
-<p>阶乘的递归定义：
-$$
+<p>阶乘的递归定义：</p>
+<div class="math-display">$$
 factorial(n)=
 \begin{cases}
-n\times factorial(n-1), &amp; n&gt;1 \
-1, &amp; n=1 \
+n\times factorial(n-1), &amp; n&gt;1 \\
+1, &amp; n=1 \\
 1, &amp; n=0
 \end{cases}
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
-<li>递归表达式：
-$$
-factorial(n)=n\times factorial(n-1)
-$$</li>
-<li>边界条件：
-$$
-factorial(1)=1
-$$</li>
+<li>递归表达式：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
+factorial(n)=n\times factorial(n-1)
+$$</div>
+<ul>
+<li>边界条件：</li>
+</ul>
+<div class="math-display">$$
+factorial(1)=1
+$$</div>
+<div class="math-display">$$
 factorial(0)=1
-$$</p>
+$$</div>
 <h3 id="section-6">11.2.2 斐波那契数列</h3>
 <h4 id="section-7"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91%E9%80%92%E5%BD%92">#斐波那契递归</a></h4>
 <blockquote>
 <p>描述：
 斐波那契数列中，当前项可以由前两项相加得到。</p>
 </blockquote>
-<p>斐波那契数列的递归定义：
-$$
+<p>斐波那契数列的递归定义：</p>
+<div class="math-display">$$
 Fib(n)=
 \begin{cases}
-Fib(n-1)+Fib(n-2), &amp; n&gt;1 \
-1, &amp; n=1 \
+Fib(n-1)+Fib(n-2), &amp; n&gt;1 \\
+1, &amp; n=1 \\
 0, &amp; n=0
 \end{cases}
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
-<li>递归表达式：
-$$
-Fib(n)=Fib(n-1)+Fib(n-2)
-$$</li>
-<li>边界条件：
-$$
-Fib(1)=1
-$$</li>
+<li>递归表达式：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
+Fib(n)=Fib(n-1)+Fib(n-2)
+$$</div>
+<ul>
+<li>边界条件：</li>
+</ul>
+<div class="math-display">$$
+Fib(1)=1
+$$</div>
+<div class="math-display">$$
 Fib(0)=0
-$$</p>
+$$</div>
 <blockquote>
 <p>原图的阶乘、斐波那契递归式及边界条件均已完整改写为上方 LaTeX 公式，没有额外的空间结构信息，故不重复嵌图。</p>
 </blockquote>
@@ -226,11 +230,11 @@ $$</p>
 <ul>
 <li>每调用一次递归函数，就会把当前调用的信息压入栈。</li>
 <li>每结束一层递归调用，就会从栈中弹出该层调用的信息。</li>
-<li>最后被调用的函数最先执行结束，符合栈的后进先出特点：
-$$
-\text{LIFO}=\text{Last In First Out}
-$$</li>
+<li>最后被调用的函数最先执行结束，符合栈的后进先出特点：</li>
 </ul>
+<div class="math-display">$$
+\text{LIFO}=\text{Last In First Out}
+$$</div>
 <h3 id="section-11">11.3.2 为什么递归天然依赖栈</h3>
 <p>以递归调用为例：</p>
 <pre><code class="language-text">Fib(4)
@@ -244,10 +248,10 @@ $$</li>
 <p>返回时从最后调用的函数开始：</p>
 <pre><code class="language-text">Fib(1) -&gt; Fib(2) -&gt; Fib(3) -&gt; Fib(4)
 </code></pre>
-<p>这正好是：
-$$
+<p>这正好是：</p>
+<div class="math-display">$$
 \text{后调用，先返回}
-$$</p>
+$$</div>
 <h2 id="section-12">11.4 递归实现</h2>
 <h3 id="section-13">11.4.1 斐波那契数列代码</h3>
 <p>以下教学示例约定输入为非负整数 $n$；负数不满足递归出口条件，不能直接传入。</p>
@@ -331,26 +335,28 @@ $$</p>
 <h3 id="section-18">11.5.2 空间复杂度</h3>
 <ul>
 <li>递归算法除了数据本身，还需要额外的递归工作栈空间。</li>
-<li>若递归深度为 $n$，每层调用占用常数空间，则空间复杂度通常为：
-$$
-O(n)
-$$</li>
+<li>若递归深度为 $n$，每层调用占用常数空间，则空间复杂度通常为：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <p><strong>阶乘递归</strong></p>
 <ul>
 <li>递归深度约为 $n$。</li>
-<li>空间复杂度：
-$$
-O(n)
-$$</li>
+<li>空间复杂度：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <p><strong>普通斐波那契递归</strong></p>
 <ul>
 <li>单条调用链最大深度约为 $n$。</li>
-<li>空间复杂度：
-$$
+<li>空间复杂度：</li>
+</ul>
+<div class="math-display">$$
 O(n)
-$$</li>
+$$</div>
+<ul>
 <li>但它会重复计算大量子问题，时间复杂度较高。</li>
 </ul>
 <h2 id="section-19">11.6 题型整理</h2>

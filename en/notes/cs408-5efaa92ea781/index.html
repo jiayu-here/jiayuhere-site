@@ -139,13 +139,13 @@
 <p>描述：广度优先遍历（Breadth-First Search，BFS）从起始顶点 $v$ 出发，先依次访问 $v$ 的所有未访问邻接顶点，再依次访问这些邻接顶点的所有未访问邻接顶点，按“由近到远、逐层扩展”的方式直至不能继续。</p>
 </blockquote>
 <p>若从 $v$ 开始，$v$ 的未访问邻接顶点为：</p>
-<p>$$
+<div class="math-display">$$
 w_1,w_2,\cdots,w_n
-$$</p>
+$$</div>
 <p>则 BFS 的访问层次是：</p>
-<p>$$
-v\longrightarrow {w_1,w_2,\cdots,w_n}\longrightarrow \text{这些顶点的未访问邻接点}\longrightarrow\cdots
-$$</p>
+<div class="math-display">$$
+v\longrightarrow \{w_1,w_2,\cdots,w_n\}\longrightarrow \text{这些顶点的未访问邻接点}\longrightarrow\cdots
+$$</div>
 <h4 id="section-4"><strong>三个关键动作</strong>：</h4>
 <ol>
 <li>找到当前顶点的所有邻接顶点。</li>
@@ -226,9 +226,9 @@ $$</p>
 </ul>
 <h3 id="section-10">22.1.3 性能分析</h3>
 <h4 id="section-11"><strong>空间复杂度</strong>：</h4>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert)
-$$</p>
+$$</div>
 <ul>
 <li><code>visited[]</code> 需要 $O(\lvert V\rvert)$ 空间。</li>
 <li>辅助队列最多可保存 $O(\lvert V\rvert)$ 个顶点。</li>
@@ -380,9 +380,9 @@ void BFS(Graph G, int v) {
 <p>描述：深度优先遍历（Depth-First Search，DFS）从起始顶点出发，在当前顶点的未访问邻接点中任选一个继续访问；只要还能向下，就持续深入。当当前顶点没有未访问邻接点时，回退到最近一个仍有未访问邻接点的顶点，继续搜索。</p>
 </blockquote>
 <p>DFS 的过程可概括为：</p>
-<p>$$
+<div class="math-display">$$
 \text{访问一个顶点}\rightarrow\text{选择一个未访问邻接点}\rightarrow\text{递归深入}\rightarrow\text{无法深入时回溯}
-$$</p>
+$$</div>
 <h4 id="section-25"><strong>直观理解</strong>：</h4>
 <ul>
 <li>BFS 是“先横向、后纵向”，按层扩展。</li>
@@ -395,9 +395,9 @@ $$</p>
 </blockquote>
 <h3 id="section-26">22.2.2 性能分析</h3>
 <h4 id="section-27"><strong>空间复杂度</strong>：</h4>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert)
-$$</p>
+$$</div>
 <ul>
 <li><code>visited[]</code> 占用 $O(\lvert V\rvert)$。</li>
 <li>递归最深时，递归工作栈最多保存 $\lvert V\rvert$ 个顶点。</li>
@@ -426,9 +426,9 @@ $$</p>
 </table></div>
 <p>无向邻接表中每条边对应两个边表结点，实际扫描 $2\lvert E\rvert$ 次；有向邻接表扫描 $\lvert E\rvert$ 个弧结点，渐近复杂度相同。</p>
 <p>课件也将邻接矩阵的时间写作：</p>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert+\lvert V\rvert^2)=O(\lvert V\rvert^2)
-$$</p>
+$$</div>
 <h3 id="section-29">22.2.3 算法实现</h3>
 <pre><code class="language-c">bool visited[MAX_VERTEX_NUM];
 

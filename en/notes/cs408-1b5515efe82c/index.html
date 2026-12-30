@@ -135,10 +135,10 @@
 <p>描述：
 串，即字符串，是由零个或多个字符组成的有限序列。</p>
 </blockquote>
-<p>一般记为：
-$$
+<p>一般记为：</p>
+<div class="math-display">$$
 S=a_1a_2\cdots a_n
-$$</p>
+$$</div>
 <p>其中：</p>
 <ul>
 <li>$S$ 是串名。</li>
@@ -146,15 +146,15 @@ $$</p>
 <li>$a_i$ 可以是字母、数字或其他字符。</li>
 <li>串中字符的个数称为串的长度。</li>
 </ul>
-<p>当：
-$$
+<p>当：</p>
+<div class="math-display">$$
 n=0
-$$
-时，该串称为空串，通常用 <code>&quot;&quot;</code> 或：
-$$
+$$</div>
+<p>时，该串称为空串，通常用 <code>&quot;&quot;</code> 或：</p>
+<div class="math-display">$$
 \varepsilon
-$$
-表示。</p>
+$$</div>
+<p>表示。</p>
 <blockquote>
 <p>空串是长度为 $0$ 的串，不是空集 $\emptyset$；串是字符序列，集合是另一类数学对象。</p>
 </blockquote>
@@ -319,11 +319,11 @@ W = &quot;Pro&quot;
 <p><strong>注意</strong></p>
 <ul>
 <li>不同编码方式下，每个字符所占空间可能不同。</li>
-<li>考研题中若无特别说明，通常默认每个字符占：
-$$
-1B
-$$</li>
+<li>考研题中若无特别说明，通常默认每个字符占：</li>
 </ul>
+<div class="math-display">$$
+1B
+$$</div>
 <p><strong>ASCII 常用范围</strong></p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -487,11 +487,11 @@ S.length = 0;
 <li>用 <code>Sub</code> 返回从 <code>S</code> 的第 <code>pos</code> 个字符开始、长度为 <code>len</code> 的子串。</li>
 </ul>
 <p><strong>越界条件</strong>
-必须同时满足：
-$$
+必须同时满足：</p>
+<div class="math-display">$$
 pos\ge 1,\qquad len\ge 0,\qquad pos+len-1\le S.length
-$$
-否则参数非法或子串越界。长度为 $0$ 时允许取得空串，但起点不能超过 <code>S.length+1</code>。</p>
+$$</div>
+<p>否则参数非法或子串越界。长度为 $0$ 时允许取得空串，但起点不能超过 <code>S.length+1</code>。</p>
 <p><strong>代码</strong></p>
 <pre><code class="language-cpp">bool SubString(SString &amp;Sub, SString S, int pos, int len) {
     if (pos &lt; 1 || len &lt; 0 || pos + len - 1 &gt; S.length)
@@ -561,11 +561,13 @@ $$
 </code></pre>
 <p><strong>解释</strong></p>
 <ul>
-<li>当 $1\le m\le n$ 时，最多需要比较：
-$$
+<li>当 $1\le m\le n$ 时，最多需要比较：</li>
+</ul>
+<div class="math-display">$$
 n-m+1
-$$
-个子串；$m&gt;n$ 时没有候选，$m=0$ 时按空模式约定直接在起始位置成功。</li>
+$$</div>
+<p>个子串；$m&gt;n$ 时没有候选，$m=0$ 时按空模式约定直接在起始位置成功。</p>
+<ul>
 <li>每次取出从位置 $i$ 开始、长度为 $m$ 的子串。</li>
 <li>若子串和模式串相等，则返回 $i$。</li>
 <li>若全部不相等，则返回 $0$。</li>
@@ -615,11 +617,11 @@ $$
 </ul>
 <p><strong>最多比较的子串数</strong>
 设主串长度为 $n$，模式串长度为 $m$。</p>
-<p>当 $1\le m\le n$ 时，最多对比：
-$$
+<p>当 $1\le m\le n$ 时，最多对比：</p>
+<div class="math-display">$$
 n-m+1
-$$
-个候选子串。若 $m&gt;n$，不存在长度为 $m$ 的候选子串，可直接判定匹配失败；若 $m=0$，通常约定空模式串在起始位置匹配成功，不能机械套用 $n-m+1$ 作为字符比较次数。</p>
+$$</div>
+<p>个候选子串。若 $m&gt;n$，不存在长度为 $m$ 的候选子串，可直接判定匹配失败；若 $m=0$，通常约定空模式串在起始位置匹配成功，不能机械套用 $n-m+1$ 作为字符比较次数。</p>
 <h3 id="section-29">13.8.3 代码实现</h3>
 <pre><code class="language-c">int Index(SString S, SString T) {
     if (T.length == 0)
@@ -672,11 +674,11 @@ $$
 </tbody>
 </table></div>
 <p><strong>匹配成功条件</strong>
-若：
-$$
+若：</p>
+<div class="math-display">$$
 j&gt;T.length
-$$
-说明模式串已经全部匹配成功。</p>
+$$</div>
+<p>说明模式串已经全部匹配成功。</p>
 <p><strong>匹配失败时</strong></p>
 <ul>
 <li><code>k++</code>：检查下一个子串。</li>
@@ -694,10 +696,10 @@ $$
 <li>共有 $n-m+1$ 个子串需要尝试。</li>
 <li>每个子串最多比较 $m$ 个字符。</li>
 </ul>
-<p>所以：
-$$
+<p>所以：</p>
+<div class="math-display">$$
 O((n-m+1)m)=O(nm)
-$$</p>
+$$</div>
 <p>若 $m&gt;n$，先比较长度即可在 $O(1)$ 时间判定失败；若 $m=0$，按上述空模式约定在 $O(1)$ 时间返回起始位置。</p>
 <h2 id="section-31">13.9 题型整理</h2>
 <h3 id="section-32">题型：<a class="note-concept-tag" href="/en/notes/?tag=%23%E4%B8%B2%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5">#串的基本概念</a></h3>
@@ -733,10 +735,10 @@ $$</p>
 <li>最多尝试 $n-m+1$ 个起始位置；</li>
 <li>每个起始位置最多比较 $m$ 个字符。</li>
 </ul>
-<p>所以：
-$$
+<p>所以：</p>
+<div class="math-display">$$
 O((n-m+1)m)=O(nm)
-$$</p>
+$$</div>
 <p>$m&gt;n$ 与 $m=0$ 分别按“长度不足立即失败”和“空模式在起点成功”的边界处理，均不套用上述逐字符最坏过程。</p>
 <h4 id="section-39">第三部分：知识点复盘</h4>
 <ul>
@@ -762,11 +764,11 @@ $$</p>
 <li>顺序存储可以静态数组实现，也可以动态分配。</li>
 <li>链式存储可以一个结点存一个字符，也可以一个结点存多个字符。</li>
 <li><code>Index(S, T)</code> 是定位操作，也称模式匹配。</li>
-<li>朴素模式匹配最坏时间复杂度为：
-$$
-O(nm)
-$$</li>
+<li>朴素模式匹配最坏时间复杂度为：</li>
 </ul>
+<div class="math-display">$$
+O(nm)
+$$</div>
 <p><strong>易错点</strong></p>
 <ul>
 <li>子串不是子序列，子串必须连续。</li>

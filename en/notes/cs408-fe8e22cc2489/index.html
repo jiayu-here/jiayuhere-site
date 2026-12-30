@@ -381,9 +381,9 @@
 <h3 id="section-7">4.2.2 IPv4 分片</h3>
 <p>链路 MTU 小于数据报长度且 <code>DF=0</code> 时，IPv4 路由器可分片；各片独立转发，最终只在目的主机重组。</p>
 <p>设 MTU 为 $M$，IPv4 首部长度为 $H$，则除最后一片外，每片数据最大长度为：</p>
-<p>$$L=\left\lfloor\frac{M-H}{8}\right\rfloor\times 8$$</p>
+<div class="math-display">$$L=\left\lfloor\frac{M-H}{8}\right\rfloor\times 8$$</div>
 <p>第 $i$ 片的片偏移为：</p>
-<p>$$Offset_i=\frac{\text{该片数据在原数据部分的起始字节位置}}{8}$$</p>
+<div class="math-display">$$Offset_i=\frac{\text{该片数据在原数据部分的起始字节位置}}{8}$$</div>
 <ul>
 <li>每个分片都有独立首部，总长度字段是该分片自身长度。</li>
 <li>最后一片 <code>MF=0</code>，此前各片 <code>MF=1</code>；若原数据报未分片，片偏移为 0 且 <code>MF=0</code>。</li>
@@ -391,9 +391,9 @@
 </ul>
 <h4 id="section-8">分片计算示例</h4>
 <p>一个 IPv4 数据报总长度为 4000 B，基本首部 20 B，经过 MTU=1500 B 的链路。原数据为 3980 B，每个非末片最多携带：</p>
-<p>$$
+<div class="math-display">$$
 \left\lfloor\frac{1500-20}{8}\right\rfloor\times8=1480\ \mathrm{B}
-$$</p>
+$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -522,7 +522,7 @@ $$</p>
 <p>网络号全 0、主机号全 0、主机号全 1 等结论要放回具体编址语境判断，不能只看某个十进制字节。<code>0.0.0.0</code> 可在尚未配置地址时作未指明源地址，不能作为普通单播目的地址；<code>255.255.255.255</code> 是受限广播目的地址，不能作为源地址。</p>
 <h3 id="section-11">4.3.2 子网划分、CIDR 与 VLSM</h3>
 <p>掩码或前缀长度把 IP 划分为网络前缀与主机号。地址 <code>IP</code> 所在网络为：</p>
-<p>$$Network=IP\ \operatorname{AND}\ Mask$$</p>
+<div class="math-display">$$Network=IP\ \operatorname{AND}\ Mask$$</div>
 <p>若前缀长度为 $n$：</p>
 <ul>
 <li>地址块总数为 $2^{32-n}$。</li>

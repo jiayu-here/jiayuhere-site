@@ -316,11 +316,11 @@
 <p>TCP 是字节流协议，不保留应用层报文边界：一次应用写入可能被拆成多个报文段，多次小写入也可能合并；接收应用只能依据自身协议重新识别消息边界。</p>
 <h3 id="section-8">5.3.2 MSS、窗口与实际发送量</h3>
 <p><strong>MSS</strong> 是一个 TCP 报文段可承载的最大应用数据量，不包括 TCP/IP 首部。典型以太网中：</p>
-<p>$$MSS=MTU-IP首部-TCP首部=1500-20-20=1460\ \text{B}$$</p>
+<div class="math-display">$$MSS=MTU-IP首部-TCP首部=1500-20-20=1460\ \text{B}$$</div>
 <p>发送方可用窗口受接收端和网络拥塞共同限制：</p>
-<p>$$swnd=\min(rwnd,cwnd)$$</p>
+<div class="math-display">$$swnd=\min(rwnd,cwnd)$$</div>
 <p>若发送窗口左沿为已确认位置，已发送未确认数据占用 $FlightSize$，则当前还能发送：</p>
-<p>$$Available=\max(0,swnd-FlightSize)$$</p>
+<div class="math-display">$$Available=\max(0,swnd-FlightSize)$$</div>
 <p>发送窗口可用三个位置理解：</p>
 <pre><code class="language-text">已确认并可删除 | 已发送未确认 | 允许发送但尚未发送 | 当前不允许发送
               SND.UNA       SND.NXT          SND.UNA + swnd
@@ -412,9 +412,9 @@ A 进入 TIME_WAIT，等待 2MSL 后关闭
 </ul>
 <h3 id="section-17">5.5.3 RTT 估计与超时重传</h3>
 <p>TCP 用采样 RTT 平滑估计往返时间。常见形式为：</p>
-<p>$$EstimatedRTT=(1-\alpha)EstimatedRTT+\alpha SampleRTT$$</p>
-<p>$$DevRTT=(1-\beta)DevRTT+\beta\left|SampleRTT-EstimatedRTT\right|$$</p>
-<p>$$RTO=EstimatedRTT+4DevRTT$$</p>
+<div class="math-display">$$EstimatedRTT=(1-\alpha)EstimatedRTT+\alpha SampleRTT$$</div>
+<div class="math-display">$$DevRTT=(1-\beta)DevRTT+\beta\left|SampleRTT-EstimatedRTT\right|$$</div>
+<div class="math-display">$$RTO=EstimatedRTT+4DevRTT$$</div>
 <p>典型取值为 $\alpha=1/8$、$\beta=1/4$。发生超时后 RTO 通常指数退避，避免拥塞时过于频繁重传。</p>
 <p><strong>Karn 算法思想</strong>：重传报文段得到 ACK 时无法判断 ACK 对应原报文还是重传报文，因此不使用该样本更新 RTT，并对超时值进行退避。</p>
 <p>概念模型中，发送方为最早的未确认数据维护重传计时；收到推进 <code>SND.UNA</code> 的新 ACK 后更新确认状态，超时则重传缺失数据并增大 RTO。不能直接把某次 <code>SampleRTT</code> 当作 RTO，RTO 必须给 RTT 波动留出余量。</p>
@@ -479,9 +479,9 @@ A 进入 TIME_WAIT，等待 2MSL 后关闭
 </tbody>
 </table></div>
 <p>发生<strong>超时</strong>通常视为严重拥塞：</p>
-<p>$$ssthresh=\max\left(\frac{FlightSize}{2},2MSS\right),\qquad cwnd=1MSS$$</p>
+<div class="math-display">$$ssthresh=\max\left(\frac{FlightSize}{2},2MSS\right),\qquad cwnd=1MSS$$</div>
 <p>发生<strong>3 个重复 ACK</strong>时，经典 Reno 通常执行：</p>
-<p>$$ssthresh\approx\frac{FlightSize}{2},\qquad cwnd=ssthresh+3MSS$$</p>
+<div class="math-display">$$ssthresh\approx\frac{FlightSize}{2},\qquad cwnd=ssthresh+3MSS$$</div>
 <p>随后每来一个额外重复 ACK 可暂时增加 1 MSS；收到确认新数据的 ACK 后令 <code>cwnd=ssthresh</code>，进入拥塞避免。部分 408 题目使用简化规则“直接减半后线性增长”，应优先按题干给定规则计算。</p>
 <p><strong>Tahoe 与 Reno 边界</strong>：Tahoe 对超时和 3 个重复 ACK 都把 <code>cwnd</code> 降为 1 MSS 后慢开始；Reno 才在 3 个重复 ACK 时进入快速恢复。不同教材对 <code>ssthresh</code> 的取整、最小 2 MSS 和事件发生时点可能简化，题目若给出规则应按题设逐轮更新。</p>
 <h3 id="section-23">5.7.3 窗口演化题步骤</h3>
@@ -494,11 +494,11 @@ A 进入 TIME_WAIT，等待 2MSL 后关闭
 </ol>
 <h2 id="section-24">5.8 常见计算关系</h2>
 <p>若发送窗口足够大、忽略确认发送时间，一轮最多发送 $W$ 个 MSS，则窗口覆盖数据量为：</p>
-<p>$$Data=W\times MSS$$</p>
+<div class="math-display">$$Data=W\times MSS$$</div>
 <p>链路带宽为 $R$、往返时延为 RTT 时，要使发送方持续发送而不因等待 ACK 停顿，窗口至少覆盖带宽时延积。下式要求 $R$ 使用 B/s；若题目给的是 bit/s，应先除以 8：</p>
-<p>$$W_{byte}\gtrsim R\times RTT$$</p>
+<div class="math-display">$$W_{byte}\gtrsim R\times RTT$$</div>
 <p>理想情况下 TCP 吞吐上限还受链路带宽、接收窗口和拥塞窗口共同限制：</p>
-<p>$$Throughput\le\min\left(R,\frac{rwnd}{RTT},\frac{cwnd}{RTT}\right)$$</p>
+<div class="math-display">$$Throughput\le\min\left(R,\frac{rwnd}{RTT},\frac{cwnd}{RTT}\right)$$</div>
 <p>时间题可沿时序线直接计数：一次 RTT 是“报文到达对端再由响应返回”的往返时间，单程传播通常为 $RTT/2$。主动关闭端发送最终 ACK 时才进入 <code>TIME-WAIT</code>，若题目问其进入 <code>CLOSED</code> 的最短时间，还要从该时刻再加 $2MSL$。第三次握手捎带数据、纯 ACK 与 FIN 合并都必须有题设允许，不能为了少算 RTT 擅自合并。</p>
 <h2 id="section-25">5.9 高频边界与易错点</h2>
 <div class="note-table-scroll"><table>

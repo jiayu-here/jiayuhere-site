@@ -138,9 +138,9 @@
 <blockquote>
 <p>描述：散列表（Hash Table）按散列函数 $H$ 将关键字映射到表中地址：$\text{Addr}=H(\text{key})$。通过地址直接访问记录的查找方式称为散列查找。</p>
 </blockquote>
-<p>$$
+<div class="math-display">$$
 \text{Addr}=H(\text{key})
-$$</p>
+$$</div>
 <ul>
 <li>理想情况下，计算地址后一次访问就能找到记录，查找、插入和删除的期望时间可接近 $O(1)$。</li>
 <li>关键字取值空间通常远大于表地址空间，$H$ 在整个关键字域上不可能一一映射，因此必然存在某些关键字对发生碰撞；对当前实际插入的有限关键字集合，冲突并非每次都必然出现。</li>
@@ -151,9 +151,9 @@ $$</p>
 <blockquote>
 <p>描述：装填因子 $\alpha$ 表示散列表已存记录数与表长之比：</p>
 </blockquote>
-<p>$$
+<div class="math-display">$$
 \alpha=\frac{n}{m}
-$$</p>
+$$</div>
 <ul>
 <li>$n$ 为表中记录数，$m$ 为散列表长度。</li>
 <li>$\alpha$ 越大，地址拥挤、冲突概率和平均探测长度通常越大。</li>
@@ -194,9 +194,9 @@ $$</p>
 <h2 id="section-6">28.2 常用散列函数构造</h2>
 <h3 id="section-7">28.2.1 除留余数法</h3>
 <h4 id="section-8"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E9%99%A4%E7%95%99%E4%BD%99%E6%95%B0%E6%B3%95">#除留余数法</a></h4>
-<p>$$
+<div class="math-display">$$
 H(\text{key})=\text{key}\bmod p
-$$</p>
+$$</div>
 <ul>
 <li>$p$ 应取不大于表长 $m$ 且尽量接近 $m$ 的质数（素数）。例如 $m=15$ 时可取 $p=13$。</li>
 <li>质数取模通常能避免关键字分布规律与表长存在不良公因数，从而改善均匀性。</li>
@@ -205,11 +205,11 @@ $$</p>
 </ul>
 <h3 id="section-9">28.2.2 直接定址法</h3>
 <h4 id="section-10"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E7%9B%B4%E6%8E%A5%E5%AE%9A%E5%9D%80%E6%B3%95">#直接定址法</a></h4>
-<p>$$
+<div class="math-display">$$
 H(\text{key})=\text{key}
 \quad\text{或}\quad
 H(\text{key})=a\times\text{key}+b
-$$</p>
+$$</div>
 <ul>
 <li>若关键字本身连续或近似连续，直接定址计算快且可避免冲突。</li>
 <li>若关键字稀疏，例如学号跨度很大而记录很少，会产生大量空位，空间利用率低。</li>
@@ -272,9 +272,9 @@ $$</p>
 <blockquote>
 <p>描述：发生冲突时，不另建链表，而是按约定探测序列在散列表的其他单元中寻找空位置。表内任一地址都可能存放来自其他初始地址的记录。</p>
 </blockquote>
-<p>$$
+<div class="math-display">$$
 H_i=(H(\text{key})+d_i)\bmod m
-$$</p>
+$$</div>
 <ul>
 <li>$H(\text{key})$ 是初始散列地址，$d_i$ 是第 $i$ 次探测的偏移量，$m$ 是表长。</li>
 <li>插入和查找都必须按<strong>完全相同</strong>的探测序列进行：查找碰到空单元才可判定失败；碰到其他关键字只说明继续探测。</li>

@@ -224,12 +224,12 @@
 </ul>
 <h3 id="section-5">5.2.2 原资料实例：同一微操作的控制信号</h3>
 <p>原 PDF 第 3、6 页以 <code>M(MAR)-&gt;MDR</code> 为例：该微操作可出现在取指周期的 $T_1$、间址周期的 $T_1$，以及部分指令执行周期的 $T_1$。若 <code>FE</code>、<code>IND</code>、<code>EX</code> 分别表示所处周期，<code>ADD</code> 等表示操作码译码线，控制信号的简化逻辑式为：</p>
-<p>$$
+<div class="math-display">$$
 C_{MDR\leftarrow M(MAR)}=
 FE\cdot T_1+
 IND\cdot T_1\cdot(ADD+STA+LDA+JMP+BAN)+
 EX\cdot T_1\cdot(ADD+LDA)
-$$</p>
+$$</div>
 <p>式中“$+$”为逻辑或，“$\cdot$”为逻辑与；各项列举的是<strong>不同条件下执行同一微操作</strong>，不是要把这些机器指令相加。实际访存还须配合读命令及存储器就绪时序，不能仅凭此式完成数据传送。</p>
 <p>原 PDF 第 5 页把取指微操作排成三个节拍，展示了控制器如何利用并行与短寄存器路径：</p>
 <div class="note-table-scroll"><table>
@@ -320,7 +320,7 @@ $$</p>
 <p>微程序控制相对硬布线还须安排“下一条微指令从哪里取”：普通顺序步可用 <code>Ad(CMDR)-&gt;CMAR</code> 读当前微指令的下地址字段；取指末步用 <code>OP(IR)-&gt;微地址形成部件-&gt;CMAR</code> 选择机器指令的执行微程序；执行末步再把公共取指入口地址送入 CMAR。只有数据通路中的 <code>PC-&gt;MAR</code>、<code>MDR-&gt;IR</code> 等微操作还不足以让微程序本身继续运行。</p>
 <h3 id="section-10">题型：<a class="note-concept-tag" href="/notes/?tag=%23%E4%B8%8B%E5%9C%B0%E5%9D%80%E5%AD%97%E6%AE%B5%E4%BD%8D%E6%95%B0">#下地址字段位数</a></h3>
 <p>若控制存储器总共需容纳 $N$ 条微指令，断定法下地址字段至少为：</p>
-<p>$$\lceil\log_2 N\rceil\text{ 位}$$</p>
+<div class="math-display">$$\lceil\log_2 N\rceil\text{ 位}$$</div>
 <p>例：32 条机器指令、每条平均 4 条微指令，加公共取指 2 条，共 $32\times4+2=130$ 条微指令，需 $\lceil\log_2 130\rceil=8$ 位下地址字段。</p>
 <h2 id="section-11">5.4 微指令格式与编码</h2>
 <div class="note-table-scroll"><table>

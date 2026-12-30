@@ -125,7 +125,7 @@
   </header>
 <main id="main" tabindex="-1">
     <article class="article-page">
-      <header class="article-header container"><a class="back-link" href="../index.html" data-notes-back-link>← 返回学习笔记</a><h1>Lecture 7：知识 - 信道的极限容量</h1><p class="article-lead">408 学习笔记：Lecture 7：知识 - 信道的极限容量。保留原有知识内容、公式与图示；有对应原件时提供查看和下载入口。</p><div class="article-meta"><span class="record-meta"><span class="record-category">408 计算机</span><span class="record-date"><span>记录日期</span><time datetime="2026-07-22">2026-07-22</time></span></span><span>约 6 分钟阅读</span><div class="tag-list" role="list" aria-label="内容标签"><span role="listitem">408</span><span role="listitem">计算机网络</span></div></div><div class="button-row note-source-controls">
+      <header class="article-header container"><a class="back-link" href="../index.html" data-notes-back-link>← 返回学习笔记</a><h1>Lecture 7：知识 - 信道的极限容量</h1><p class="article-lead">408 学习笔记：Lecture 7：知识 - 信道的极限容量。保留原有知识内容、公式与图示；有对应原件时提供查看和下载入口。</p><div class="article-meta"><span class="record-meta"><span class="record-category">408 计算机</span><span class="record-date"><span>记录日期</span><time datetime="2026-07-22">2026-07-22</time></span></span><span>约 7 分钟阅读</span><div class="tag-list" role="list" aria-label="内容标签"><span role="listitem">408</span><span role="listitem">计算机网络</span></div></div><div class="button-row note-source-controls">
         <a class="button secondary-button" href="/assets/408/originals/37c361410cfe.pdf" target="_blank" rel="noreferrer">查看原始 PDF</a>
         <a class="button secondary-button" href="/assets/408/originals/37c361410cfe.pdf" download="Lecture 7：知识 - 信道的极限容量.pdf">下载原件</a>
       </div></header>
@@ -167,10 +167,10 @@
 </tbody>
 </table></div>
 <h2 id="section-2">2.2 奈奎斯特准则：无噪声带宽限制</h2>
-<p>对带宽为 $W,(Hz)$ 的<strong>理想低通信道</strong>，为避免码间串扰，最高码元传输速率（波特率）为：</p>
-<p>$$B_{max}=2W\quad(Baud)$$</p>
+<p>对带宽为 $W\,(Hz)$ 的<strong>理想低通信道</strong>，为避免码间串扰，最高码元传输速率（波特率）为：</p>
+<div class="math-display">$$B_{max}=2W\quad(Baud)$$</div>
 <p>若每个码元有 $V$ 个可区分电平/状态，则每码元信息量为 $\log_2V$ bit，最高数据率为：</p>
-<p>$$C_N=2W\log_2V\quad(bit/s)$$</p>
+<div class="math-display">$$C_N=2W\log_2V\quad(bit/s)$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -198,14 +198,14 @@
 </tbody>
 </table></div>
 <blockquote>
-<p>奈奎斯特公式说的是无噪声、带宽有限时的上限；不要把 $2W$ 直接写成“最高 bit/s”。只有二元码元 $V=2$ 时，$\log_2V=1$，数值才恰为 $2W,bit/s$。</p>
+<p>奈奎斯特公式说的是无噪声、带宽有限时的上限；不要把 $2W$ 直接写成“最高 bit/s”。只有二元码元 $V=2$ 时，$\log_2V=1$，数值才恰为 $2W\,bit/s$。</p>
 </blockquote>
 <h2 id="section-3">2.3 香农公式：有噪声信道容量</h2>
 <p>实际信道有随机噪声。即使不违反奈奎斯特码元速率，通过无限增加 $V$ 来让一个码元携带更多 bit 也不可无限提高可靠数据率：相邻状态越密，噪声越容易使其被判为另一状态。</p>
 <p>带宽为 $W$、信号平均功率为 $S$、噪声平均功率为 $N$ 的连续带宽高斯噪声信道，其理论极限容量：</p>
-<p>$$C_S=W\log_2\left(1+\frac{S}{N}\right)\quad(bit/s)$$</p>
+<div class="math-display">$$C_S=W\log_2\left(1+\frac{S}{N}\right)\quad(bit/s)$$</div>
 <p>其中 $S/N$ 是<strong>线性信噪比</strong>，不是 dB 值。若给出分贝值：</p>
-<p>$$SNR_{dB}=10\log_{10}\frac{S}{N},\qquad \frac{S}{N}=10^{SNR_{dB}/10}$$</p>
+<div class="math-display">$$SNR_{dB}=10\log_{10}\frac{S}{N},\qquad \frac{S}{N}=10^{SNR_{dB}/10}$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -234,7 +234,7 @@
 </table></div>
 <h2 id="section-4">2.4 两个公式的联合使用</h2>
 <p>实际可实现数据率必须同时不超过两种上限：</p>
-<p>$$R\le\min\left(2W\log_2V,;W\log_2(1+S/N)\right)$$</p>
+<div class="math-display">$$R\le\min\left(2W\log_2V,\;W\log_2(1+S/N)\right)$$</div>
 <p>解题顺序：</p>
 <ol>
 <li>若题目给带宽和码元状态数、强调理想无噪声/无码间串扰，使用奈奎斯特。</li>
@@ -244,11 +244,11 @@
 </ol>
 <h3 id="section-5">题型：<a class="note-concept-tag" href="/notes/?tag=%23%E5%A5%88%E5%A5%8E%E6%96%AF%E7%89%B9%E4%B8%8E%E9%A6%99%E5%86%9C%E8%AE%A1%E7%AE%97">#奈奎斯特与香农计算</a></h3>
 <h4 id="section-6">第一部分：典型例</h4>
-<p>带宽 $W=3,kHz$、4 个码元状态的无噪声信道：</p>
-<p>$$C_N=2\times3000\times\log_2 4=12000,bit/s$$</p>
-<p>若同一信道信噪比为 $30,dB$，则 $S/N=10^{30/10}=1000$：</p>
-<p>$$C_S=3000\log_2(1001)\approx29.9,kbit/s$$</p>
-<p>此时受奈奎斯特的 $12,kbit/s$ 限制；若增加 $V$，还要继续比较香农上限。</p>
+<p>带宽 $W=3\,kHz$、4 个码元状态的无噪声信道：</p>
+<div class="math-display">$$C_N=2\times3000\times\log_2 4=12000\,bit/s$$</div>
+<p>若同一信道信噪比为 $30\,dB$，则 $S/N=10^{30/10}=1000$：</p>
+<div class="math-display">$$C_S=3000\log_2(1001)\approx29.9\,kbit/s$$</div>
+<p>此时受奈奎斯特的 $12\,kbit/s$ 限制；若增加 $V$，还要继续比较香农上限。</p>
 <h4 id="section-7">源资料例题核对</h4>
 <div class="note-table-scroll"><table>
 <thead>
@@ -260,14 +260,14 @@
 </thead>
 <tbody>
 <tr>
-<td>2009：无噪声，$W=3,kHz$；QAM 有 4 个相位、每相位 4 个振幅</td>
+<td>2009：无噪声，$W=3\,kHz$；QAM 有 4 个相位、每相位 4 个振幅</td>
 <td>$V=16$，$R=2\times3000\times\log_2 16$</td>
-<td>$24,kb/s$</td>
+<td>$24\,kb/s$</td>
 </tr>
 <tr>
-<td>2011：数据率 $2400,bit/s$，采用 4 相位调制</td>
+<td>2011：数据率 $2400\,bit/s$，采用 4 相位调制</td>
 <td>每码元 $\log_2 4=2$ bit，$B=2400/2$</td>
-<td>$1200,Baud$</td>
+<td>$1200\,Baud$</td>
 </tr>
 <tr>
 <td>2014：问哪个因素不影响信道数据传输速率</td>
@@ -275,9 +275,9 @@
 <td>传播速度不直接决定上述容量上限</td>
 </tr>
 <tr>
-<td>2016：$W=8,kHz$，$SNR=30,dB$，实际速率为理论容量的 50%</td>
-<td>$S/N=1000$，$C\approx8k\log_2(1001)\approx80,kb/s$</td>
-<td>实际约 $40,kb/s$</td>
+<td>2016：$W=8\,kHz$，$SNR=30\,dB$，实际速率为理论容量的 50%</td>
+<td>$S/N=1000$，$C\approx8k\log_2(1001)\approx80\,kb/s$</td>
+<td>实际约 $40\,kb/s$</td>
 </tr>
 </tbody>
 </table></div>
@@ -301,7 +301,7 @@
 <li>数字方波由多频率分量叠加，带宽有限会导致失真；高码元速率下脉冲重叠形成码间串扰。</li>
 <li>无噪声带宽 $W$ 的最高码元速率为 $2W$ Baud，最高数据率为 $2W\log_2V$。</li>
 <li>有噪声容量为 $W\log_2(1+S/N)$；$S/N$ 是线性比，dB 要先换算。</li>
-<li>增加码元状态能提高奈奎斯特上限，却会降低抗噪声裕量；实际速率取两种上限的较小值。</li>
+<li>在带宽和信号功率不变时，增加码元状态可提高奈奎斯特上限，却会降低抗噪声裕量。两种约束同时适用时，实际可靠数据率不能超过两种上限中的较小值，并不保证能达到它。</li>
 </ul>
 <nav class="article-pagination" aria-label="相邻内容">
     <a rel="prev" href="../cs408-033ead68e5bc/index.html"><span>← 上一项</span><strong>4. 二叉树</strong></a>

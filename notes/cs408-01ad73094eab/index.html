@@ -138,10 +138,12 @@
 </blockquote>
 <p><strong>解释</strong></p>
 <ul>
-<li>“程序＝数据结构＋算法”是常用助记表达，强调数据组织与处理步骤共同决定程序的核心逻辑，并非严格数学恒等式。
-$$
+<li>“程序＝数据结构＋算法”是常用助记表达，强调数据组织与处理步骤共同决定程序的核心逻辑，并非严格数学恒等式。</li>
+</ul>
+<div class="math-display">$$
 \text{程序}=\text{数据结构}+\text{算法}
-$$</li>
+$$</div>
+<ul>
 <li>数据结构是要处理的信息。</li>
 <li>算法是处理信息的步骤。</li>
 <li>数据结构偏向“数据如何组织”，算法偏向“问题如何求解”。</li>
@@ -311,39 +313,41 @@ $$</li>
 <ul>
 <li>分析时间复杂度时，可以只考虑最高阶部分。</li>
 <li>常数项和低阶项通常可以忽略。</li>
-<li>例如：
-$$
-T(n)=3n^2+10n+100
-$$
-则时间复杂度为：
-$$
-T(n)=O(n^2)
-$$</li>
+<li>例如：</li>
 </ul>
+<div class="math-display">$$
+T(n)=3n^2+10n+100
+$$</div>
+<p>则时间复杂度为：</p>
+<div class="math-display">$$
+T(n)=O(n^2)
+$$</div>
 <h3 id="section-27">2.2.2 大 O 表示法</h3>
 <h4 id="section-28"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%A4%A7O%E8%A1%A8%E7%A4%BA%E6%B3%95">#大O表示法</a></h4>
 <blockquote>
 <p>描述：
 若存在正常数 $c$ 和 $n_0$，使得对任意 $n\ge n_0$ 都有 $0\le T(n)\le c f(n)$，则记作 $T(n)=O(f(n))$。大 O 给出渐近上界，不要求 $T(n)$ 与 $f(n)$ 同阶。</p>
 </blockquote>
-<p><strong>公式</strong>
-$$
+<p><strong>公式</strong></p>
+<div class="math-display">$$
 T(n)=O(f(n))
-$$</p>
-<p>严格定义为：
-$$
+$$</div>
+<p>严格定义为：</p>
+<div class="math-display">$$
 T(n)=O(f(n))
 \Longleftrightarrow
 \exists c&gt;0,\exists n_0,\forall n\ge n_0:
 0\le T(n)\le c f(n)
-$$</p>
+$$</div>
 <p><strong>与 $\Theta$ 的区别</strong></p>
 <ul>
-<li>若存在 $0&lt;k&lt;\infty$，使
-$$
+<li>若存在 $0&lt;k&lt;\infty$，使</li>
+</ul>
+<div class="math-display">$$
 \lim_{n\to\infty}\frac{T(n)}{f(n)}=k,
-$$
-则可以推出 $T(n)=\Theta(f(n))$，也就一定有 $T(n)=O(f(n))$。</li>
+$$</div>
+<p>则可以推出 $T(n)=\Theta(f(n))$，也就一定有 $T(n)=O(f(n))$。</p>
+<ul>
 <li>反过来不成立。例如 $n=O(n^2)$，但 $n\ne\Theta(n^2)$。</li>
 </ul>
 <p><strong>教材补充：$O$、$\Omega$ 与 $\Theta$</strong></p>
@@ -376,10 +380,12 @@ $$
 <p>其中 $c_1,c_2$ 为正常数。因此 $T(n)=\Theta(f(n))$ 当且仅当它同时属于 $O(f(n))$ 和 $\Omega(f(n))$。算法的“最坏情况”描述输入实例上的最大代价，而“大 $O$”描述函数增长的上界，两者不是同一个概念；最好、平均、最坏代价函数都可以分别使用 $O/\Omega/\Theta$。</p>
 <p><strong>理解</strong></p>
 <ul>
-<li>大 O 关心增长的渐近上界，常数倍和低阶项不影响常用的紧上界表达。因此：
-$$
+<li>大 O 关心增长的渐近上界，常数倍和低阶项不影响常用的紧上界表达。因此：</li>
+</ul>
+<div class="math-display">$$
 3n^2+10n+100=O(n^2)
-$$</li>
+$$</div>
+<ul>
 <li>同一函数可以有多个大 O 上界，例如 $n=O(n)$ 也有 $n=O(n^2)$；算法分析通常希望给出尽可能紧的上界，常写成 $\Theta$ 级别。</li>
 </ul>
 <h2 id="section-29">2.3 时间复杂度的运算规则</h2>
@@ -389,56 +395,56 @@ $$</li>
 <p>描述：
 多项相加时，只保留最高阶的项，并且系数变为 1。</p>
 </blockquote>
-<p><strong>公式</strong>
-$$
+<p><strong>公式</strong></p>
+<div class="math-display">$$
 \begin{aligned}
 T(n)
-&amp;=T_1(n)+T_2(n)\
-&amp;=O(f(n))+O(g(n))\
+&amp;=T_1(n)+T_2(n)\\
+&amp;=O(f(n))+O(g(n))\\
 &amp;=O(\max(f(n),g(n)))
 \end{aligned}
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>顺序执行的多段代码，时间复杂度相加。</li>
 <li>最终只保留增长最快的一项。</li>
 </ul>
-<p><strong>例子</strong>
-$$
+<p><strong>例子</strong></p>
+<div class="math-display">$$
 O(n)+O(n^2)=O(n^2)
-$$</p>
+$$</div>
 <h3 id="section-32">2.3.2 乘法规则</h3>
 <h4 id="section-33"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E4%B9%98%E6%B3%95%E8%A7%84%E5%88%99">#乘法规则</a></h4>
 <blockquote>
 <p>描述：
 多项相乘时，各项都要保留。</p>
 </blockquote>
-<p><strong>公式</strong>
-$$
+<p><strong>公式</strong></p>
+<div class="math-display">$$
 \begin{aligned}
 T(n)
-&amp;=T_1(n)\times T_2(n)\
-&amp;=O(f(n))\times O(g(n))\
+&amp;=T_1(n)\times T_2(n)\\
+&amp;=O(f(n))\times O(g(n))\\
 &amp;=O(f(n)\times g(n))
 \end{aligned}
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>嵌套循环常常使用乘法规则。</li>
-<li>外层循环执行 $n$ 次，内层循环执行 $n$ 次，则总次数为：
-$$
-n\times n=n^2
-$$
-所以时间复杂度为：
-$$
-O(n^2)
-$$</li>
+<li>外层循环执行 $n$ 次，内层循环执行 $n$ 次，则总次数为：</li>
 </ul>
+<div class="math-display">$$
+n\times n=n^2
+$$</div>
+<p>所以时间复杂度为：</p>
+<div class="math-display">$$
+O(n^2)
+$$</div>
 <h3 id="section-34">2.3.3 常见数量级</h3>
-<p><strong>从小到大</strong>
-$$
+<p><strong>从小到大</strong></p>
+<div class="math-display">$$
 O(1)&lt;O(\log_2 n)&lt;O(n)&lt;O(n\log_2 n)&lt;O(n^2)&lt;O(n^3)&lt;O(2^n)&lt;O(n!)&lt;O(n^n)
-$$</p>
+$$</div>
 <p><strong>记忆</strong></p>
 <ul>
 <li>常数阶：$O(1)$。</li>
@@ -480,27 +486,27 @@ $$</p>
 <ul>
 <li>外层循环若执行 $n$ 次；</li>
 <li>内层循环每次也执行 $n$ 次；</li>
-<li>总执行次数为：
-$$
-n\times n=n^2
-$$</li>
+<li>总执行次数为：</li>
 </ul>
+<div class="math-display">$$
+n\times n=n^2
+$$</div>
 <h4 id="section-40">第二部分：典型例题</h4>
 <ul>
-<li>PDF 中给出的关系：
-$$
-T(n)=O(n)+O(n^2)=O(n^2)
-$$</li>
+<li>PDF 中给出的关系：</li>
 </ul>
+<div class="math-display">$$
+T(n)=O(n)+O(n^2)=O(n^2)
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>$O(n)$ 可以看作外层循环或其他线性操作；</li>
 <li>$O(n^2)$ 可以看作二层嵌套循环；</li>
-<li>根据加法规则，只保留最高阶项：
-$$
-O(n)+O(n^2)=O(n^2)
-$$</li>
+<li>根据加法规则，只保留最高阶项：</li>
 </ul>
+<div class="math-display">$$
+O(n)+O(n^2)=O(n^2)
+$$</div>
 <h4 id="section-41">第三部分：知识点复盘</h4>
 <ul>
 <li>嵌套循环优先考虑乘法规则。</li>
@@ -512,19 +518,23 @@ $$</li>
 <h4 id="section-44">第一部分：解题方法</h4>
 <ul>
 <li>如果循环变量每次乘以 2，循环次数通常是对数级。</li>
-<li>核心判断：
-$$
-2^x&gt;n
-$$</li>
-<li>因此：
-$$
-x&gt;\log_2 n
-$$</li>
-<li>时间复杂度为：
-$$
-O(\log_2 n)
-$$</li>
+<li>核心判断：</li>
 </ul>
+<div class="math-display">$$
+2^x&gt;n
+$$</div>
+<ul>
+<li>因此：</li>
+</ul>
+<div class="math-display">$$
+x&gt;\log_2 n
+$$</div>
+<ul>
+<li>时间复杂度为：</li>
+</ul>
+<div class="math-display">$$
+O(\log_2 n)
+$$</div>
 <h4 id="section-45">第二部分：典型例题</h4>
 <p>PDF 中给出的代码形式：</p>
 <pre><code class="language-c">void function(int n)
@@ -556,20 +566,24 @@ $$</li>
 <ul>
 <li>假设循环执行 $x$ 次。</li>
 <li>每次循环后，$i$ 变为原来的 2 倍。</li>
-<li>当：
-$$
-2^x&gt;n
-$$
-循环终止。</li>
-<li>因此：
-$$
-x=\log_2 n
-$$</li>
-<li>时间复杂度：
-$$
-O(\log_2 n)
-$$</li>
+<li>当：</li>
 </ul>
+<div class="math-display">$$
+2^x&gt;n
+$$</div>
+<p>循环终止。</p>
+<ul>
+<li>因此：</li>
+</ul>
+<div class="math-display">$$
+x=\log_2 n
+$$</div>
+<ul>
+<li>时间复杂度：</li>
+</ul>
+<div class="math-display">$$
+O(\log_2 n)
+$$</div>
 <h4 id="section-46">第三部分：知识点复盘</h4>
 <ul>
 <li>只要循环变量按倍数增长，常见复杂度就是对数级。</li>
@@ -580,11 +594,11 @@ $$</li>
 <li><code>i /= 2</code></li>
 </ul>
 </li>
-<li>底数不同不影响大 O 数量级，因此通常写作：
-$$
-O(\log n)
-$$</li>
+<li>底数不同不影响大 O 数量级，因此通常写作：</li>
 </ul>
+<div class="math-display">$$
+O(\log n)
+$$</div>
 <h3 id="section-47">2.4.4 三种时间复杂度</h3>
 <p><strong>分类</strong></p>
 <ul>
@@ -614,11 +628,11 @@ $$</li>
 <ul>
 <li>时间复杂度看“运行多久”。</li>
 <li>空间复杂度看“额外占多少存储空间”。</li>
-<li>常用记号：
-$$
-S(n)=O(f(n))
-$$</li>
+<li>常用记号：</li>
 </ul>
+<div class="math-display">$$
+S(n)=O(f(n))
+$$</div>
 <h3 id="section-51">2.5.2 普通程序的空间复杂度计算</h3>
 <h3 id="section-52">题型：<a class="note-concept-tag" href="/notes/?tag=%23%E6%99%AE%E9%80%9A%E7%A8%8B%E5%BA%8F%E7%A9%BA%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6">#普通程序空间复杂度</a></h3>
 <h4 id="section-53">第一部分：解题方法</h4>
@@ -630,21 +644,23 @@ $$</li>
 </li>
 <li>
 <ol start="2">
-<li>分析所占空间 $x$ 与问题规模 $n$ 的关系：
-$$
-x=f(n)
-$$</li>
-</ol>
-</li>
-<li>
-<ol start="3">
-<li>$x$ 的数量级就是算法空间复杂度：
-$$
-S(n)=O(x)
-$$</li>
+<li>分析所占空间 $x$ 与问题规模 $n$ 的关系：</li>
 </ol>
 </li>
 </ul>
+<div class="math-display">$$
+x=f(n)
+$$</div>
+<ul>
+<li>
+<ol start="3">
+<li>$x$ 的数量级就是算法空间复杂度：</li>
+</ol>
+</li>
+</ul>
+<div class="math-display">$$
+S(n)=O(x)
+$$</div>
 <h4 id="section-54">第二部分：典型例子</h4>
 <ul>
 <li>如果开辟数组：</li>
@@ -652,11 +668,11 @@ $$</li>
 <pre><code class="language-c">int a[n];
 </code></pre>
 <ul>
-<li>数组大小与 $n$ 成正比，所以空间复杂度为：
-$$
-S(n)=O(n)
-$$</li>
+<li>数组大小与 $n$ 成正比，所以空间复杂度为：</li>
 </ul>
+<div class="math-display">$$
+S(n)=O(n)
+$$</div>
 <h4 id="section-55">第三部分：知识点复盘</h4>
 <ul>
 <li>只计算与问题规模相关的额外空间。</li>
@@ -694,11 +710,11 @@ $$</li>
 </ul>
 <p><strong>如果每一层空间相同</strong></p>
 <ul>
-<li>若递归深度为 $n$，每层只使用常数空间，则：
-$$
-S(n)=O(n)
-$$</li>
+<li>若递归深度为 $n$，每层只使用常数空间，则：</li>
 </ul>
+<div class="math-display">$$
+S(n)=O(n)
+$$</div>
 <p><strong>如果每一层空间不同</strong></p>
 <ul>
 <li>不能只看递归深度；</li>
@@ -733,35 +749,43 @@ $$</li>
 </ul>
 <p><strong>空间开销</strong></p>
 <ul>
-<li>只看数组部分：
-$$
-S(n)=n+(n-1)+(n-2)+\cdots+1
-$$</li>
-<li>求和：
-$$
-S(n)=\frac{n(n+1)}{2}
-$$</li>
-<li>展开：
-$$
-S(n)=\frac{1}{2}n^2+\frac{1}{2}n
-$$</li>
-<li>所以空间复杂度为：
-$$
-S(n)=O(n^2)
-$$</li>
+<li>只看数组部分：</li>
 </ul>
+<div class="math-display">$$
+S(n)=n+(n-1)+(n-2)+\cdots+1
+$$</div>
+<ul>
+<li>求和：</li>
+</ul>
+<div class="math-display">$$
+S(n)=\frac{n(n+1)}{2}
+$$</div>
+<ul>
+<li>展开：</li>
+</ul>
+<div class="math-display">$$
+S(n)=\frac{1}{2}n^2+\frac{1}{2}n
+$$</div>
+<ul>
+<li>所以空间复杂度为：</li>
+</ul>
+<div class="math-display">$$
+S(n)=O(n^2)
+$$</div>
 <p><strong>补充</strong></p>
 <ul>
 <li>如果把函数调用栈、函数元信息等也计算进去，每一层还会有常数级额外开销。</li>
-<li>递归深度为 $n$，这部分开销为：
-$$
-O(n)
-$$</li>
-<li>但 $O(n)$ 低于 $O(n^2)$，所以最终空间复杂度仍然是：
-$$
-O(n^2)
-$$</li>
+<li>递归深度为 $n$，这部分开销为：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
+<ul>
+<li>但 $O(n)$ 低于 $O(n^2)$，所以最终空间复杂度仍然是：</li>
+</ul>
+<div class="math-display">$$
+O(n^2)
+$$</div>
 <h4 id="section-60">第三部分：知识点复盘</h4>
 <ul>
 <li>普通递归不一定都是 $O(n)$。</li>
@@ -794,30 +818,36 @@ $$</li>
 <li>高效率与低存储量需求。</li>
 </ul>
 </li>
-<li>时间复杂度：
-$$
-T(n)=O(f(n))
-$$</li>
-<li>空间复杂度：
-$$
-S(n)=O(f(n))
-$$</li>
+<li>时间复杂度：</li>
 </ul>
+<div class="math-display">$$
+T(n)=O(f(n))
+$$</div>
+<ul>
+<li>空间复杂度：</li>
+</ul>
+<div class="math-display">$$
+S(n)=O(f(n))
+$$</div>
 <p><strong>常考点</strong></p>
 <ul>
-<li>加法规则：
-$$
-O(f(n))+O(g(n))=O(\max(f(n),g(n)))
-$$</li>
-<li>乘法规则：
-$$
-O(f(n))\times O(g(n))=O(f(n)g(n))
-$$</li>
-<li>常见数量级：
-$$
-O(1)&lt;O(\log n)&lt;O(n)&lt;O(n\log n)&lt;O(n^2)&lt;O(n^3)&lt;O(2^n)&lt;O(n!)&lt;O(n^n)
-$$</li>
+<li>加法规则：</li>
 </ul>
+<div class="math-display">$$
+O(f(n))+O(g(n))=O(\max(f(n),g(n)))
+$$</div>
+<ul>
+<li>乘法规则：</li>
+</ul>
+<div class="math-display">$$
+O(f(n))\times O(g(n))=O(f(n)g(n))
+$$</div>
+<ul>
+<li>常见数量级：</li>
+</ul>
+<div class="math-display">$$
+O(1)&lt;O(\log n)&lt;O(n)&lt;O(n\log n)&lt;O(n^2)&lt;O(n^3)&lt;O(2^n)&lt;O(n!)&lt;O(n^n)
+$$</div>
 <p><strong>易错点</strong></p>
 <ul>
 <li>程序可以无限运行，但算法必须有穷。</li>

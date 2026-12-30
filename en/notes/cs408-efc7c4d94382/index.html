@@ -171,9 +171,9 @@
 <p>SYN 或 FIN 即使不携带数据，也各占用一个序号。</p>
 <h3 id="section-3">2.1.2 确认号</h3>
 <p>若已经按序收到对方截至序号 $x$ 的所有内容，则：</p>
-<p>$$
+<div class="math-display">$$
 ack=x+1
-$$</p>
+$$</div>
 <p>只有 <code>ACK=1</code> 时确认号字段才有效。TCP 的确认是累计确认：确认号只推进到当前连续、无缺口的数据前缀之后，也就是首个尚未按序收到的字节序号，而不是“本次收到的报文段序号”。收到更高序号的失序报文段时，累计确认号不能越过缺口；启用 SACK 后可以额外报告已经收到的失序数据块，但不改变累计确认号本身的含义。</p>
 <h2 id="section-4">2.2 三次握手</h2>
 <p>设客户端初始序号为 $x$，服务器初始序号为 $y$：</p>
@@ -270,9 +270,9 @@ $$</p>
 <p>正确拼写是 <code>ESTABLISHED</code>；原资料图中的 <code>ESTANLISHE</code> 是排版错误。</p>
 <h2 id="section-9">2.5 窗口与慢开始</h2>
 <p>发送方允许的在途数据窗口上限满足：</p>
-<p>$$
+<div class="math-display">$$
 swnd=\min(cwnd,rwnd)
-$$</p>
+$$</div>
 <p>若已有 $FlightSize$ 字节发出但尚未确认，则在窗口数值和确认状态不变的这一时刻，还可继续发送的字节数为 $\max(0,swnd-FlightSize)$；不能把整个 <code>swnd</code> 都当作剩余可发送量。</p>
 <ul>
 <li>$cwnd$ 是拥塞窗口，由发送方拥塞控制决定。</li>
@@ -300,11 +300,11 @@ H 在数据传输完成后主动关闭
 <li>H 再等待 $2MSL$ 后进入 <code>CLOSED</code>。</li>
 </ol>
 <p>因此：</p>
-<p>$$
+<div class="math-display">$$
 T_H=4RTT+2MSL
 =4\times10\ \mathrm{ms}+2\times30\ \mathrm{s}
 =60.04\ \mathrm{s}
-$$</p>
+$$</div>
 <p><strong>答案：D，60.04 s。</strong></p>
 <h2 id="section-13">2.7 模拟题三：11 KB、接收窗口 4 KB</h2>
 <h3 id="section-14">2.7.1 条件</h3>
@@ -358,19 +358,19 @@ MSS = 1 KB
 </tbody>
 </table></div>
 <p>总量：</p>
-<p>$$
+<div class="math-display">$$
 1+2+4+4=11\ \mathrm{KB}
-$$</p>
+$$</div>
 <p>三次握手的第三段捎带第 1 MSS。全部数据确认、最短释放并进入 TIME-WAIT 后：</p>
-<p>$$
+<div class="math-display">$$
 T_H=6RTT+2MSL
 =6\times10\ \mathrm{ms}+60\ \mathrm{s}
 =60.06\ \mathrm{s}
-$$</p>
+$$</div>
 <p>服务器 S 不进入 TIME-WAIT；最终 ACK 再经过半个 RTT 到达 S：</p>
-<p>$$
+<div class="math-display">$$
 T_S=6.5RTT=65\ \mathrm{ms}
-$$</p>
+$$</div>
 <p><strong>H 的答案：C，60.06 s。</strong></p>
 <h2 id="section-15">2.8 模拟题四：512 B 传输全过程</h2>
 <h3 id="section-16">2.8.1 条件</h3>

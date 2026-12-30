@@ -203,16 +203,16 @@
 <p>描述：所有可能查找的查找长度按其发生概率加权后的平均值，称为平均查找长度（Average Search Length，ASL）。</p>
 </blockquote>
 <p>设第 $i$ 种查找结果发生的概率为 $P_i$，其查找长度为 $C_i$，则：</p>
-<p>$$
+<div class="math-display">$$
 ASL=\sum_{i=1}^{n}P_iC_i
-$$</p>
+$$</div>
 <ul>
 <li>必须先确定统计对象：<strong>查找成功</strong>和<strong>查找失败</strong>通常分别计算 $ASL_{\text{成功}}$、$ASL_{\text{失败}}$。</li>
 <li>若题目说明各记录等概率被查找，成功查找时 $P_i=\frac{1}{n}$，于是：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 ASL_{\text{成功}}=\frac{1}{n}\sum_{i=1}^{n}C_i
-$$</p>
+$$</div>
 <ul>
 <li>若题目给出访问概率，必须使用给定概率；把“概率大的记录放前面”正是顺序查找的优化依据。</li>
 <li>ASL 反映的是比较次数的期望值；若题目改为统计磁盘块访问、散列探测次数或 I/O 次数，应以题目明确的代价单位为准。</li>
@@ -239,11 +239,11 @@ $$</p>
 <h4 id="section-16">第二部分：典型例题</h4>
 <p>某二叉排序树有 8 个结点，各层成功结点数依次为 $1,2,4,1$。若各关键字等概率被查找，则：</p>
 <p><a class="note-image-link" href="/assets/408/images/0ed9aade0d52.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L24-BST查找成功.png"><img class="note-image" src="/assets/408/images/0ed9aade0d52.png" alt="DS-L24-BST查找成功.png" width="638" height="480" loading="lazy" decoding="async"></a></p>
-<p>$$
+<div class="math-display">$$
 ASL_{\text{成功}}
 =\frac{1\times1+2\times2+3\times4+4\times1}{8}
 =\frac{21}{8}=2.625
-$$</p>
+$$</div>
 <p>这里的 $1,2,3,4$ 是层数，后面的 $1,2,4,1$ 是各层结点数；不要把二者颠倒。</p>
 <blockquote>
 <p>图中根结点 $50$ 比较 $1$ 次，结点 $26,66$ 各比较 $2$ 次，结点 $21,30,60,70$ 各比较 $3$ 次，结点 $68$ 比较 $4$ 次，正好对应分子中的四项。</p>

@@ -234,9 +234,9 @@
 </ul>
 <h2 id="section-7">3.3 OSPF 链路状态路由</h2>
 <p>OSPF 根据链路带宽计算代价，题目通常会给出具体公式。若规定：</p>
-<p>$$
+<div class="math-display">$$
 \text{Cost}=\frac{100\ \mathrm{Mb/s}}{\text{链路带宽}}
-$$</p>
+$$</div>
 <p>并规定结果小于 1 仍记为 1、大于 1 且有小数时舍去小数，则：</p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -417,9 +417,9 @@ $$</p>
 <p><strong>答案：OSPF。</strong></p>
 <h4 id="section-17">（2）经过 15 个路由器时的最小 TTL</h4>
 <p>每经过一个路由器，TTL 先减 1；若结果为 0，路由器丢弃分组。要让第 15 个路由器仍能转发：</p>
-<p>$$
+<div class="math-display">$$
 TTL_{\min}=15+1=16
-$$</p>
+$$</div>
 <p><strong>答案：16。</strong></p>
 <h4 id="section-18">（3）RIP 获得两个内部网络正确路由的时间</h4>
 <p>路由器启动后立即构建并交换初始距离向量，以后每隔 30 s 交换一次。初始交换可把直连网络传播 1 段，此后每轮再向外传播 1 段。必须分别追踪两个网络，原讲义图上的绿色时间标注把二者顺序写反了：</p>
@@ -532,9 +532,9 @@ B 的默认网关：192.168.16.190
 <pre><code class="language-text">A -&gt; R0 -&gt; R1 -&gt; B
 </code></pre>
 <p>分组经过 R0、R1 两个路由器。若初始 TTL 为 2，分组到 R1 后 TTL 减为 0，被丢弃并返回 ICMP 时间超过报文；所以：</p>
-<p>$$
+<div class="math-display">$$
 TTL_{\min}=2+1=3
-$$</p>
+$$</div>
 <h3 id="section-27">3.6.3 采用 OSPF</h3>
 <h4 id="section-28">（1）A 向 B 的路径与地址</h4>
 <p>各相关链路的 OSPF 代价为：</p>

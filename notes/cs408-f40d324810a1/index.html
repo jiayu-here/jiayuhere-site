@@ -327,13 +327,13 @@
 <h2 id="section-12">1.4 程序的执行与生成</h2>
 <h3 id="section-13">1.4.1 指令周期与取数示例</h3>
 <p>一条指令的典型过程为：取指 <code>-&gt;</code> 译码 <code>-&gt;</code> 计算下一条地址 <code>-&gt;</code> 取操作数并执行 <code>-&gt;</code> 写回结果。以取数指令为例：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-&amp;\text{取指：}\quad PC \to MAR \to M \to MDR \to IR\
-&amp;\text{分析：}\quad OP(IR) \to CU\
+&amp;\text{取指：}\quad PC \to MAR \to M \to MDR \to IR\\
+&amp;\text{分析：}\quad OP(IR) \to CU\\
 &amp;\text{执行取数：}\quad Ad(IR) \to MAR \to M \to MDR \to ACC
 \end{aligned}
-$$</p>
+$$</div>
 <p>其中 $M$ 代表主存，ACC 是累加器。每一个箭头表示一次信息传送；是否需要取操作数、是否写回主存由指令类型决定。</p>
 <pre class="mermaid">flowchart LR
     PC[&quot;PC&lt;br/&gt;下一条待取指令地址&quot;] --&gt;|指令地址| MAR[&quot;MAR&lt;br/&gt;主存地址&quot;]

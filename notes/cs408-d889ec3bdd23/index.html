@@ -212,42 +212,42 @@
 </pre>
 <h2 id="section-3">5.3 典型微操作序列</h2>
 <h3 id="section-4">5.3.1 取指周期</h3>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-(PC)&amp;\to MAR\
-\text{CU 发主存读 }R\
-M(MAR)&amp;\to MDR\
-(MDR)&amp;\to IR\
+(PC)&amp;\to MAR\\
+\text{CU 发主存读 }R\\
+M(MAR)&amp;\to MDR\\
+(MDR)&amp;\to IR\\
 (PC)+1&amp;\to PC
 \end{aligned}
-$$</p>
+$$</div>
 <ul>
 <li>第一行把当前指令地址送入 MAR；主存读出的指令经数据总线进入 MDR，再送 IR。</li>
 <li>最后 PC 按指令长度前移。上式写 <code>+1</code> 是按题设单位的简化表示；按字节编址/变长指令应按实际指令长度更新。</li>
 </ul>
 <h3 id="section-5">5.3.2 间址周期</h3>
 <p>对一次间接寻址，IR 地址字段先给出“有效地址所在单元”的地址：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-Ad(IR)&amp;\to MAR\
-\text{CU 发主存读 }R\
-M(MAR)&amp;\to MDR\
+Ad(IR)&amp;\to MAR\\
+\text{CU 发主存读 }R\\
+M(MAR)&amp;\to MDR\\
 (MDR)&amp;\to Ad(IR)
 \end{aligned}
-$$</p>
+$$</div>
 <p>此后 IR 地址码已改写/获得 EA，执行周期才能用 EA 取真正操作数。多次间接需重复相应操作，直到间址标志表明结束。
 若某实现中指令地址字段此时仍暂存于 MDR，首步也可写为 $Ad(MDR)\to MAR$；应按题设的数据通路判断，不把两种寄存器来源同时执行。</p>
 <h3 id="section-6">5.3.3 中断周期</h3>
 <p>中断响应前需保存当前断点（通常是下一条待执行指令地址），然后装入中断服务程序入口。以栈向低地址增长为例：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-(SP)-1&amp;\to SP\
-(SP)&amp;\to MAR\
-(PC)&amp;\to MDR\
-\text{CU 发主存写 }W\
+(SP)-1&amp;\to SP\\
+(SP)&amp;\to MAR\\
+(PC)&amp;\to MDR\\
+\text{CU 发主存写 }W\\
 \text{中断向量/入口地址}&amp;\to PC
 \end{aligned}
-$$</p>
+$$</div>
 <ul>
 <li>上式本质是把 PC 断点压入栈或指定保存单元；<code>SP-1</code> 中的 1 是题设的一个可寻址栈单元，字节编址机器应按实际保存宽度调整 SP。完整机器还可能保存 PSW 和通用寄存器，具体以题设为准。</li>
 <li>中断服务完成后通过中断返回恢复现场和 PC，程序才从断点处继续。</li>
@@ -305,7 +305,7 @@ $$</p>
 <ul>
 <li>时间层级是时钟周期 <code>-&gt;</code> 机器周期 <code>-&gt;</code> 指令周期；主频为时钟周期倒数。</li>
 <li>取指、间址、执行、中断的访存目的分别是取指令、取 EA、取/写操作数、保存断点。</li>
-<li>取指核心为 <code>PC-&gt;MAR-&gt;MDR-&gt;IR</code> 再更新 PC；间址用 <code>Ad(IR)</code> 读出 EA；中断先保存 PC 再装入服务入口。</li>
+<li>取指时先把 PC 中的地址送入 MAR，再按该地址读主存，将读出的指令经 MDR 送入 IR；PC 按指令长度更新。间址用 <code>Ad(IR)</code> 读出 EA；中断先保存 PC 再装入服务入口。</li>
 <li>指令的寻址方式与操作数位置决定额外周期和访存次数，答题必须明确是否计入取指和写回。</li>
 </ul>
 <nav class="article-pagination" aria-label="相邻内容">

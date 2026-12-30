@@ -134,22 +134,22 @@
 </blockquote>
 <h2 id="section-1">2.1 时间量与通用公式</h2>
 <p>设数据帧长度为 $L_D$、确认帧长度为 $L_A$、传输速率为 $R$、单向传播时延为 $t_p$：</p>
-<p>$$t_D=\frac{L_D}{R},\qquad t_A=\frac{L_A}{R}$$</p>
+<div class="math-display">$$t_D=\frac{L_D}{R},\qquad t_A=\frac{L_A}{R}$$</div>
 <p>忽略处理时间时，从开始发送一个数据帧到其确认完整返回的周期为：</p>
-<p>$$T_{cycle}=t_D+2t_p+t_A$$</p>
+<div class="math-display">$$T_{cycle}=t_D+2t_p+t_A$$</div>
 <h3 id="section-2">2.1.1 停止等待</h3>
-<p>$$U_{SW}=\frac{t_D}{t_D+2t_p+t_A}$$</p>
+<div class="math-display">$$U_{SW}=\frac{t_D}{t_D+2t_p+t_A}$$</div>
 <p>若确认帧的发送时延忽略不计：</p>
-<p>$$U_{SW}=\frac{t_D}{t_D+2t_p}$$</p>
+<div class="math-display">$$U_{SW}=\frac{t_D}{t_D+2t_p}$$</div>
 <h3 id="section-3">2.1.2 滑动窗口</h3>
 <p>发送窗口为 $W$ 时，在一个确认周期内最多连续发送 $W$ 个数据帧：</p>
-<p>$$U=\min\left(1,\frac{W t_D}{t_D+2t_p+t_A}\right)$$</p>
+<div class="math-display">$$U=\min\left(1,\frac{W t_D}{t_D+2t_p+t_A}\right)$$</div>
 <p>要使发送端不因等待确认而空闲，至少需要：</p>
-<p>$$W_{min}=\left\lceil\frac{t_D+2t_p+t_A}{t_D}\right\rceil$$</p>
+<div class="math-display">$$W_{min}=\left\lceil\frac{t_D+2t_p+t_A}{t_D}\right\rceil$$</div>
 <p>平均有效数据率为：</p>
-<p>$$Throughput=U\times R$$</p>
+<div class="math-display">$$Throughput=U\times R$$</div>
 <p>这里的 $U$ 若以“发送数据帧所占时间”为分子，得到的是<strong>数据帧发送时间利用率</strong>；它把帧首部、尾部和填充也算在数据帧内。若题目问真正的有效载荷速率（goodput），还要再乘载荷占整个数据帧的比例：</p>
-<p>$$Goodput=U\times R\times\frac{L_{payload}}{L_D}$$</p>
+<div class="math-display">$$Goodput=U\times R\times\frac{L_{payload}}{L_D}$$</div>
 <p>只有当题目把整帧都视为有效数据，或明确忽略首尾部开销时，才可直接把 $U\times R$ 称为有效数据率。</p>
 <h2 id="section-4">2.2 窗口与序号位数</h2>
 <p>若帧序号占 $m$ bit，则序号空间共有 $2^m$ 个编号：</p>
@@ -160,53 +160,53 @@
 <p>不能只写“$2^m$ 能表示多少个数”；还要结合具体协议的窗口上限。</p>
 <h2 id="section-5">2.3 历年真题</h2>
 <h3 id="section-6">2.3.1 2012 年：GBN 满利用率所需序号位数</h3>
-<p><strong>条件</strong>：$R=16,kb/s$，单向传播时延 $270,ms$，数据帧长为 $128-512,B$，确认帧总与数据帧等长。</p>
-<p>为保证在整个允许帧长范围内都能达到最高利用率，应按发送时延最短、需要窗口最大的 $128,B$ 帧计算：</p>
-<p>$$L_D=L_A=128,B=1024,b$$</p>
-<p>$$t_D=t_A=\frac{1024}{16\times10^3}=64,ms$$</p>
+<p><strong>条件</strong>：$R=16\,kb/s$，单向传播时延 $270\,ms$，数据帧长为 $128-512\,B$，确认帧总与数据帧等长。</p>
+<p>为保证在整个允许帧长范围内都能达到最高利用率，应按发送时延最短、需要窗口最大的 $128\,B$ 帧计算：</p>
+<div class="math-display">$$L_D=L_A=128\,B=1024\,b$$</div>
+<div class="math-display">$$t_D=t_A=\frac{1024}{16\times10^3}=64\,ms$$</div>
 <p>确认周期：</p>
-<p>$$T_{cycle}=64+2\times270+64=668,ms$$</p>
+<div class="math-display">$$T_{cycle}=64+2\times270+64=668\,ms$$</div>
 <p>持续发送所需窗口：</p>
-<p>$$W_{min}=\left\lceil\frac{668}{64}\right\rceil=11$$</p>
+<div class="math-display">$$W_{min}=\left\lceil\frac{668}{64}\right\rceil=11$$</div>
 <p>GBN 要满足 $2^m-1\ge11$。$m=3$ 时窗口最多 7，$m=4$ 时窗口最多 15，因此至少需要 4 bit。</p>
 <p><strong>答案：B，4 bit。</strong></p>
 <h3 id="section-7">2.3.2 2014 年：发送窗口限制平均速率</h3>
 <blockquote>
 <p>PDF 的段落标签写作“2015 年”，题图本身标明为 2014 年统考真题，以下按题图年份记录。</p>
 </blockquote>
-<p><strong>条件</strong>：GBN 发送窗口为 1000，数据帧 $1000,B$，$R=100,Mb/s$，单向传播时延 $50,ms$，确认帧很短，忽略其发送时延。</p>
+<p><strong>条件</strong>：GBN 发送窗口为 1000，数据帧 $1000\,B$，$R=100\,Mb/s$，单向传播时延 $50\,ms$，确认帧很短，忽略其发送时延。</p>
 <p>一个数据帧的发送时延：</p>
-<p>$$t_D=\frac{1000\times8}{100\times10^6}=80,\mu s$$</p>
+<div class="math-display">$$t_D=\frac{1000\times8}{100\times10^6}=80\,\mu s$$</div>
 <p>一个确认周期为：</p>
-<p>$$T_{cycle}=80,\mu s+2\times50,ms=100.08,ms$$</p>
+<div class="math-display">$$T_{cycle}=80\,\mu s+2\times50\,ms=100.08\,ms$$</div>
 <p>若要完全填满信道，需窗口：</p>
-<p>$$\left\lceil\frac{100.08,ms}{80,\mu s}\right\rceil=1251$$</p>
+<div class="math-display">$$\left\lceil\frac{100.08\,ms}{80\,\mu s}\right\rceil=1251$$</div>
 <p>实际窗口只有 1000，所以不能达到 100% 利用率：</p>
-<p>$$U=\frac{1000\times80,\mu s}{100.08,ms}\approx0.7994$$</p>
-<p>$$Throughput\approx0.7994\times100,Mb/s\approx80,Mb/s$$</p>
-<p><strong>答案：C，约 $80,Mb/s$。</strong></p>
+<div class="math-display">$$U=\frac{1000\times80\,\mu s}{100.08\,ms}\approx0.7994$$</div>
+<div class="math-display">$$Throughput\approx0.7994\times100\,Mb/s\approx80\,Mb/s$$</div>
+<p><strong>答案：C，约 $80\,Mb/s$。</strong></p>
 <h3 id="section-8">2.3.3 2015 年：利用率反推帧序号位数</h3>
-<p><strong>条件</strong>：$R=128,kb/s$，单向传播时延 $250,ms$，帧长 $1000,B$，忽略确认帧开销，要求利用率不小于 $80%$。</p>
-<p>$$t_D=\frac{1000\times8}{128\times10^3}=62.5,ms$$</p>
+<p><strong>条件</strong>：$R=128\,kb/s$，单向传播时延 $250\,ms$，帧长 $1000\,B$，忽略确认帧开销，要求利用率不小于 $80\%$。</p>
+<div class="math-display">$$t_D=\frac{1000\times8}{128\times10^3}=62.5\,ms$$</div>
 <p>由滑动窗口利用率公式：</p>
-<p>$$0.8\le\frac{W\times62.5}{62.5+500}$$</p>
-<p>$$W\ge7.2$$</p>
+<div class="math-display">$$0.8\le\frac{W\times62.5}{62.5+500}$$</div>
+<div class="math-display">$$W\ge7.2$$</div>
 <p>窗口必须取整数，故至少为 8。无论按 GBN 的 $W\le2^m-1$，还是按 SR 等大窗口的 $W\le2^{m-1}$，都至少需要 $m=4$ bit。</p>
 <p><strong>答案：B，4 bit。</strong></p>
 <h3 id="section-9">2.3.4 2018 年：停止等待反求帧长</h3>
-<p><strong>条件</strong>：$R=3,kb/s$，单向传播时延 $200,ms$，忽略确认帧发送时延，信道利用率为 $40%$。</p>
+<p><strong>条件</strong>：$R=3\,kb/s$，单向传播时延 $200\,ms$，忽略确认帧发送时延，信道利用率为 $40\%$。</p>
 <p>设数据帧发送时延为 $t_D$：</p>
-<p>$$\frac{t_D}{t_D+400,ms}=0.4$$</p>
+<div class="math-display">$$\frac{t_D}{t_D+400\,ms}=0.4$$</div>
 <p>解得：</p>
-<p>$$t_D=\frac{0.4}{0.6}\times400,ms=266.67,ms$$</p>
+<div class="math-display">$$t_D=\frac{0.4}{0.6}\times400\,ms=266.67\,ms$$</div>
 <p>帧长为：</p>
-<p>$$L_D=3,kb/s\times0.26667,s=800,bit$$</p>
-<p><strong>答案：D，$800,bit$。</strong></p>
+<div class="math-display">$$L_D=3\,kb/s\times0.26667\,s=800\,bit$$</div>
+<p><strong>答案：D，$800\,bit$。</strong></p>
 <h3 id="section-10">2.3.5 2020 年：确认帧发送时延不可忽略</h3>
-<p><strong>条件</strong>：停止等待，数据帧与确认帧均为 $1000,B$，$R=10,kb/s$，单向传播时延 $200,ms$。</p>
-<p>$$t_D=t_A=\frac{1000\times8}{10\times10^3}=0.8,s$$</p>
-<p>$$U=\frac{0.8}{0.8+0.8+2\times0.2}=0.4=40%$$</p>
-<p><strong>答案：D，$40%$。</strong></p>
+<p><strong>条件</strong>：停止等待，数据帧与确认帧均为 $1000\,B$，$R=10\,kb/s$，单向传播时延 $200\,ms$。</p>
+<div class="math-display">$$t_D=t_A=\frac{1000\times8}{10\times10^3}=0.8\,s$$</div>
+<div class="math-display">$$U=\frac{0.8}{0.8+0.8+2\times0.2}=0.4=40\%$$</div>
+<p><strong>答案：D，$40\%$。</strong></p>
 <h3 id="section-11">2.3.6 2023 年：三种协议利用率排序</h3>
 <p>三种协议使用同一信道、相同帧长，忽略确认帧长；序号位数为 3 bit。设停止等待、GBN、SR 的最大利用率分别为 $U_1、U_2、U_3$，且 GBN/SR 的收发窗口按题设取相应最大值。</p>
 <ul>
@@ -215,7 +215,7 @@
 <li>SR：收发窗口相等，$2W\le2^3$，故 $W\le4$。</li>
 </ul>
 <p>利用率随可连续发送的窗口大小单调不减，因此：</p>
-<p>$$U_1\le U_3\le U_2$$</p>
+<div class="math-display">$$U_1\le U_3\le U_2$$</div>
 <p>若某个窗口已经足以填满信道，相邻利用率可以相等，所以用“$\le$”而不是严格小于。</p>
 <p><strong>答案：B。</strong></p>
 <h2 id="section-12">2.4 易错点</h2>
@@ -239,7 +239,7 @@
 <li>停止等待利用率为 $t_D/(t_D+2t_p+t_A)$；滑动窗口利用率为 $\min(1,Wt_D/T_{cycle})$。</li>
 <li>满流水所需窗口为 $\lceil T_{cycle}/t_D\rceil$，再根据 GBN/SR 的窗口上限反推序号位数。</li>
 <li>传播时延很大、帧很短时，需要更大的发送窗口才能填满信道。</li>
-<li>确认帧长度不可忽略时必须计入 $t_A$；2020 年真题因此得到 $40%$。</li>
+<li>确认帧长度不可忽略时必须计入 $t_A$；2020 年真题因此得到 $40\%$。</li>
 <li>3 bit 序号下，窗口大小为停止等待 1、SR 最多 4、GBN 最多 7，故 $U_1\le U_3\le U_2$。</li>
 </ul>
 </div><nav class="article-pagination" aria-label="Adjacent content">

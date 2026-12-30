@@ -142,9 +142,9 @@
 <li>磁盘以<strong>块</strong>为单位读写；记录必须读入内存后才可比较、修改，处理后再成块写回外存。</li>
 <li>外部排序的总开销可概括为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 T_{\text{外排}}=T_{\text{外存读写}}+T_{\text{内部排序}}+T_{\text{内部归并}}
-$$</p>
+$$</div>
 <ul>
 <li>通常 $T_{\text{外存读写}}$ 占主导，因此优先减少 I/O，再降低内部归并的关键字比较次数。</li>
 </ul>
@@ -166,21 +166,21 @@ $$</p>
 <li>若文件共有 $b$ 个磁盘块，每个完整阶段都读遍并写遍全文件，则该阶段约有 $2b$ 次块 I/O。</li>
 <li>设初始归并段数量为 $r$，采用 $k$ 路平衡归并，则归并趟数为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 s=\left\lceil\log_k r\right\rceil
-$$</p>
+$$</div>
 <ul>
 <li>若把“生成初始归并段”也按一次完整读写计入，概略 I/O 为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 2b(s+1)
-$$</p>
+$$</div>
 <ul>
 <li>原图示例中 $b=16$、$r=8$、$k=2$，因此生成初始段需 $2b=32$ 次 I/O，3 趟归并需 $3\times 2b=96$ 次，总计：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 32+3\times 32=128
-$$</p>
+$$</div>
 <ul>
 <li>必须按题目给定的“块数、初始段生成方式、是否计入初始段生成、每趟是否读写全文件”计算；上式是均匀平衡归并的常用模型，不能脱离条件硬套。</li>
 </ul>
@@ -210,9 +210,9 @@ $$</p>
 <li>输出全局最小记录后，从其所属归并段补入下一条记录；若该段已空，则补入大于所有有效关键字的哨兵 $+\infty$。</li>
 <li>只有从该叶到树顶的比赛结果可能变化，因此在平衡实现中最多重新比较：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 \left\lceil\log_2 k\right\rceil
-$$</p>
+$$</div>
 <p><a class="note-image-link" href="/assets/408/images/33c19c93ecae.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-败者树更新.png"><img class="note-image" src="/assets/408/images/33c19c93ecae.png" alt="DS-L34-败者树更新.png" width="1554" height="847" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>图示：归并段 1 补入新记录后，只沿原冠军路径逐层与已保存的败者重新比较，无须重建整棵树。</p>
@@ -257,10 +257,10 @@ $$</p>
 <li>置换选择只负责生成初始归并段，不能替代后续多路归并。</li>
 </ul>
 <h3 id="section-13">34.3.3 数值过程：工作区容量 $w=3$</h3>
-<p>初始工作区为 $WA={4,6,9}$，其余输入依次为：</p>
-<p>$$
+<p>初始工作区为 $WA=\{4,6,9\}$，其余输入依次为：</p>
+<div class="math-display">$$
 7,13,11,16,14,10,22,30,2,3,19,20,17,1,23,5,36,12,18,21,39
-$$</p>
+$$</div>
 <p><a class="note-image-link" href="/assets/408/images/8c6f1eb6e87e.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L34-置换选择初始状态.png"><img class="note-image" src="/assets/408/images/8c6f1eb6e87e.png" alt="DS-L34-置换选择初始状态.png" width="1766" height="453" loading="lazy" decoding="async"></a></p>
 <ul>
 <li>归并段 1：依次输出 $4,6,7,9,11,13,14,16,22,30$。读入 $10,2,3$ 时，它们分别小于当时刚输出的下界，最终全部冻结。</li>
@@ -306,23 +306,23 @@ $$</p>
 <ul>
 <li>若某归并段有 $w_i$ 个块、在归并树中的深度为 $l_i$，它要在 $l_i$ 趟归并中各被读、写一次。所有归并阶段的块 I/O 为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 2\sum_i w_i l_i=2\operatorname{WPL}
-$$</p>
+$$</div>
 <ul>
 <li>上式不含最初生成归并段的 I/O；若题目要求总 I/O，还要另加初始段生成阶段。</li>
 <li>构造方法：反复选择当前权值最小的 $k$ 个结点合并为新结点，再把新权值放回集合；所有非叶结点权值之和等于 WPL。</li>
 <li>为使严格 $k$ 叉树满足叶结点数关系，需要补入权值为 0 的虚段。设原有 $r$ 个初始归并段，补入数量为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 x=\Bigl((k-1)-(r-1)\bmod(k-1)\Bigr)\bmod(k-1)
-$$</p>
+$$</div>
 <ul>
 <li>等价条件是：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 r+x\equiv 1\pmod{k-1},\qquad 0\le x&lt;k-1
-$$</p>
+$$</div>
 <ul>
 <li>虚段必须在<strong>最初</strong>作为零权叶结点参与选择，不能随意补在树的高层；否则未必得到最小 WPL。</li>
 <li>当各初始段等长且可以做完全平衡归并时，平衡归并树已经最优；长度不等时，最佳归并树可以减少总读写量。</li>

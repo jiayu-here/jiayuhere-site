@@ -197,9 +197,9 @@ int MergeSort(int A[], int n) {
 <p>递归层数为 $\lceil\log_2n\rceil$，因此时间复杂度为：</p>
 </li>
 </ul>
-<p>$$
+<div class="math-display">$$
 O(n\log n)
-$$</p>
+$$</div>
 <ul>
 <li>辅助数组 $B$ 需要 $O(n)$ 空间；递归栈为 $O(\log n)$，总体辅助空间量级为 $O(n)$。</li>
 <li>归并排序稳定，时间复杂度不受初始序列有序程度影响；代价是不能像堆排序那样只用 $O(1)$ 辅助空间完成标准数组实现。</li>
@@ -225,9 +225,9 @@ $$</p>
 </ul>
 <h4 id="section-8"><strong>原稿三位十进制降序例题</strong>：</h4>
 <p>初始序列为：</p>
-<p>$$
+<div class="math-display">$$
 520,211,438,888,007,111,985,666,996,233,168
-$$</p>
+$$</div>
 <p>采用 LSD，并按 $Q_9\to Q_0$ 收集实现降序：</p>
 <ol>
 <li>按个位稳定分配，$Q_8$ 中依次为 $438,888,168$，$Q_6$ 中依次为 $666,996$；队内顺序必须保持。</li>
@@ -239,9 +239,9 @@ $$</p>
 <p><a class="note-image-link" href="/assets/408/images/fd91c506962c.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L33-基数排序前两趟.png"><img class="note-image" src="/assets/408/images/fd91c506962c.png" alt="DS-L33-基数排序前两趟.png" width="1516" height="559" loading="lazy" decoding="async"></a></p>
 <p><a class="note-image-link" href="/assets/408/images/67f886b1929e.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L33-基数排序结果.png"><img class="note-image" src="/assets/408/images/67f886b1929e.png" alt="DS-L33-基数排序结果.png" width="1485" height="84" loading="lazy" decoding="async"></a></p>
 <p>最终序列为：</p>
-<p>$$
+<div class="math-display">$$
 996,985,888,666,520,438,233,211,168,111,007
-$$</p>
+$$</div>
 <blockquote>
 <p><code>007</code> 必须按三位关键字处理，不能先转成不带前导零的文本后再按字符长度比较。</p>
 </blockquote>
@@ -251,9 +251,9 @@ $$</p>
 <li>MSD 从最高位开始，收集后要在每个桶内部递归处理下一位；它不是把全表按下一位再次统一分配，否则会破坏已经确定的高位次序。</li>
 </ul>
 <h3 id="section-10">33.2.2 复杂度与适用条件</h3>
-<p>$$
+<div class="math-display">$$
 T(n)=O\bigl(d(n+r)\bigr)
-$$</p>
+$$</div>
 <ul>
 <li>每一位需要扫描 $n$ 个记录并访问 $r$ 个队列，累计处理 $d$ 位。</li>
 <li>队列头、尾指针等辅助信息为 $O(r)$；链式实现通常复用原记录结点，不需搬动完整记录，但仍需维护 $r$ 个队列。</li>

@@ -252,9 +252,9 @@
 <ul>
 <li>对 $n$ 个互异关键字，基于比较的排序必须区分 $n!$ 种排列；二叉判定树高度至少为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 \left\lceil\log_2(n!)\right\rceil=\Omega(n\log n)
-$$</p>
+$$</div>
 <ul>
 <li>因此任何比较排序的最坏比较次数都不可能优于 $\Omega(n\log n)$；在等概率排列等常见模型下，平均比较次数也有同阶下界。</li>
 <li>基数排序不是比较排序，不受该判定树下界直接约束，但它受关键字结构、位数 $d$、基数 $r$ 和额外空间限制。</li>
@@ -496,9 +496,9 @@ $$</p>
 </blockquote>
 <h3 id="section-17">基本思想</h3>
 <p>若每条记录的整数关键字都落在闭区间 $[L,U]$，令：</p>
-<p>$$
+<div class="math-display">$$
 k=U-L+1
-$$</p>
+$$</div>
 <p>用 <code>count[x-L]</code> 统计关键字 $x$ 出现次数。仅输出数值时，按关键字从小到大重复输出即可；若记录还带有其他字段且要求稳定性，则需要把计数改成前缀和，再把记录放到独立输出数组。</p>
 <h3 id="section-18">稳定实现</h3>
 <pre><code class="language-c">#include &lt;stdlib.h&gt;
@@ -532,10 +532,10 @@ int CountingSort(Record A[], Record B[], int n, int L, int U) {
 <li>负关键字并不妨碍计数排序，只需统一减去下界 $L$ 作为数组偏移。</li>
 </ul>
 <h3 id="section-19">复杂度与适用边界</h3>
-<p>$$
+<div class="math-display">$$
 \text{时间}=\Theta(n+k),\qquad
 \text{额外空间}=\Theta(n+k)
-$$</p>
+$$</div>
 <ul>
 <li>若只排序裸整数并直接重复输出，可不设长度为 $n$ 的输出数组，但这种简化不能表达带附属数据记录的稳定性。</li>
 <li>计数排序不进行关键字之间的比较，因此不受比较排序 $\Omega(n\log n)$ 下界约束。</li>

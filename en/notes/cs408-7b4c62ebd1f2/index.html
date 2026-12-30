@@ -142,17 +142,17 @@
 <li>教材补充：本节采用标准 B 树约定 $m\ge 3$；若取 $m=1$ 或 $m=2$，最少分支约束以及以 $\lceil m/2\rceil$ 为底的高度公式会退化，不属于下文公式的适用范围。</li>
 </ul>
 <p>设某非叶结点有 $k$ 个关键字：</p>
-<p>$$
+<div class="math-display">$$
 (P_0,K_1,P_1,K_2,\ldots,K_k,P_k)
-$$</p>
+$$</div>
 <p>则它有 $k+1$ 个子树，且满足：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-&amp;\forall x\in T_0,\quad x&lt;K_1,\
-&amp;\forall x\in T_i,\quad K_i&lt;x&lt;K_{i+1}\quad(1\le i&lt;k),\
+&amp;\forall x\in T_0,\quad x&lt;K_1,\\
+&amp;\forall x\in T_i,\quad K_i&lt;x&lt;K_{i+1}\quad(1\le i&lt;k),\\
 &amp;\forall x\in T_k,\quad K_k&lt;x.
 \end{aligned}
-$$</p>
+$$</div>
 <p>其中 $P_i$ 是指向子树 $T_i$ 的指针。不能直接写成“$P_0&lt;K_1&lt;P_1$”，因为指针本身不是关键字；真正参与大小关系的是它所指子树中的全部关键字。</p>
 <h4 id="section-4"><strong>阶数约束</strong>：</h4>
 <div class="note-table-scroll"><table>
@@ -203,35 +203,35 @@ $$</p>
 </blockquote>
 <h3 id="section-5">27.1.2 高度范围</h3>
 <p>令 $n$ 为 B 树中的关键字总数，$h$ 为实际关键字结点的层数（根为第 $1$ 层，不计最下方外部空指针），并令：</p>
-<p>$$
+<div class="math-display">$$
 t=\left\lceil\frac m2\right\rceil
-$$</p>
+$$</div>
 <ul>
 <li>当每个结点都尽量装满时，高度最小。前 $h$ 层最多包含：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 (m-1)(1+m+\cdots+m^{h-1})=m^h-1
-$$</p>
+$$</div>
 <p>故 $n\le m^h-1$，得到：</p>
-<p>$$
+<div class="math-display">$$
 h\ge\left\lceil\log_m(n+1)\right\rceil
-$$</p>
+$$</div>
 <ul>
 <li>当结点都尽量少装时，高度最大。若 $h\ge2$，根至少有 $1$ 个关键字和 $2$ 个孩子，其余非根结点至少有 $t-1$ 个关键字，因此：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 n\ge 1+2(t-1)(1+t+\cdots+t^{h-2})=2t^{h-1}-1
-$$</p>
+$$</div>
 <p>从而：</p>
-<p>$$
+<div class="math-display">$$
 h\le\left\lfloor\log_t\frac{n+1}{2}\right\rfloor+1
-$$</p>
+$$</div>
 <p>综合可写为：</p>
-<p>$$
+<div class="math-display">$$
 \left\lceil\log_m(n+1)\right\rceil
 \le h\le
 \left\lfloor\log_{\lceil m/2\rceil}\frac{n+1}{2}\right\rfloor+1
-$$</p>
+$$</div>
 <blockquote>
 <p><strong>WARNING</strong> · 高度口径
 若题目把外部失败结点也计入层数，上述上下界整体再加 $1$；计算前必须先确认题目是否把空指针层算作树高。</p>

@@ -370,20 +370,20 @@
 <blockquote>
 <p><strong>NOTE</strong> · 教材补充：形式化口径
 在离散访问模型中，令 $t$ 表示页面访问序号，窗口长度 $\Delta$ 表示截至 $t$ 时刻最近的 $\Delta$ 次页面访问；其中实际访问过的不同页面集合称为工作集：</p>
-<p>$$
-W(t,\Delta)={\text{在 }(t-\Delta,t]\text{ 内被访问的页面}}
-$$</p>
+<div class="math-display">$$
+W(t,\Delta)=\{\text{在 }(t-\Delta,t]\text{ 内被访问的页面}\}
+$$</div>
 <p>在这个口径下，工作集大小不大于窗口长度。若按真实时间区间定义窗口，则集合大小的上界应是区间内的页面访问次数，不能直接把时间单位数当成页面数上界。</p>
 </blockquote>
 <p>若驻留集长期容纳不下当前工作集，进程将频繁缺页。</p>
 <p><code>2016 题型</code>：若截至 $t$ 时刻最近的 6 次访问是</p>
-<p>$$
+<div class="math-display">$$
 6,0,3,2,3,2
-$$</p>
+$$</div>
 <p>去重后：</p>
-<p>$$
-W(t,6)={6,0,3,2}
-$$</p>
+<div class="math-display">$$
+W(t,6)=\{6,0,3,2\}
+$$</div>
 <p>工作集大小为 4，不是 6。</p>
 <h3 id="section-14">7.4.3 抖动</h3>
 <p><code>抖动（颠簸）</code>是系统大部分时间都在换页，进程有效执行很少的现象。</p>
@@ -585,17 +585,17 @@ $$</p>
 </ul>
 <p>手算方法：发生置换时向访问串未来扫描，比较各驻留页下一次出现的位置，淘汰最晚出现或不再出现者。</p>
 <p>经典访问串</p>
-<p>$$
+<div class="math-display">$$
 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1
-$$</p>
+$$</div>
 <p>分配 3 个页框时，OPT 缺页 9 次。</p>
 <h3 id="section-23">7.6.2 先进先出 FIFO</h3>
 <p>选择<code>最早进入内存</code>的页面，通常用队列维护调入顺序。</p>
 <p>优点是实现简单；缺点是没有利用访问局部性，可能出现 Belady 异常。</p>
 <p><code>Belady 经典例</code>：</p>
-<p>$$
+<div class="math-display">$$
 3,2,1,0,3,2,4,3,2,1,0,4
-$$</p>
+$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -654,9 +654,9 @@ $$</p>
 页面命中时只设置命中页的访问位，<code>时钟指针通常不会跳到命中页</code>。指针由置换扫描推进。源 PDF 示例中“命中后指针直接跳到目标位置”的说法不应采用。</p>
 </blockquote>
 <p>源例访问串</p>
-<p>$$
+<div class="math-display">$$
 7,0,1,2,0,3,0,4,2,3,0,3,2,1,3,2
-$$</p>
+$$</div>
 <p>分配 4 个页框，按上述标准规则共有 8 次缺页，其中装满后发生 4 次置换。</p>
 <blockquote>
 <p><strong>NOTE</strong> · 教材补充：CLOCK 与 NRU
@@ -827,9 +827,9 @@ $$</p>
 <h2 id="section-32">7.8 虚拟内存性能</h2>
 <h3 id="section-33">7.8.1 有效访问时间（教材补充）</h3>
 <p>简化模型：</p>
-<p>$$
-EAT=(1-p)t_m+p,t_{pf}
-$$</p>
+<div class="math-display">$$
+EAT=(1-p)t_m+p\,t_{pf}
+$$</div>
 <p>其中：</p>
 <ul>
 <li>$p$：缺页率；</li>
@@ -837,9 +837,9 @@ $$</p>
 <li>$t_{pf}$：缺页检测、处理、磁盘 I/O、页表更新和重新执行的总时间。</li>
 </ul>
 <p>若考虑牺牲页为脏页的概率 $q$：</p>
-<p>$$
-t_{pf}=t_{trap}+t_{select}+q,t_{write}+t_{read}+t_{restart}
-$$</p>
+<div class="math-display">$$
+t_{pf}=t_{trap}+t_{select}+q\,t_{write}+t_{read}+t_{restart}
+$$</div>
 <p>磁盘 I/O 比内存访问慢多个数量级，因此很小的缺页率也可能显著拉高 EAT。</p>
 <h3 id="section-34">7.8.2 五类主要影响因素</h3>
 <h4 id="section-35">页面大小</h4>

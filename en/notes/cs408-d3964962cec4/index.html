@@ -149,12 +149,12 @@
 <p><strong>非空树必须满足</strong></p>
 <ol>
 <li>有且仅有一个特定的结点，称为根。</li>
-<li>当 $n&gt;1$ 时，其余结点可以分为 $m(m&gt;0)$ 个互不相交的有限集合：
-$$
-T_1,T_2,\cdots,T_m
-$$
-其中每个集合本身又是一棵树，并称为根结点的子树。</li>
+<li>当 $n&gt;1$ 时，其余结点可以分为 $m(m&gt;0)$ 个互不相交的有限集合：</li>
 </ol>
+<div class="math-display">$$
+T_1,T_2,\cdots,T_m
+$$</div>
+<p>其中每个集合本身又是一棵树，并称为根结点的子树。</p>
 <p><strong>解释</strong></p>
 <ul>
 <li>子树之间互不相交。</li>
@@ -204,11 +204,11 @@ $$
 <p><strong>结点的层次</strong></p>
 <ul>
 <li>结点从上往下数所在的层。</li>
-<li>默认根结点层次为：
-$$
-1
-$$</li>
+<li>默认根结点层次为：</li>
 </ul>
+<div class="math-display">$$
+1
+$$</div>
 <p><strong>结点的深度</strong></p>
 <ul>
 <li>若按层数计，结点深度就是结点所在层次，根结点深度为 $1$。</li>
@@ -237,19 +237,23 @@ $$</li>
 </blockquote>
 <p><strong>例子</strong></p>
 <ul>
-<li>若结点 <code>B</code> 有 $2$ 个孩子，则：
-$$
-d(B)=2
-$$</li>
-<li>若结点 <code>D</code> 有 $3$ 个孩子，则：
-$$
-d(D)=3
-$$</li>
-<li>若整棵树中最大结点度为 $3$，则树的度为：
-$$
-3
-$$</li>
+<li>若结点 <code>B</code> 有 $2$ 个孩子，则：</li>
 </ul>
+<div class="math-display">$$
+d(B)=2
+$$</div>
+<ul>
+<li>若结点 <code>D</code> 有 $3$ 个孩子，则：</li>
+</ul>
+<div class="math-display">$$
+d(D)=3
+$$</div>
+<ul>
+<li>若整棵树中最大结点度为 $3$，则树的度为：</li>
+</ul>
+<div class="math-display">$$
+3
+$$</div>
 <h3 id="section-15">15.2.4 有序树和无序树</h3>
 <h4 id="section-16"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%9C%89%E5%BA%8F%E6%A0%91">#有序树</a></h4>
 <blockquote>
@@ -299,23 +303,23 @@ $$</li>
 <li>$m$ 表示树的度。</li>
 </ul>
 <p><strong>总结点数</strong>
-所有结点按度分类：
-$$
+所有结点按度分类：</p>
+<div class="math-display">$$
 n=n_0+n_1+n_2+\cdots+n_m
-$$</p>
+$$</div>
 <p><strong>总度数</strong>
-树中所有结点的度数之和为：
-$$
+树中所有结点的度数之和为：</p>
+<div class="math-display">$$
 0\cdot n_0+1\cdot n_1+2\cdot n_2+\cdots+m\cdot n_m
-$$</p>
-<p>树中每条边都对应一个孩子关系，因此：
-$$
+$$</div>
+<p>树中每条边都对应一个孩子关系，因此：</p>
+<div class="math-display">$$
 \text{总度数}=n-1
-$$</p>
-<p>所以：
-$$
+$$</div>
+<p>所以：</p>
+<div class="math-display">$$
 n=1+\sum_{i=1}^{m}i n_i
-$$</p>
+$$</div>
 <p><strong>为什么要加 $1$</strong></p>
 <ul>
 <li>除根结点外，每个结点都有且仅有一个父结点。</li>
@@ -323,18 +327,18 @@ $$</p>
 <li>根结点没有父结点，所以总结点数比总度数多 $1$。</li>
 </ul>
 <h3 id="section-23">15.4.2 叶子结点个数公式</h3>
-<p>由：
-$$
+<p>由：</p>
+<div class="math-display">$$
 n=n_0+n_1+n_2+\cdots+n_m
-$$</p>
-<p>以及：
-$$
+$$</div>
+<p>以及：</p>
+<div class="math-display">$$
 n=1+n_1+2n_2+\cdots+mn_m
-$$</p>
-<p>两式相减可得：
-$$
+$$</div>
+<p>两式相减可得：</p>
+<div class="math-display">$$
 n_0=\sum_{i=2}^{m}(i-1)n_i+1
-$$</p>
+$$</div>
 <p><strong>含义</strong></p>
 <ul>
 <li>叶子结点数 $n_0$ 可以由各类分支结点数量推出。</li>
@@ -342,20 +346,20 @@ $$</p>
 </ul>
 <h3 id="section-24">15.4.3 边数公式</h3>
 <p><strong>树</strong>
-一棵有 $n$ 个结点的树，有：
-$$
+一棵有 $n$ 个结点的树，有：</p>
+<div class="math-display">$$
 n-1
-$$
-条边。</p>
+$$</div>
+<p>条边。</p>
 <p><strong>森林</strong>
-若森林中共有 $k$ 棵树，则：
-$$
+若森林中共有 $k$ 棵树，则：</p>
+<div class="math-display">$$
 \text{结点数}-\text{边数}=k
-$$</p>
-<p>也就是：
-$$
+$$</div>
+<p>也就是：</p>
+<div class="math-display">$$
 \text{森林数}=\text{结点数}-\text{边数}
-$$</p>
+$$</div>
 <h2 id="section-25">15.5 度为 m 的树和 m 叉树</h2>
 <h3 id="section-26">15.5.1 定义区别</h3>
 <h4 id="section-27"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%BA%A6%E4%B8%BAm%E7%9A%84%E6%A0%91">#度为m的树</a></h4>
@@ -413,105 +417,115 @@ $m$ 叉树是指每个结点最多只有 $m$ 个孩子的树。</p>
 </ul>
 <h2 id="section-30">15.6 m 叉树的常考性质</h2>
 <h3 id="section-31">15.6.1 第 i 层最多结点数</h3>
-<p>度为 $m$ 的树第 $i$ 层至多有：
-$$
+<p>度为 $m$ 的树第 $i$ 层至多有：</p>
+<div class="math-display">$$
 m^{i-1}
-$$
-个结点，其中：
-$$
+$$</div>
+<p>个结点，其中：</p>
+<div class="math-display">$$
 i\ge 1
-$$</p>
+$$</div>
 <p>$m$ 叉树同理。</p>
 <p>上述结论按根为第 $1$ 层计，且 $m\ge 1$。</p>
 <p><strong>解释</strong></p>
 <ul>
-<li>第 $1$ 层最多：
-$$
-m^0=1
-$$</li>
-<li>第 $2$ 层最多：
-$$
-m^1=m
-$$</li>
-<li>第 $3$ 层最多：
-$$
-m^2
-$$</li>
+<li>第 $1$ 层最多：</li>
 </ul>
+<div class="math-display">$$
+m^0=1
+$$</div>
+<ul>
+<li>第 $2$ 层最多：</li>
+</ul>
+<div class="math-display">$$
+m^1=m
+$$</div>
+<ul>
+<li>第 $3$ 层最多：</li>
+</ul>
+<div class="math-display">$$
+m^2
+$$</div>
 <p><a class="note-image-link" href="/assets/408/images/596b493e4c81.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L15-第i层最大结点数.png"><img class="note-image" src="/assets/408/images/596b493e4c81.png" alt="DS-L15-第i层最大结点数.png" width="1160" height="420" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
 <li>要让第 $i$ 层结点数达到上界，前 $i-1$ 层中的每个非叶结点都必须产生 $m$ 个孩子，于是各层上界依次为 $m^0,m^1,\ldots,m^{i-1}$。</li>
 </ul>
 <h3 id="section-32">15.6.2 高度为 h 的 m 叉树最多结点数</h3>
-<p>当 $m\ge 2$ 时，高度为 $h$ 的 $m$ 叉树至多有：
-$$
+<p>当 $m\ge 2$ 时，高度为 $h$ 的 $m$ 叉树至多有：</p>
+<div class="math-display">$$
 \frac{m^h-1}{m-1}
-$$
-个结点。</p>
+$$</div>
+<p>个结点。</p>
 <p><strong>推导</strong>
-最多结点数是每一层最多结点数累加：
-$$
+最多结点数是每一层最多结点数累加：</p>
+<div class="math-display">$$
 m^0+m^1+m^2+\cdots+m^{h-1}
-$$</p>
-<p>由等比数列求和：
-$$
+$$</div>
+<p>由等比数列求和：</p>
+<div class="math-display">$$
 m^0+m^1+\cdots+m^{h-1}=\frac{m^h-1}{m-1}
-$$</p>
+$$</div>
 <p>当 $m=1$ 时，树退化为链，高度为 $h$ 时最多有 $h$ 个结点，不能代入分母为 $m-1$ 的公式。</p>
 <h3 id="section-33">15.6.3 高度为 h 的 m 叉树最少结点数</h3>
-<p>高度为 $h$ 的 $m$ 叉树至少有：
-$$
+<p>高度为 $h$ 的 $m$ 叉树至少有：</p>
+<div class="math-display">$$
 h
-$$
-个结点。</p>
+$$</div>
+<p>个结点。</p>
 <p><strong>解释</strong></p>
 <ul>
 <li>要有高度 $h$，至少需要一条长度为 $h-1$ 的链。</li>
 <li>每层至少一个结点。</li>
 </ul>
 <h3 id="section-34">15.6.4 高度为 h、度为 m 的树最少结点数</h3>
-<p>当 $m\ge 1$ 且存在这样的树时，高度为 $h$、度为 $m$ 的树至少有：
-$$
+<p>当 $m\ge 1$ 且存在这样的树时，高度为 $h$、度为 $m$ 的树至少有：</p>
+<div class="math-display">$$
 h+m-1
-$$
-个结点。</p>
+$$</div>
+<p>个结点。</p>
 <p><strong>解释</strong></p>
 <ul>
 <li>要让树的度为 $m$，至少要有一个结点拥有 $m$ 个孩子。</li>
 <li>要让高度为 $h$，还要形成一条高度为 $h$ 的路径。</li>
-<li>两个条件合并后，最少结点数为：
-$$
-h+m-1
-$$</li>
+<li>两个条件合并后，最少结点数为：</li>
 </ul>
+<div class="math-display">$$
+h+m-1
+$$</div>
 <p><strong>适用条件</strong></p>
 <ul>
 <li>当 $m\ge 1$ 时，树中必须至少有父子两层，因此还需 $h\ge 2$。</li>
 <li>$m=0$ 时只有单结点树，此时 $h=1,n=1$，应单独处理。</li>
 </ul>
 <h3 id="section-35">15.6.5 n 个结点的 m 叉树最小高度</h3>
-<p>当 $m\ge 2,n\ge 1$ 时，具有 $n$ 个结点的 $m$ 叉树，其最小高度为：
-$$
+<p>当 $m\ge 2,n\ge 1$ 时，具有 $n$ 个结点的 $m$ 叉树，其最小高度为：</p>
+<div class="math-display">$$
 \left\lceil \log_m\big(n(m-1)+1\big)\right\rceil
-$$</p>
+$$</div>
 <p><strong>原因</strong></p>
 <ul>
 <li>高度最小时，应让树尽量“满”。</li>
 <li>也就是让靠上的层次优先达到容量上限；最后一层可以不满，并不要求每个非叶结点都恰有 $m$ 个孩子。</li>
-<li>高度为 $h$ 的 $m$ 叉树最多有：
-$$
+<li>高度为 $h$ 的 $m$ 叉树最多有：</li>
+</ul>
+<div class="math-display">$$
 \frac{m^h-1}{m-1}
-$$
-个结点。</li>
-<li>要容纳 $n$ 个结点，需要：
-$$
+$$</div>
+<p>个结点。</p>
+<ul>
+<li>要容纳 $n$ 个结点，需要：</li>
+</ul>
+<div class="math-display">$$
 n\le \frac{m^h-1}{m-1}
-$$</li>
-<li>解得：
-$$
+$$</div>
+<ul>
+<li>解得：</li>
+</ul>
+<div class="math-display">$$
 h\ge \log_m\big(n(m-1)+1\big)
-$$</li>
+$$</div>
+<ul>
 <li>因为高度是整数，所以取上整。</li>
 </ul>
 <p>当 $m=1$ 时，非空树只能是一条链，最小高度就是 $n$；空树的高度按本笔记约定为 $0$。</p>
@@ -520,32 +534,36 @@ $$</li>
 <h4 id="section-38">第一部分：解题方法</h4>
 <ul>
 <li>先按结点度分类，写出 $n_0,n_1,n_2,\cdots,n_m$。</li>
-<li>用总结点数公式：
-$$
-n=n_0+n_1+\cdots+n_m
-$$</li>
-<li>用总度数公式：
-$$
-n-1=\sum_{i=1}^{m}i n_i
-$$</li>
-<li>求叶子结点数时使用：
-$$
-n_0=\sum_{i=2}^{m}(i-1)n_i+1
-$$</li>
+<li>用总结点数公式：</li>
 </ul>
+<div class="math-display">$$
+n=n_0+n_1+\cdots+n_m
+$$</div>
+<ul>
+<li>用总度数公式：</li>
+</ul>
+<div class="math-display">$$
+n-1=\sum_{i=1}^{m}i n_i
+$$</div>
+<ul>
+<li>求叶子结点数时使用：</li>
+</ul>
+<div class="math-display">$$
+n_0=\sum_{i=2}^{m}(i-1)n_i+1
+$$</div>
 <h4 id="section-39">第二部分：典型例题</h4>
 <p><strong>例题：一棵树中度为 2 的结点有 5 个，度为 3 的结点有 2 个，求叶子结点数。</strong></p>
-<p>代入公式：
-$$
+<p>代入公式：</p>
+<div class="math-display">$$
 n_0=(2-1)n_2+(3-1)n_3+1
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 n_0=1\times5+2\times2+1=10
-$$</p>
-<p>所以叶子结点数为：
-$$
+$$</div>
+<p>所以叶子结点数为：</p>
+<div class="math-display">$$
 10
-$$</p>
+$$</div>
 <h4 id="section-40">第三部分：知识点复盘</h4>
 <ul>
 <li>树的总度数等于边数。</li>
@@ -555,30 +573,34 @@ $$</p>
 <h3 id="section-41">题型：<a class="note-concept-tag" href="/en/notes/?tag=%23m%E5%8F%89%E6%A0%91%E9%AB%98%E5%BA%A6">#m叉树高度</a></h3>
 <h4 id="section-42">第一部分：解题方法</h4>
 <ul>
-<li>求最多结点数，用：
-$$
-\frac{m^h-1}{m-1}
-$$</li>
-<li>求最小高度，用：
-$$
-\left\lceil \log_m\big(n(m-1)+1\big)\right\rceil
-$$</li>
-<li>求第 $i$ 层最多结点数，用：
-$$
-m^{i-1}
-$$</li>
+<li>求最多结点数，用：</li>
 </ul>
+<div class="math-display">$$
+\frac{m^h-1}{m-1}
+$$</div>
+<ul>
+<li>求最小高度，用：</li>
+</ul>
+<div class="math-display">$$
+\left\lceil \log_m\big(n(m-1)+1\big)\right\rceil
+$$</div>
+<ul>
+<li>求第 $i$ 层最多结点数，用：</li>
+</ul>
+<div class="math-display">$$
+m^{i-1}
+$$</div>
 <h4 id="section-43">第二部分：典型例题</h4>
 <p><strong>例题：高度为 4 的 3 叉树最多有多少个结点？</strong></p>
-<p>代入：
-$$
+<p>代入：</p>
+<div class="math-display">$$
 \frac{3^4-1}{3-1}=\frac{81-1}{2}=40
-$$</p>
-<p>所以最多有：
-$$
+$$</div>
+<p>所以最多有：</p>
+<div class="math-display">$$
 40
-$$
-个结点。</p>
+$$</div>
+<p>个结点。</p>
 <h4 id="section-44">第三部分：知识点复盘</h4>
 <ul>
 <li>高度最小，要尽量满。</li>
@@ -601,18 +623,24 @@ $$
 <li>结点的度是孩子个数。</li>
 <li>树的度是各结点度的最大值。</li>
 <li>树有 $n$ 个结点，则有 $n-1$ 条边。</li>
-<li>森林满足：
-$$
+<li>森林满足：</li>
+</ul>
+<div class="math-display">$$
 \text{结点数}-\text{边数}=\text{森林数}
-$$</li>
-<li>叶子结点数：
-$$
+$$</div>
+<ul>
+<li>叶子结点数：</li>
+</ul>
+<div class="math-display">$$
 n_0=\sum_{i=2}^{m}(i-1)n_i+1
-$$</li>
-<li>当 $m\ge 2$ 时，高度为 $h$ 的 $m$ 叉树最多结点数：
-$$
+$$</div>
+<ul>
+<li>当 $m\ge 2$ 时，高度为 $h$ 的 $m$ 叉树最多结点数：</li>
+</ul>
+<div class="math-display">$$
 \frac{m^h-1}{m-1}
-$$</li>
+$$</div>
+<ul>
 <li>当 $m=1$ 时，树退化为链，最多有 $h$ 个结点。</li>
 </ul>
 <p><strong>易错点</strong></p>

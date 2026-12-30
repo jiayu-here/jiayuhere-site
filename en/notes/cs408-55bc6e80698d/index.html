@@ -264,12 +264,12 @@ bool InitList(LinkList &amp;L) {
 </code></pre>
 <p><strong>解释</strong></p>
 <ul>
-<li>不带头结点时：
-$$
-L=NULL
-$$
-表示空表。</li>
+<li>不带头结点时：</li>
 </ul>
+<div class="math-display">$$
+L=NULL
+$$</div>
+<p>表示空表。</p>
 <h2 id="section-11">5.3 带头结点的单链表</h2>
 <h3 id="section-12">5.3.1 头指针和头结点</h3>
 <h4 id="section-13"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%A4%B4%E6%8C%87%E9%92%88">#头指针</a></h4>
@@ -453,11 +453,11 @@ p-&gt;next = s;
 </code></pre>
 <p><strong>时间复杂度</strong></p>
 <ul>
-<li>已知结点 $p$，只需修改指针：
-$$
-O(1)
-$$</li>
+<li>已知结点 $p$，只需修改指针：</li>
 </ul>
+<div class="math-display">$$
+O(1)
+$$</div>
 <h3 id="section-21">5.4.4 前插操作</h3>
 <h4 id="section-22"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%89%8D%E6%8F%92%E6%93%8D%E4%BD%9C">#前插操作</a></h4>
 <blockquote>
@@ -467,11 +467,11 @@ $$</li>
 <p><strong>普通思路</strong></p>
 <ul>
 <li>单链表无法直接找到 $p$ 的前驱。</li>
-<li>若从头开始找 $p$ 的前驱，时间复杂度为：
-$$
-O(n)
-$$</li>
+<li>若从头开始找 $p$ 的前驱，时间复杂度为：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <p><strong>巧妙写法：后插 + 交换数据</strong></p>
 <ul>
 <li>在 $p$ 后面插入新结点 $s$；</li>
@@ -499,11 +499,11 @@ $$</li>
 </code></pre>
 <p><strong>时间复杂度</strong></p>
 <ul>
-<li>已知结点 $p$，用“后插 + 交换数据”实现前插：
-$$
-O(1)
-$$</li>
+<li>已知结点 $p$，用“后插 + 交换数据”实现前插：</li>
 </ul>
+<div class="math-display">$$
+O(1)
+$$</div>
 <p><strong>注意</strong></p>
 <ul>
 <li>这种方法改变的是结点中的数据内容，而不是实际把新结点放到 $p$ 的物理前面。</li>
@@ -560,11 +560,11 @@ $$</li>
 <ul>
 <li>单链表删除结点 $p$，需要找到 $p$ 的前驱。</li>
 <li>如果 $p$ 是最后一个结点，只能从表头开始查找前驱。</li>
-<li>时间复杂度：
-$$
-O(n)
-$$</li>
+<li>时间复杂度：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <p><strong>特殊技巧：删除 p 的后继并交换数据</strong></p>
 <ul>
 <li>如果 $p$ 不是最后一个结点，可以将后继结点的数据复制到 $p$ 中，再删除后继结点。</li>
@@ -584,15 +584,17 @@ $$</li>
 </code></pre>
 <p><strong>时间复杂度</strong></p>
 <ul>
-<li>若 $p$ 不是最后一个结点：
-$$
-O(1)
-$$</li>
-<li>若 $p$ 是最后一个结点，必须找前驱：
-$$
-O(n)
-$$</li>
+<li>若 $p$ 不是最后一个结点：</li>
 </ul>
+<div class="math-display">$$
+O(1)
+$$</div>
+<ul>
+<li>若 $p$ 是最后一个结点，必须找前驱：</li>
+</ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <p><strong>注意</strong></p>
 <ul>
 <li>这个技巧不能直接删除最后一个结点，因为最后一个结点没有后继。</li>
@@ -627,10 +629,10 @@ $$</li>
 <li>当 $i=1$ 时，返回第一个数据结点。</li>
 <li>单链表不能随机访问，只能从头开始顺序查找。</li>
 </ul>
-<p><strong>时间复杂度</strong>
-$$
+<p><strong>时间复杂度</strong></p>
+<div class="math-display">$$
 O(n)
-$$</p>
+$$</div>
 <h3 id="section-30">5.6.2 按值查找</h3>
 <h4 id="section-31"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23LocateElem">#LocateElem</a></h4>
 <blockquote>
@@ -654,10 +656,10 @@ $$</p>
 <li>找到则返回该结点指针。</li>
 <li>找不到则返回 <code>NULL</code>。</li>
 </ul>
-<p><strong>时间复杂度</strong>
-$$
+<p><strong>时间复杂度</strong></p>
+<div class="math-display">$$
 O(n)
-$$</p>
+$$</div>
 <h3 id="section-32">5.6.3 求表长</h3>
 <h4 id="section-33"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23Length">#Length</a></h4>
 <blockquote>
@@ -683,10 +685,10 @@ $$</p>
 <li>每经过一个数据结点，<code>len++</code>。</li>
 <li>当 <code>p-&gt;next==NULL</code> 时，说明已经到达尾结点。</li>
 </ul>
-<p><strong>时间复杂度</strong>
-$$
+<p><strong>时间复杂度</strong></p>
+<div class="math-display">$$
 O(n)
-$$</p>
+$$</div>
 <h2 id="section-34">5.7 单链表的建立</h2>
 <h3 id="section-35">5.7.1 尾插法</h3>
 <h4 id="section-36"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%B0%BE%E6%8F%92%E6%B3%95">#尾插法</a></h4>
@@ -729,11 +731,11 @@ $$</p>
 <p><strong>特点</strong></p>
 <ul>
 <li>建立出来的链表顺序与输入顺序一致。</li>
-<li>时间复杂度：
-$$
-O(n)
-$$</li>
+<li>时间复杂度：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <h3 id="section-37">5.7.2 头插法</h3>
 <h4 id="section-38"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%A4%B4%E6%8F%92%E6%B3%95">#头插法</a></h4>
 <blockquote>
@@ -768,10 +770,10 @@ $$</li>
 <li>后输入的结点在前面。</li>
 <li>因此头插法可以用于链表逆置。</li>
 </ul>
-<p><strong>时间复杂度</strong>
-$$
+<p><strong>时间复杂度</strong></p>
+<div class="math-display">$$
 O(n)
-$$</p>
+$$</div>
 <p><strong>注意</strong></p>
 <ul>
 <li>PDF 中强调：头插法得到的是链表的逆置。</li>
@@ -1023,11 +1025,11 @@ bool InitList(LinkList &amp;L) {
 <p><strong>解释</strong></p>
 <ul>
 <li>空的循环双链表中，头结点的前驱和后继都指向自己。</li>
-<li>即：
-$$
-L-&gt;prior=L,\quad L-&gt;next=L
-$$</li>
+<li>即：</li>
 </ul>
+<div class="math-display">$$
+L-&gt;prior=L,\quad L-&gt;next=L
+$$</div>
 <p><a class="note-image-link" href="/assets/408/images/9b377c5862aa.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L05-普通与循环双链表.png"><img class="note-image" src="/assets/408/images/9b377c5862aa.png" alt="DS-L05-普通与循环双链表.png" width="1390" height="550" loading="lazy" decoding="async"></a></p>
 <p><strong>图示解读</strong></p>
 <ul>
@@ -1125,11 +1127,13 @@ typedef struct Node SLinkList[MaxSize];
 <p><strong>注意</strong></p>
 <ul>
 <li>静态链表要同时约定“链尾”和“空闲单元”的游标标记，具体取值由实现决定，不能把普通数组下标当作标记值。</li>
-<li>例如可约定 <code>-1</code> 表示链尾、<code>-2</code> 表示空闲单元：
-$$
+<li>例如可约定 <code>-1</code> 表示链尾、<code>-2</code> 表示空闲单元：</li>
+</ul>
+<div class="math-display">$$
 \text{next}=-1\Rightarrow\text{链尾},\qquad
 \text{next}=-2\Rightarrow\text{空闲}
-$$</li>
+$$</div>
+<ul>
 <li>插入时从空闲单元中取一个结点并修改游标；删除后把该数组位置重新标为空闲。若实现维护备用链表，也可以用另一套游标规则。</li>
 </ul>
 <p><a class="note-image-link" href="/assets/408/images/ed494d75a168.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L05-静态链表游标结构.png"><img class="note-image" src="/assets/408/images/ed494d75a168.png" alt="DS-L05-静态链表游标结构.png" width="1230" height="590" loading="lazy" decoding="async"></a></p>
@@ -1149,14 +1153,18 @@ $$</li>
 <ul>
 <li>单链表结点由数据域和指针域组成。</li>
 <li>带头结点可以统一表头和非表头位置的插入删除。</li>
-<li>单链表按位查找、按值查找、求表长的时间复杂度都是：
-$$
+<li>单链表按位查找、按值查找、求表长的时间复杂度都是：</li>
+</ul>
+<div class="math-display">$$
 O(n)
-$$</li>
-<li>已知结点 $p$ 后插，时间复杂度是：
-$$
+$$</div>
+<ul>
+<li>已知结点 $p$ 后插，时间复杂度是：</li>
+</ul>
+<div class="math-display">$$
 O(1)
-$$</li>
+$$</div>
+<ul>
 <li>双链表比单链表多一个 <code>prior</code> 指针，可以向前查找。</li>
 <li>循环链表的尾结点不指向 <code>NULL</code>，而是指回头结点。</li>
 <li>静态链表用数组下标模拟指针。</li>

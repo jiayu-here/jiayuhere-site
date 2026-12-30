@@ -243,36 +243,36 @@
 <h2 id="section-4">5.3 单总线微操作例子</h2>
 <h3 id="section-5">5.3.1 寄存器到寄存器</h3>
 <p>把 PC 内容送 MAR：</p>
-<p>$$PC\xrightarrow{Bus}MAR$$</p>
+<div class="math-display">$$PC\xrightarrow{Bus}MAR$$</div>
 <ul>
 <li><code>PCout</code> 有效：$(PC)\to Bus$；<code>MARin</code> 有效：$Bus\to MAR$。</li>
 <li>简写为 $(PC)\to Bus\to MAR$；箭头不表示 CU 自身在搬运数据，而表示 CU 已发出相应使能控制。</li>
 </ul>
 <h3 id="section-6">5.3.2 取指</h3>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-(PC)&amp;\to Bus\to MAR\
-1&amp;\to R\
-M(MAR)&amp;\to MDR\
+(PC)&amp;\to Bus\to MAR\\
+1&amp;\to R\\
+M(MAR)&amp;\to MDR\\
 (MDR)&amp;\to Bus\to IR
 \end{aligned}
-$$</p>
+$$</div>
 <ul>
 <li>第一步需 <code>PCout</code>、<code>MARin</code>；第二步 CU 经控制总线发主存读；主存数据到 MDR 时 <code>MDRin</code> 有效；最后 <code>MDRout</code>、<code>IRin</code> 有效。</li>
 <li>若还需更新 PC，单总线通路须安排额外时序或借助专门增量通路，不能假设所有传送自动并行。</li>
 </ul>
 <h3 id="section-7">5.3.3 加法指令执行</h3>
 <p>以累加器 ACC 与主存操作数相加为例：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-Ad(IR)&amp;\to Bus\to MAR\
-1&amp;\to R\
-M(MAR)&amp;\to MDR\
-(MDR)&amp;\to Bus\to Y\
-(ACC)+(Y)&amp;\to Z\
+Ad(IR)&amp;\to Bus\to MAR\\
+1&amp;\to R\\
+M(MAR)&amp;\to MDR\\
+(MDR)&amp;\to Bus\to Y\\
+(ACC)+(Y)&amp;\to Z\\
 (Z)&amp;\to Bus\to ACC
 \end{aligned}
-$$</p>
+$$</div>
 <ul>
 <li>Y 暂存从主存读来的操作数，避免单总线下一时刻覆盖；ALU 对 ACC、Y 运算，Z 保存中间结果，最后才回写 ACC。</li>
 <li><code>Ad(IR)</code> 是 IR 的地址字段，不能错误写成 MDR 内容；从 IR 地址码到 MAR 通常由 IR 输出相关控制支持。</li>

@@ -208,13 +208,13 @@
 发送 HTTP 请求并收到页面：1 RTT
 </code></pre>
 <p>因此：</p>
-<p>$$
+<div class="math-display">$$
 T_{HTTP}=2RTT
-$$</p>
+$$</div>
 <p>这一部分与 DNS 解析时间相加：</p>
-<p>$$
+<div class="math-display">$$
 T_{总}=T_{DNS}+2RTT
-$$</p>
+$$</div>
 <h2 id="section-13">3.6 2020 年真题：最短 20 ms、最长 50 ms</h2>
 <h3 id="section-14">3.6.1 条件</h3>
 <ul>
@@ -231,9 +231,9 @@ $$</p>
 TCP 建连：1 RTT
 HTTP 请求-响应：1 RTT
 </code></pre>
-<p>$$
+<div class="math-display">$$
 T_{min}=2RTT=20\ \mathrm{ms}
-$$</p>
+$$</div>
 <h3 id="section-16">3.6.3 最长时间</h3>
 <p>主机和本地 DNS 均无缓存。本地 DNS 迭代访问：</p>
 <pre><code class="language-text">根 DNS：1 RTT
@@ -241,9 +241,9 @@ $$</p>
 abc.com 权限 DNS：1 RTT
 </code></pre>
 <p>DNS 共 3 RTT，再加 Web 访问 2 RTT：</p>
-<p>$$
+<div class="math-display">$$
 T_{max}=(3+2)RTT=5RTT=50\ \mathrm{ms}
-$$</p>
+$$</div>
 <p><strong>答案：D，20 ms、50 ms。</strong></p>
 <h2 id="section-17">3.7 模拟题：<code>SuccessOnShore408.com</code></h2>
 <h3 id="section-18">3.7.1 条件</h3>
@@ -267,31 +267,31 @@ $$</p>
     L --&gt;|最终结果| D
 </pre>
 <p>最少情况：本地 DNS 已缓存最终映射，且题目忽略主机到本地 DNS 时延：</p>
-<p>$$
+<div class="math-display">$$
 T_{DNS,min}=0
-$$</p>
+$$</div>
 <p>最多情况：根、<code>.com</code>、权限服务器各一次迭代查询：</p>
-<p>$$
+<div class="math-display">$$
 T_{DNS,max}=3RTT
-$$</p>
+$$</div>
 <h3 id="section-20">3.7.3 加上 HTTP</h3>
 <p>得到 Web 服务器 IP 后，还需 2 RTT：</p>
 <pre><code class="language-text">1 RTT：TCP 三次握手建立连接
 1 RTT：请求并接收 index.html
 </code></pre>
 <p>所以：</p>
-<p>$$
+<div class="math-display">$$
 T_{min}=0+2RTT=2RTT
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 T_{max}=3RTT+2RTT=5RTT
-$$</p>
+$$</div>
 <p><strong>答案：最短 2 RTT，最长 5 RTT。</strong></p>
 <h2 id="section-21">3.8 通用计算模板</h2>
 <p>对于不含引用对象的小页面：</p>
-<p>$$
+<div class="math-display">$$
 T=T_{本地DNS}+kRTT_{DNS}+1RTT_{TCP}+1RTT_{HTTP}
-$$</p>
+$$</div>
 <p>其中：</p>
 <ul>
 <li>$T_{本地DNS}$ 是否计算由题目决定，很多题明确忽略。</li>

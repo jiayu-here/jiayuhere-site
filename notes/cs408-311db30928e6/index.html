@@ -140,9 +140,9 @@
 <li>一个对象可由若干属性描述，属性也称特征，属性的取值称属性值。</li>
 <li>若一个对象具有 $d$ 个属性，可把每个属性看作坐标轴，该对象写成特征向量</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 \boldsymbol{x}=(x_1,x_2,\ldots,x_d)^\mathrm{T}.
-$$</p>
+$$</div>
 <ul>
 <li>所有可能特征向量构成属性空间、样本空间或输入空间 $\mathcal X$；所有可能输出构成标记空间或输出空间 $\mathcal Y$。</li>
 <li>在带标记数据中，一个训练样本常写为 $(\boldsymbol{x}_i,y_i)$，其中 $\boldsymbol{x}_i$ 是输入，$y_i$ 是标记。</li>
@@ -152,9 +152,9 @@ $$</p>
 <ul>
 <li>模型描述从输入到输出的规律。例如</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 y=f(\boldsymbol{x}),
-$$</p>
+$$</div>
 <p>其中 $f$ 是从数据中学习到的映射。</p>
 <ul>
 <li>对同一问题可以提出许多候选映射，每一个候选映射都是一个假设；所有候选假设组成假设空间。</li>
@@ -209,9 +209,9 @@ $$</p>
 <ul>
 <li>监督学习要从一组候选模型中选出较好的模型。这组从 $\mathcal X$ 到 $\mathcal Y$ 的候选映射集合称为假设空间：</li>
 </ul>
-<p>$$
-\mathcal F={f\mid f:\mathcal X\rightarrow\mathcal Y}.
-$$</p>
+<div class="math-display">$$
+\mathcal F=\{f\mid f:\mathcal X\rightarrow\mathcal Y\}.
+$$</div>
 <ul>
 <li>确定假设空间，就是确定学习可以搜索的范围。空间太小可能无法表达真实规律，空间过大又更容易过拟合。</li>
 </ul>
@@ -220,14 +220,14 @@ $$</p>
 <ol>
 <li>学习系统读取训练集</li>
 </ol>
-<p>$$
-D={(\boldsymbol{x}_1,y_1),(\boldsymbol{x}_2,y_2),\ldots,(\boldsymbol{x}_N,y_N)},
-$$</p>
+<div class="math-display">$$
+D=\{(\boldsymbol{x}_1,y_1),(\boldsymbol{x}_2,y_2),\ldots,(\boldsymbol{x}_N,y_N)\},
+$$</div>
 <p>并从假设空间中选择模型 $\hat f$。
 2. 预测系统接收未见输入 $\boldsymbol{x}_{N+1}$，输出</p>
-<p>$$
+<div class="math-display">$$
 \hat y_{N+1}=\hat f(\boldsymbol{x}_{N+1}).
-$$</p>
+$$</div>
 <ul>
 <li>对训练样本 $\boldsymbol{x}_i$，模型输出 $\hat f(\boldsymbol{x}_i)$ 应尽量接近真实标记 $y_i$。</li>
 <li>只在训练集上表现好还不够；学习系统最终追求的是对未知样本也有良好的预测能力。</li>
@@ -254,9 +254,9 @@ $$</p>
 <li>在时刻 $t$，智能体观察状态 $s_t$，选择动作 $a_t$；环境返回奖励 $r_t$ 并转移到状态 $s_{t+1}$。</li>
 <li>学习目标不是让某一次即时奖励最大，而是使长期累积奖励最大，例如折扣回报</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 G_t=\sum_{k=0}^{\infty}\gamma^k r_{t+k+1},\qquad 0\leq\gamma&lt;1.
-$$</p>
+$$</div>
 <ul>
 <li>强化学习通过不断试错改进策略，因此必须处理探索未知动作和利用已有经验之间的平衡。</li>
 </ul>
@@ -295,38 +295,38 @@ $$</p>
 </ul>
 <h2 id="section-19">1.8 统计学习方法三要素</h2>
 <p>统计学习方法可概括为</p>
-<p>$$
+<div class="math-display">$$
 \text{方法}=\text{模型}+\text{策略}+\text{算法}.
-$$</p>
+$$</div>
 <h3 id="section-20">1.8.1 模型</h3>
 <ul>
 <li>模型回答“学习什么”。在监督学习中，模型可以是决策函数，也可以是条件概率分布。</li>
 <li>假设空间 $\mathcal F$ 包含所有候选决策函数或条件概率分布。例如线性决策函数的假设空间可写为</li>
 </ul>
-<p>$$
-\mathcal F={f(\boldsymbol{x})=\boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b}.
-$$</p>
+<div class="math-display">$$
+\mathcal F=\{f(\boldsymbol{x})=\boldsymbol{w}^{\mathrm T}\boldsymbol{x}+b\}.
+$$</div>
 <h3 id="section-21">1.8.2 策略</h3>
 <ul>
 <li>策略回答“怎样判断模型好坏”。损失函数衡量一次预测的好坏，风险函数衡量平均意义上的预测好坏。</li>
 <li>常见损失函数包括：</li>
 </ul>
 <p>0-1 损失：</p>
-<p>$$
+<div class="math-display">$$
 L(Y,f(X))=
 \begin{cases}
-1,&amp;Y\neq f(X),\
+1,&amp;Y\neq f(X),\\
 0,&amp;Y=f(X).
 \end{cases}
-$$</p>
+$$</div>
 <p>平方损失：</p>
-<p>$$
+<div class="math-display">$$
 L(Y,f(X))=(Y-f(X))^2.
-$$</p>
+$$</div>
 <p>对数损失：</p>
-<p>$$
+<div class="math-display">$$
 L(Y,P(Y\mid X))=-\log P(Y\mid X).
-$$</p>
+$$</div>
 <h3 id="section-22">1.8.3 算法</h3>
 <ul>
 <li>算法回答“如何计算出最优模型”。确定模型和学习策略后，训练通常归结为最优化问题。</li>

@@ -214,13 +214,13 @@ struct SqList {
 <h2 id="section-7">1.4 代码题 4：交换两个连续子序列</h2>
 <h3 id="section-8">题目</h3>
 <p>将</p>
-<p>$$
+<div class="math-display">$$
 (a_1,a_2,\ldots,a_m,b_1,b_2,\ldots,b_n)
-$$</p>
+$$</div>
 <p>原地变为</p>
-<p>$$
+<div class="math-display">$$
 (b_1,b_2,\ldots,b_n,a_1,a_2,\ldots,a_m)
-$$</p>
+$$</div>
 <pre><code class="language-cpp">void ReverseRange(SqList &amp;L, int left, int right) { // 闭区间
     while (left &lt; right) {
         ElemType temp = L.data[left];
@@ -333,9 +333,9 @@ bool ExchangeBlocks(SqList &amp;L, int m, int n) {
 <hr>
 <h2 id="section-15">1.9 代码题 9：两个递增序列合并后的中位数</h2>
 <p>本题必须先确认“中位数”的口径。以下按总长度 $N=m+n$ 的<strong>下中位数</strong>处理，其 0 下标为：</p>
-<p>$$
+<div class="math-display">$$
 target=\left\lfloor\frac{N-1}{2}\right\rfloor
-$$</p>
+$$</div>
 <h3 id="section-16">方法一：完整合并</h3>
 <pre><code class="language-cpp">bool LowerMedianByMerge(const SqList &amp;A, const SqList &amp;B,
                         ElemType &amp;median) {

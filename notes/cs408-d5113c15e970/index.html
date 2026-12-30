@@ -194,9 +194,9 @@
 <h2 id="section-5">3.2 命中率与平均访问时间</h2>
 <h3 id="section-6"><strong>定义</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E5%91%BD%E4%B8%AD%E7%8E%87">#命中率</a></h3>
 <p>设 $N_c$ 为 Cache 命中次数，$N_m$ 为未命中次数：</p>
-<p>$$H=\frac{N_c}{N_c+N_m},\qquad \text{缺失率}=1-H$$</p>
+<div class="math-display">$$H=\frac{N_c}{N_c+N_m},\qquad \text{缺失率}=1-H$$</div>
 <p>若 $T_C$ 为命中时间、$T_M$ 为未命中时的总访问时间，则：</p>
-<p>$$T_{avg}=H\times T_C+(1-H)\times T_M$$</p>
+<div class="math-display">$$T_{avg}=H\times T_C+(1-H)\times T_M$$</div>
 <ul>
 <li>若 Cache 未命中需“先查 Cache 再查主存”，则 $T_M$ 应包含已经花掉的 Cache 查找时间，不能只写主存时间。</li>
 <li>例：若主存速度是 Cache 的 1/5（即 $T_M$ 的主存部分为 $5T_C$），命中率 $0.95$，且未命中再访问主存，则 $T_{avg}=0.95T_C+0.05(T_C+5T_C)=1.25T_C$；相对只用主存的 $5T_C$，平均访问时间约缩为四分之一。</li>
@@ -204,7 +204,7 @@
 <h2 id="section-7">3.3 三种地址映射</h2>
 <h3 id="section-8">3.3.1 直接映射</h3>
 <p>主存每个块只能进入唯一 Cache 行：</p>
-<p>$$\text{Cache 行号}=\text{主存块号}\bmod\text{Cache 总行数}$$</p>
+<div class="math-display">$$\text{Cache 行号}=\text{主存块号}\bmod\text{Cache 总行数}$$</div>
 <ul>
 <li>若主存块号低 $c$ 位为行号，主存块号其余高 $t$ 位为 tag，则 $t=\text{主存块号位数}-c$。</li>
 <li>访问时用中间行号找到唯一行，比较行内 tag 与地址高位 tag，并检查有效位；相同且有效则命中，再用低位块内偏移取数据。否则取整块主存数据覆盖该行，<strong>不需要替换算法</strong>。</li>
@@ -242,22 +242,22 @@
 <p>全相联在 Cache 满时需全局替换；主存–外存层因缺失 I/O 代价极高，常采用全相联思想以减少频繁外存调入。</p>
 <h3 id="section-10">3.3.3 $N$ 路组相联映射</h3>
 <p>把 Cache 分为若干组，每组 $N$ 行。主存块先按直接映射确定唯一组，再可放入该组任意一路：</p>
-<p>$$\text{组号}=\text{主存块号}\bmod\text{组数}$$</p>
+<div class="math-display">$$\text{组号}=\text{主存块号}\bmod\text{组数}$$</div>
 <ul>
 <li>地址划分为 <code>tag + 组号 + 块内偏移</code>；同组内的 $N$ 个 tag 并行比较，命中后由块内偏移读数据。</li>
 <li>一组满了才在<strong>组内</strong>替换。它在直接映射的快/省与全相联的高命中之间折中，是现代 Cache 常见组织。</li>
 </ul>
 <h3 id="section-11">题型：<a class="note-concept-tag" href="/notes/?tag=%23%E5%9C%B0%E5%9D%80%E4%BD%8D%E6%95%B0%E4%B8%8E%E6%98%A0%E5%B0%84%E8%AE%A1%E7%AE%97">#地址位数与映射计算</a></h3>
 <p>给定主存地址位数 $A$、块大小 $B=2^b$ 字节、Cache 数据区容量 $C$、关联度 $N$：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-\text{块内偏移位}&amp;=b\
-\text{Cache 总行数}&amp;=C/B\
-\text{组数}&amp;=(C/B)/N\
-\text{组号位}&amp;=\log_2(\text{组数})\
+\text{块内偏移位}&amp;=b\\
+\text{Cache 总行数}&amp;=C/B\\
+\text{组数}&amp;=(C/B)/N\\
+\text{组号位}&amp;=\log_2(\text{组数})\\
 \text{tag 位}&amp;=A-b-\text{组号位}
 \end{aligned}
-$$</p>
+$$</div>
 <p>例：32 位按字节编址、块 64 B、数据区 32 KB、8 路组相联：偏移为 6 位；总行数 $32KB/64B=512$，组数 $512/8=64$，组号 6 位，tag 为 $32-6-6=20$ 位。</p>
 <ul>
 <li>求某字节地址的主存块号，先除以块大小；直接映射行号为“块号模总行数”；组相联组号为“块号模组数”，具体可落在该组的任一路。</li>
@@ -274,12 +274,12 @@ Cache 地址：20 位 tag | 3 位组号 | 5 位块内偏移
 <ul>
 <li>主存物理地址为 $16+12=28$ 位，按字节编址时可表示 $2^{28}$ B，即 256 MiB。TLB 对虚页号采用全相联匹配；TLB 通常用 SRAM 等高速电路实现，而页表驻留在主存中的部分通常使用 DRAM，不应把两者的存储介质混同。</li>
 <li>Cache 的块长是 $2^5=32$ B，组号 3 位表示 $2^3=8$ 组；2 路意味着每组 2 行，共 $8\times2=16$ 行，数据区容量 $16\times32=512$ B。图中虚页号 <code>0x00324</code> 的有效 TLB 项给出实页号 <code>0xF800</code>；若页内偏移为 0，则物理地址 <code>0xF800000</code> 对应 <code>tag=0xF8000</code>、组 0、偏移 0，可与图中组 0 的有效 Cache 行匹配。</li>
-<li>若题目只计每行 1 位有效位、20 位 tag、1 位脏位，且 2 路 LRU 用<strong>每组 1 位</strong>记录最近使用路，则 Cache 总容量为 $16\times(256+20+1+1)+8=4456,bit=557,B$。原 PDF 的 $(1+20+1+1+2^5\times8)\times2=558,bit$ 只乘了每组 2 行，漏掉 8 组；它还把 LRU 位按每行 1 位计。若刻意沿用原图的“每行 1 个替换位”简化口径，修正组数后为 $16\times279=4464,bit$，而不是全 Cache 仅 558 bit。实际硬件总量还取决于额外控制位的约定。</li>
+<li>若题目只计每行 1 位有效位、20 位 tag、1 位脏位，且 2 路 LRU 用<strong>每组 1 位</strong>记录最近使用路，则 Cache 总容量为 $16\times(256+20+1+1)+8=4456\,bit=557\,B$。原 PDF 的 $(1+20+1+1+2^5\times8)\times2=558\,bit$ 只乘了每组 2 行，漏掉 8 组；它还把 LRU 位按每行 1 位计。若刻意沿用原图的“每行 1 个替换位”简化口径，修正组数后为 $16\times279=4464\,bit$，而不是全 Cache 仅 558 bit。实际硬件总量还取决于额外控制位的约定。</li>
 </ul>
 <h4 id="section-13">源 PDF 数值例题复算</h4>
 <ol>
-<li>32 位按字节编址、32 KB 数据 Cache、块长 64 B、8 路组相联：块内偏移 6 位；共 $32,KB/(64,B\times8)=64$ 组，组号 6 位，tag 为 20 位。数组 <code>int s[1024]</code> 从 <code>0x008000C0</code> 开始，占 $4,B\times1024/64,B=64$ 个主存块，起始地址分解为 <code>tag=0x00800</code>、<code>组号=3</code>、<code>块内偏移=0</code>。顺序执行一次 <code>s[k]=2*s[k]</code> 时，每块含 16 个元素；忽略写策略额外访问，首次读入每块各缺失一次，因此共有 64 次强制缺失，其余块内访问命中。</li>
-<li>主存地址空间 256 MB、直接映射 Cache 有 8 行、每行数据 64 B，且每行只有 1 个有效位：地址 28 位、偏移 6 位、行号 3 位、tag 19 位；每行总位数为 $512+1+19=532$，Cache 含数据和标记项的总容量为 $8\times532=4256,bit$。tag 计算应减去<strong>行号位</strong>，不能把有效位误当地址字段。</li>
+<li>32 位按字节编址、32 KB 数据 Cache、块长 64 B、8 路组相联：块内偏移 6 位；共 $32\,KB/(64\,B\times8)=64$ 组，组号 6 位，tag 为 20 位。数组 <code>int s[1024]</code> 从 <code>0x008000C0</code> 开始，占 $4\,B\times1024/64\,B=64$ 个主存块，起始地址分解为 <code>tag=0x00800</code>、<code>组号=3</code>、<code>块内偏移=0</code>。顺序执行一次 <code>s[k]=2*s[k]</code> 时，每块含 16 个元素；忽略写策略额外访问，首次读入每块各缺失一次，因此共有 64 次强制缺失，其余块内访问命中。</li>
+<li>主存地址空间 256 MB、直接映射 Cache 有 8 行、每行数据 64 B，且每行只有 1 个有效位：地址 28 位、偏移 6 位、行号 3 位、tag 19 位；每行总位数为 $512+1+19=532$，Cache 含数据和标记项的总容量为 $8\times532=4256\,bit$。tag 计算应减去<strong>行号位</strong>，不能把有效位误当地址字段。</li>
 <li>对十进制地址 3200，主存块号为 $3200/64=50$。直接映射到 $50\bmod8=2$ 号行；若改为 2 路组相联，共 4 组，映射到 $50\bmod4=2$ 号组，可放入该组两路中的任一路。</li>
 <li>在上题直接映射结构中，地址 <code>0x0123456</code> 的 28 位写作 <code>0000 0001 0010 0011 0100 0101 0110</code>，拆成 <code>19 位 tag | 3 位行号 | 6 位偏移</code>：行号为 <code>001</code>，偏移为 <code>010110</code>。访问时先查 1 号行的有效位与 tag，命中后再按偏移取字节。</li>
 </ol>

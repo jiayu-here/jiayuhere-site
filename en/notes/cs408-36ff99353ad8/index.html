@@ -137,10 +137,10 @@
 一维数组中的各个元素大小相同，并且在物理存储空间中连续存放。</p>
 </blockquote>
 <p><strong>地址计算</strong>
-设数组首地址为 <code>LOC</code>，元素类型为 <code>ElemType</code>，则数组元素 <code>a[i]</code> 的存放地址为：
-$$
+设数组首地址为 <code>LOC</code>，元素类型为 <code>ElemType</code>，则数组元素 <code>a[i]</code> 的存放地址为：</p>
+<div class="math-display">$$
 LOC+i\times sizeof(ElemType)
-$$</p>
+$$</div>
 <p><strong>注意</strong></p>
 <ul>
 <li>除非题目特别说明，否则数组下标默认从 $0$ 开始。</li>
@@ -152,11 +152,11 @@ $$</p>
 <p><strong>含义</strong></p>
 <ul>
 <li>数组共有 $10$ 个元素。</li>
-<li>合法下标范围为：
-$$
-0\le i\le 9
-$$</li>
+<li>合法下标范围为：</li>
 </ul>
+<div class="math-display">$$
+0\le i\le 9
+$$</div>
 <h3 id="section-4">12.1.2 二维数组</h3>
 <h4 id="section-5"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E4%BA%8C%E7%BB%B4%E6%95%B0%E7%BB%84">#二维数组</a></h4>
 <blockquote>
@@ -178,19 +178,21 @@ $$</li>
 <li>先存完第 $0$ 行，再存第 $1$ 行。</li>
 <li>同一行内从左到右存储。</li>
 </ul>
-<p><code>b[i][j]</code> 的地址为：
-$$
+<p><code>b[i][j]</code> 的地址为：</p>
+<div class="math-display">$$
 LOC+(i\times N+j)\times sizeof(ElemType)
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>第 $i$ 行前面共有 $i$ 行。</li>
 <li>每行有 $N$ 个元素。</li>
-<li>因此前面已有：
-$$
+<li>因此前面已有：</li>
+</ul>
+<div class="math-display">$$
 i\times N
-$$
-个元素。</li>
+$$</div>
+<p>个元素。</p>
+<ul>
 <li>当前元素在第 $i$ 行内偏移 $j$ 个位置。</li>
 </ul>
 <h4 id="section-7">列优先存储</h4>
@@ -199,19 +201,21 @@ $$
 <li>先存完第 $0$ 列，再存第 $1$ 列。</li>
 <li>同一列内从上到下存储。</li>
 </ul>
-<p><code>b[i][j]</code> 的地址为：
-$$
+<p><code>b[i][j]</code> 的地址为：</p>
+<div class="math-display">$$
 LOC+(j\times M+i)\times sizeof(ElemType)
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>第 $j$ 列前面共有 $j$ 列。</li>
 <li>每列有 $M$ 个元素。</li>
-<li>因此前面已有：
-$$
+<li>因此前面已有：</li>
+</ul>
+<div class="math-display">$$
 j\times M
-$$
-个元素。</li>
+$$</div>
+<p>个元素。</p>
+<ul>
 <li>当前元素在第 $j$ 列内偏移 $i$ 个位置。</li>
 </ul>
 <p><strong>C 语言定义</strong></p>
@@ -237,37 +241,37 @@ $$
 </ul>
 <h3 id="section-8">12.1.3 教材补充：任意维数组的地址公式</h3>
 <p>设 $d$ 维数组为：</p>
-<p>$$
+<div class="math-display">$$
 A[l_1..u_1][l_2..u_2]\cdots[l_d..u_d]
-$$</p>
+$$</div>
 <p>第 $k$ 维长度为：</p>
-<p>$$
+<div class="math-display">$$
 n_k=u_k-l_k+1
-$$</p>
+$$</div>
 <p>每个元素占 $w$ 个地址单位，$LOC(A[l_1][l_2]\cdots[l_d])$ 为第一个元素的首地址。</p>
 <h4 id="section-9">行优先：最后一维变化最快</h4>
-<p>$$
+<div class="math-display">$$
 LOC(A[i_1][i_2]\cdots[i_d])
 =LOC(A[l_1][l_2]\cdots[l_d])
 +w\sum_{k=1}^{d}
 \left[(i_k-l_k)\prod_{t=k+1}^{d}n_t\right]
-$$</p>
+$$</div>
 <p>空乘积按 $1$ 计算。三维数组的元素偏移可写成：</p>
-<p>$$
+<div class="math-display">$$
 ((i_1-l_1)n_2+(i_2-l_2))n_3+(i_3-l_3)
-$$</p>
+$$</div>
 <p>例如 <code>A[3][4][5]</code> 从 $0$ 开始，<code>A[1][2][3]</code> 前面有：</p>
-<p>$$
+<div class="math-display">$$
 (1\times4+2)\times5+3=33
-$$</p>
+$$</div>
 <p>个元素，所以其地址为 $LOC+33w$。</p>
 <h4 id="section-10">列优先：第一维变化最快</h4>
-<p>$$
+<div class="math-display">$$
 LOC(A[i_1][i_2]\cdots[i_d])
 =LOC(A[l_1][l_2]\cdots[l_d])
 +w\sum_{k=1}^{d}
 \left[(i_k-l_k)\prod_{t=1}^{k-1}n_t\right]
-$$</p>
+$$</div>
 <h4 id="section-11">地址题统一检查</h4>
 <ol>
 <li>先写每一维的合法下界、上界与长度，不能默认都从 $0$ 开始。</li>
@@ -281,12 +285,12 @@ $$</p>
 <p><strong>普通矩阵存储</strong></p>
 <ul>
 <li>普通矩阵可以直接使用二维数组存储。</li>
-<li>若矩阵为 $m\times n$，普通存储需要：
-$$
-m\times n
-$$
-个存储单元。</li>
+<li>若矩阵为 $m\times n$，普通存储需要：</li>
 </ul>
+<div class="math-display">$$
+m\times n
+$$</div>
+<p>个存储单元。</p>
 <p><strong>注意</strong></p>
 <ul>
 <li>做矩阵压缩存储题时，必须先确认下标从 $0$ 开始还是从 $1$ 开始。</li>
@@ -303,19 +307,19 @@ $$
 <p>描述：
 若 $n$ 阶方阵中任意元素都满足 $a_{i,j}=a_{j,i}$，则该矩阵称为对称矩阵。</p>
 </blockquote>
-<p><strong>数学定义</strong>
-$$
+<p><strong>数学定义</strong></p>
+<div class="math-display">$$
 a_{i,j}=a_{j,i}\quad (1\le i,j\le n)
-$$</p>
+$$</div>
 <p><strong>普通存储</strong></p>
 <ul>
 <li>使用 $n\times n$ 的二维数组。</li>
-<li>需要：
-$$
-n^2
-$$
-个存储单元。</li>
+<li>需要：</li>
 </ul>
+<div class="math-display">$$
+n^2
+$$</div>
+<p>个存储单元。</p>
 <p><strong>压缩存储策略</strong></p>
 <ul>
 <li>只存储主对角线加下三角区。</li>
@@ -330,48 +334,48 @@ $$
 <li>访问未存储一侧的 $a_{i,j}$ 时，交换行列下标，读取已存储的 $a_{j,i}$。</li>
 </ul>
 <h3 id="section-16">12.3.1 存储单元数量</h3>
-<p>主对角线加下三角区的元素个数为：
-$$
+<p>主对角线加下三角区的元素个数为：</p>
+<div class="math-display">$$
 1+2+3+\cdots+n
-$$</p>
-<p>所以需要：
-$$
+$$</div>
+<p>所以需要：</p>
+<div class="math-display">$$
 \frac{n(n+1)}{2}
-$$
-个存储单元。</p>
-<p>同理，主对角线加上三角区也需要：
-$$
+$$</div>
+<p>个存储单元。</p>
+<p>同理，主对角线加上三角区也需要：</p>
+<div class="math-display">$$
 \frac{n(n+1)}{2}
-$$
-个存储单元。</p>
+$$</div>
+<p>个存储单元。</p>
 <h3 id="section-17">12.3.2 按下三角区压缩</h3>
 <p>若只存储下三角区和主对角线，按行优先存入一维数组 <code>B[k]</code>。</p>
-<p>当 $i\ge j$ 时，$a_{i,j}$ 位于下三角区或主对角线上：
-$$
+<p>当 $i\ge j$ 时，$a_{i,j}$ 位于下三角区或主对角线上：</p>
+<div class="math-display">$$
 k=\frac{i(i-1)}{2}+j-1
-$$</p>
-<p>当 $i&lt;j$ 时，$a_{i,j}$ 位于上三角区，可利用对称关系：
-$$
+$$</div>
+<p>当 $i&lt;j$ 时，$a_{i,j}$ 位于上三角区，可利用对称关系：</p>
+<div class="math-display">$$
 a_{i,j}=a_{j,i}
-$$</p>
-<p>因此先交换下标，再计算：
-$$
+$$</div>
+<p>因此先交换下标，再计算：</p>
+<div class="math-display">$$
 k=\frac{j(j-1)}{2}+i-1
-$$</p>
+$$</div>
 <h3 id="section-18">12.3.3 按上三角区压缩</h3>
 <p>若只存储上三角区和主对角线，按行优先存入一维数组 <code>B[k]</code>。</p>
-<p>当 $i\le j$ 时，$a_{i,j}$ 位于上三角区或主对角线上：
-$$
+<p>当 $i\le j$ 时，$a_{i,j}$ 位于上三角区或主对角线上：</p>
+<div class="math-display">$$
 k=\frac{(i-1)(2n-i+2)}{2}+(j-i)
-$$</p>
-<p>当 $i&gt;j$ 时，$a_{i,j}$ 位于下三角区，可利用对称关系：
-$$
+$$</div>
+<p>当 $i&gt;j$ 时，$a_{i,j}$ 位于下三角区，可利用对称关系：</p>
+<div class="math-display">$$
 a_{i,j}=a_{j,i}
-$$</p>
-<p>因此先交换下标，再计算：
-$$
+$$</div>
+<p>因此先交换下标，再计算：</p>
+<div class="math-display">$$
 k=\frac{(j-1)(2n-j+2)}{2}+(i-j)
-$$</p>
+$$</div>
 <h2 id="section-19">12.4 三角矩阵的压缩存储</h2>
 <h3 id="section-20"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E4%B8%89%E8%A7%92%E7%9F%A9%E9%98%B5">#三角矩阵</a></h3>
 <blockquote>
@@ -389,23 +393,23 @@ $$</p>
 <li>按行优先原则将下三角区和主对角线元素存入一维数组。</li>
 <li>在最后一个位置存储常量 $c$。</li>
 </ul>
-<p><strong>一维数组大小</strong>
-$$
+<p><strong>一维数组大小</strong></p>
+<div class="math-display">$$
 \frac{n(n+1)}{2}+1
-$$</p>
+$$</div>
 <p>其中：</p>
 <ul>
 <li>前 $\frac{n(n+1)}{2}$ 个位置存储下三角区和主对角线。</li>
 <li>最后 $1$ 个位置存储常量 $c$。</li>
 </ul>
-<p><strong>映射公式</strong>
-$$
+<p><strong>映射公式</strong></p>
+<div class="math-display">$$
 k=
 \begin{cases}
-\frac{i(i-1)}{2}+j-1, &amp; i\ge j \
+\frac{i(i-1)}{2}+j-1, &amp; i\ge j \\
 \frac{n(n+1)}{2}, &amp; i&lt;j
 \end{cases}
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>当 $i\ge j$ 时，访问的是下三角区或主对角线元素，按公式映射到 <code>B[k]</code>。</li>
@@ -422,18 +426,18 @@ $$</p>
 <li>按行优先原则将上三角区和主对角线元素存入一维数组。</li>
 <li>在最后一个位置存储常量 $c$。</li>
 </ul>
-<p><strong>一维数组大小</strong>
-$$
+<p><strong>一维数组大小</strong></p>
+<div class="math-display">$$
 \frac{n(n+1)}{2}+1
-$$</p>
-<p><strong>映射公式</strong>
-$$
+$$</div>
+<p><strong>映射公式</strong></p>
+<div class="math-display">$$
 k=
 \begin{cases}
-\frac{(i-1)(2n-i+2)}{2}+(j-i), &amp; i\le j \
+\frac{(i-1)(2n-i+2)}{2}+(j-i), &amp; i\le j \\
 \frac{n(n+1)}{2}, &amp; i&gt;j
 \end{cases}
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>当 $i\le j$ 时，访问的是上三角区或主对角线元素。</li>
@@ -454,19 +458,19 @@ $$</p>
 三对角矩阵是带状矩阵的一种，只有主对角线及其上下相邻两条对角线上的元素可能非零；一般带状矩阵还可以有更宽的非零带，二者不能互称。</p>
 </blockquote>
 <p><strong>数学定义</strong>
-当：
-$$
+当：</p>
+<div class="math-display">$$
 |i-j|&gt;1
-$$
-时，有：
-$$
+$$</div>
+<p>时，有：</p>
+<div class="math-display">$$
 a_{i,j}=0\quad (1\le i,j\le n)
-$$</p>
-<p>所以非零元素只可能出现在：
-$$
+$$</div>
+<p>所以非零元素只可能出现在：</p>
+<div class="math-display">$$
 |i-j|\le 1
-$$
-的位置。</p>
+$$</div>
+<p>的位置。</p>
 <p><strong>压缩存储策略</strong></p>
 <ul>
 <li>按行优先或列优先原则，只存储带状部分。</li>
@@ -486,71 +490,71 @@ $$
 <li>第 $n$ 行有 $2$ 个带状元素。</li>
 <li>第 $2$ 行到第 $n-1$ 行，每行有 $3$ 个带状元素。</li>
 </ul>
-<p>因此总数为：
-$$
+<p>因此总数为：</p>
+<div class="math-display">$$
 2+3(n-2)+2=3n-2
-$$</p>
+$$</div>
 <p>当 $n=1$ 时，矩阵只有 $a_{1,1}$，存储单元数量为 $1$，不能把首行和末行重复计数。</p>
 <h3 id="section-26">12.5.2 按行优先压缩公式</h3>
-<p>将满足：
-$$
+<p>将满足：</p>
+<div class="math-display">$$
 |i-j|\le 1
-$$
-的元素 $a_{i,j}$ 存入一维数组 <code>B[k]</code>。</p>
-<p>若矩阵下标 $i,j$ 从 $1$ 开始，一维数组下标 $k$ 从 $0$ 开始，则：
-$$
+$$</div>
+<p>的元素 $a_{i,j}$ 存入一维数组 <code>B[k]</code>。</p>
+<p>若矩阵下标 $i,j$ 从 $1$ 开始，一维数组下标 $k$ 从 $0$ 开始，则：</p>
+<div class="math-display">$$
 k=2i+j-3
-$$</p>
-<p>适用条件：
-$$
+$$</div>
+<p>适用条件：</p>
+<div class="math-display">$$
 |i-j|\le 1
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>第 $i$ 行前面已经存过的带状元素数量，可以推导为该行起始位置。</li>
 <li>对于中间行，每行最多存 $3$ 个元素。</li>
 <li>PDF 提醒：推导时注意 $a_{i,j}$ 元素前面有 $i-2$ 个空位。</li>
 </ul>
-<p><strong>压缩规则</strong>
-$$
+<p><strong>压缩规则</strong></p>
+<div class="math-display">$$
 a_{i,j}\ (|i-j|\le 1)\rightarrow B[k]
-$$</p>
+$$</div>
 <p><strong>由压缩下标反求矩阵下标</strong></p>
-<p>在本节“矩阵下标从 $1$ 开始、压缩数组下标从 $0$ 开始、按行优先”的约定下：
-$$
+<p>在本节“矩阵下标从 $1$ 开始、压缩数组下标从 $0$ 开始、按行优先”的约定下：</p>
+<div class="math-display">$$
 i=\left\lfloor\frac{k+1}{3}\right\rfloor+1,
 \qquad
 j=k-2i+3
-$$</p>
+$$</div>
 <p>该逆映射对 $0\le k\le 3n-3$ 有效，所得位置自动满足 $|i-j|\le 1$。</p>
 <h3 id="section-27">12.5.3 例子</h3>
-<p>若 $i=3,j=2$，则：
-$$
+<p>若 $i=3,j=2$，则：</p>
+<div class="math-display">$$
 |i-j|=|3-2|=1
-$$</p>
+$$</div>
 <p>该元素属于带状区域，可以压缩存储。</p>
-<p>下标为：
-$$
+<p>下标为：</p>
+<div class="math-display">$$
 k=2i+j-3=2\times3+2-3=5
-$$</p>
-<p>所以：
-$$
+$$</div>
+<p>所以：</p>
+<div class="math-display">$$
 a_{3,2}\rightarrow B[5]
-$$</p>
+$$</div>
 <h2 id="section-28">12.6 稀疏矩阵的压缩存储</h2>
 <h3 id="section-29"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E7%A8%80%E7%96%8F%E7%9F%A9%E9%98%B5">#稀疏矩阵</a></h3>
 <blockquote>
 <p>描述：
 稀疏矩阵是指非零元素个数远远小于矩阵元素总数的矩阵。</p>
 </blockquote>
-<p>若矩阵总元素个数为：
-$$
+<p>若矩阵总元素个数为：</p>
+<div class="math-display">$$
 m\times n
-$$</p>
-<p>非零元素个数为：
-$$
+$$</div>
+<p>非零元素个数为：</p>
+<div class="math-display">$$
 t
-$$</p>
+$$</div>
 <p>当 $t$ 远小于 $m\times n$ 时，可以考虑压缩存储。</p>
 <h3 id="section-30">12.6.1 顺序存储：三元组</h3>
 <p><strong>压缩存储策略</strong></p>
@@ -578,10 +582,10 @@ $$</p>
 </tbody>
 </table></div>
 <p><strong>例子</strong>
-若：
-$$
+若：</p>
+<div class="math-display">$$
 a_{1,3}=4
-$$</p>
+$$</div>
 <p>则可以保存为：</p>
 <pre><code class="language-text">&lt;1, 3, 4&gt;
 </code></pre>
@@ -651,31 +655,31 @@ $$</p>
 <h4 id="section-36">第二部分：典型例题</h4>
 <p><strong>例题 1：下三角矩阵中 $a_{4,2}$ 存到哪个位置？</strong></p>
 <p>设矩阵下标从 $1$ 开始，一维数组下标从 $0$ 开始。</p>
-<p>因为：
-$$
+<p>因为：</p>
+<div class="math-display">$$
 i=4,\quad j=2,\quad i\ge j
-$$</p>
-<p>所以：
-$$
+$$</div>
+<p>所以：</p>
+<div class="math-display">$$
 k=\frac{i(i-1)}{2}+j-1
-$$</p>
-<p>代入：
-$$
+$$</div>
+<p>代入：</p>
+<div class="math-display">$$
 k=\frac{4(4-1)}{2}+2-1=6+1=7
-$$</p>
-<p>因此：
-$$
+$$</div>
+<p>因此：</p>
+<div class="math-display">$$
 a_{4,2}\rightarrow B[7]
-$$</p>
+$$</div>
 <p><strong>例题 2：上三角矩阵中 $a_{4,2}$ 存到哪个位置？</strong></p>
-<p>因为：
-$$
+<p>因为：</p>
+<div class="math-display">$$
 i=4,\quad j=2,\quad i&gt;j
-$$</p>
-<p>它位于下三角常量区，所以映射到最后一个位置：
-$$
+$$</div>
+<p>它位于下三角常量区，所以映射到最后一个位置：</p>
+<div class="math-display">$$
 k=\frac{n(n+1)}{2}
-$$</p>
+$$</div>
 <h4 id="section-37">第三部分：知识点复盘</h4>
 <ul>
 <li>对称矩阵只需要存一半加主对角线。</li>
@@ -693,37 +697,51 @@ $$</p>
 <h2 id="section-39">12.8 本节复盘</h2>
 <p><strong>必须掌握</strong></p>
 <ul>
-<li>一维数组地址：
-$$
+<li>一维数组地址：</li>
+</ul>
+<div class="math-display">$$
 LOC+i\times sizeof(ElemType)
-$$</li>
-<li>二维数组行优先地址：
-$$
+$$</div>
+<ul>
+<li>二维数组行优先地址：</li>
+</ul>
+<div class="math-display">$$
 LOC+(i\times N+j)\times sizeof(ElemType)
-$$</li>
-<li>二维数组列优先地址：
-$$
+$$</div>
+<ul>
+<li>二维数组列优先地址：</li>
+</ul>
+<div class="math-display">$$
 LOC+(j\times M+i)\times sizeof(ElemType)
-$$</li>
-<li>对称矩阵存储单元数：
-$$
+$$</div>
+<ul>
+<li>对称矩阵存储单元数：</li>
+</ul>
+<div class="math-display">$$
 \frac{n(n+1)}{2}
-$$</li>
-<li>三角矩阵压缩后一维数组大小：
-$$
+$$</div>
+<ul>
+<li>三角矩阵压缩后一维数组大小：</li>
+</ul>
+<div class="math-display">$$
 \frac{n(n+1)}{2}+1
-$$</li>
-<li>三对角矩阵存储单元数：
-$$
+$$</div>
+<ul>
+<li>三对角矩阵存储单元数：</li>
+</ul>
+<div class="math-display">$$
 \begin{cases}
-1, &amp; n=1,\
+1, &amp; n=1,\\
 3n-2, &amp; n\ge 2.
 \end{cases}
-$$</li>
-<li>三对角矩阵按行优先压缩公式：
-$$
+$$</div>
+<ul>
+<li>三对角矩阵按行优先压缩公式：</li>
+</ul>
+<div class="math-display">$$
 k=2i+j-3
-$$</li>
+$$</div>
+<ul>
 <li>稀疏矩阵可用三元组：</li>
 </ul>
 <pre><code class="language-text">&lt;行, 列, 值&gt;

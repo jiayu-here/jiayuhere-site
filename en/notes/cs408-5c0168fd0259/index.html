@@ -568,7 +568,7 @@
 </table></div>
 <h3 id="section-19">1.6.2 时延</h3>
 <p>一个报文/分组从网络一端到另一端的总时延为：</p>
-<p>$$d_{total}=d_{trans}+d_{prop}+d_{proc}+d_{queue}$$</p>
+<div class="math-display">$$d_{total}=d_{trans}+d_{prop}+d_{proc}+d_{queue}$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -605,11 +605,11 @@
 </blockquote>
 <h3 id="section-20">1.6.3 时延带宽积、RTT 和利用率</h3>
 <p><strong>时延带宽积</strong>表示链路按速率 $R$ 持续发送、首比特即将到达终点时，链路“管道”中最多可容纳的在途比特数，亦称以 bit 为单位的链路长度；如果发送的数据不足这么多，实际在途比特数会更少：</p>
-<p>$$\text{BDP}=d_{prop}\times R$$</p>
+<div class="math-display">$$\text{BDP}=d_{prop}\times R$$</div>
 <p>其中 $R$ 是信道带宽。要让高速长距离链路持续不空转，未确认数据量/窗口量级通常需能覆盖 BDP。</p>
 <p><strong>往返时延</strong>（RTT）是发送端发出短分组后，收到接收端立即返回确认所经历的总时间。互联网中的 RTT 除双向传播外，还含中间节点的处理、排队、转发发送时延。</p>
 <p><strong>信道利用率</strong>表示有数据实际通过信道的时间占比：</p>
-<p>$$U=\frac{\text{有数据通过时间}}{\text{有数据通过时间}+\text{无数据通过时间}}$$</p>
+<div class="math-display">$$U=\frac{\text{有数据通过时间}}{\text{有数据通过时间}+\text{无数据通过时间}}$$</div>
 <h3 id="section-21">1.6.4 有效吞吐量、丢包率、抖动与可用性</h3>
 <blockquote>
 <p><strong>INFO</strong> · 教材补充</p>
@@ -646,7 +646,7 @@
 </tbody>
 </table></div>
 <p>若在一段时间内发送 $N_s$ 个分组、目的端成功收到 $N_r$ 个，且统计口径一致，则经验丢包率可写为：</p>
-<p>$$P_{loss}=\frac{N_s-N_r}{N_s}$$</p>
+<div class="math-display">$$P_{loss}=\frac{N_s-N_r}{N_s}$$</div>
 <p>可靠性、可用性、时延、抖动与吞吐往往需要联合评价。例如通过重传可降低应用可见的数据丢失，却会增加时延、抖动和额外流量；不能只看单一指标断言网络整体性能更好。</p>
 <h2 id="section-22">1.7 同步与异步传输</h2>
 <div class="note-table-scroll"><table>

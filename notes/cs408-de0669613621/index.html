@@ -336,19 +336,19 @@
 <h2 id="section-13">1.7 IPv4 分片计算</h2>
 <p>题图给出：原 IPv4 数据报总长度 1500 B，首部 20 B，链路 MTU 为 800 B。</p>
 <p>原数据长度：</p>
-<p>$$
+<div class="math-display">$$
 1500-20=1480\ \mathrm{B}
-$$</p>
+$$</div>
 <p>每片可放的数据既不能超过 $800-20=780$ B，又必须是 8 B 的整数倍：</p>
-<p>$$
+<div class="math-display">$$
 \left\lfloor\frac{780}{8}\right\rfloor\times 8
 =97\times 8
 =776\ \mathrm{B}
-$$</p>
+$$</div>
 <p>剩余数据：</p>
-<p>$$
+<div class="math-display">$$
 1480-776=704\ \mathrm{B}
-$$</p>
+$$</div>
 <p>分片结果：</p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -387,15 +387,15 @@ $$</p>
 <h2 id="section-14">1.8 模拟题二：HTTP 报文传输效率</h2>
 <p>HTTP 请求报文为 222 B；TCP 和 IPv4 都采用 20 B 固定首部；以太网帧头 14 B、FCS 4 B；不考虑物理层前导码。</p>
 <p>封装后的总长度：</p>
-<p>$$
+<div class="math-display">$$
 222+20+20+14+4=280\ \mathrm{B}
-$$</p>
+$$</div>
 <p>有效载荷效率：</p>
-<p>$$
-\eta=\frac{222}{280}\times100%
-\approx79.3%
-$$</p>
-<p>本题网络层载荷为 $222+20=242$ B，大于以太网最小数据字段 46 B，不需要额外填充。</p>
+<div class="math-display">$$
+\eta=\frac{222}{280}\times100\%
+\approx79.3\%
+$$</div>
+<p>以太网数据字段承载整个 IPv4 数据报，而非仅承载 TCP 段。本题 IPv4 数据报长 $20+20+222=262$ B，超过以太网最小数据字段 46 B，无须填充。</p>
 <p><strong>答案：约 79.3%。</strong></p>
 <h2 id="section-15">1.9 模拟题三：UDP/TCP 伪首部</h2>
 <h3 id="section-16">1.9.1 IPv4 伪首部结构</h3>

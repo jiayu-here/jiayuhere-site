@@ -167,10 +167,12 @@
 <p><strong>例子</strong></p>
 <ul>
 <li>数组 <code>a[0], a[1], a[2]</code> 在内存中连续存放。</li>
-<li>若以 $a_1$ 为第一个元素、首地址为 <code>base</code>，每个元素占 $L$ 个存储单元，则第 $i$ 个元素地址为：
-$$
+<li>若以 $a_1$ 为第一个元素、首地址为 <code>base</code>，每个元素占 $L$ 个存储单元，则第 $i$ 个元素地址为：</li>
+</ul>
+<div class="math-display">$$
 LOC(a_i)=base+(i-1)\times L
-$$</li>
+$$</div>
+<ul>
 <li>若采用从 0 开始的数组下标，则 <code>a[i]</code> 的地址才是 $base+i\times L$。</li>
 </ul>
 <h3 id="section-4">1.1.2 链式存储</h3>
@@ -221,11 +223,11 @@ $$</li>
 <ul>
 <li>索引表类似一本书的目录。</li>
 <li>数据本体可以放在原位置，索引表负责记录关键字与地址之间的对应关系。</li>
-<li>索引项的一般形式：
-$$
-(\text{关键字},\text{地址})
-$$</li>
+<li>索引项的一般形式：</li>
 </ul>
+<div class="math-display">$$
+(\text{关键字},\text{地址})
+$$</div>
 <p><strong>特点</strong></p>
 <ul>
 <li>优点：
@@ -255,10 +257,12 @@ $$</li>
 </blockquote>
 <p><strong>解释</strong></p>
 <ul>
-<li>散列存储的核心过程：
-$$
+<li>散列存储的核心过程：</li>
+</ul>
+<div class="math-display">$$
 \text{关键字}\xrightarrow{\text{散列函数}}\text{存储地址}
-$$</li>
+$$</div>
+<ul>
 <li>典型结构：哈希表。</li>
 </ul>
 <p><strong>特点</strong></p>
@@ -431,14 +435,18 @@ $$</li>
 <p><strong>方法 1：暴力枚举</strong></p>
 <ul>
 <li>两层循环枚举所有数对。</li>
-<li>时间复杂度：
-$$
+<li>时间复杂度：</li>
+</ul>
+<div class="math-display">$$
 O(n^2)
-$$</li>
-<li>空间复杂度：
-$$
+$$</div>
+<ul>
+<li>空间复杂度：</li>
+</ul>
+<div class="math-display">$$
 O(1)
-$$</li>
+$$</div>
+<ul>
 <li>优点：简单直接。</li>
 <li>缺点：数据量大时效率低。</li>
 </ul>
@@ -449,10 +457,12 @@ $$</li>
 <li>若两数之和小于 <code>target</code>，左指针右移。</li>
 <li>若两数之和大于 <code>target</code>，右指针左移。</li>
 <li>若两数之和等于 <code>target</code>，记录答案。</li>
-<li>时间复杂度：
-$$
+<li>时间复杂度：</li>
+</ul>
+<div class="math-display">$$
 O(n\log n)
-$$</li>
+$$</div>
+<ul>
 <li>如果题目要求原下标，需要在排序前保存元素原始位置。</li>
 </ul>
 <p><strong>方法 3：哈希表</strong></p>
@@ -461,15 +471,17 @@ $$</li>
 <li>查找 <code>target - x</code> 是否已经出现。</li>
 <li>如果出现，则找到一组数对。</li>
 <li>如果没出现，把 $x$ 放入哈希表。</li>
-<li>平均时间复杂度：
-$$
-O(n)
-$$</li>
-<li>空间复杂度：
-$$
-O(n)
-$$</li>
+<li>平均时间复杂度：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
+<ul>
+<li>空间复杂度：</li>
+</ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <h4 id="section-20">第三部分：知识点复盘</h4>
 <ul>
 <li>如果数组无序且追求时间效率，优先考虑哈希表。</li>
@@ -585,9 +597,9 @@ $$</li>
 <p>抽象数据类型（Abstract Data Type，ADT）从逻辑上说明数据对象、数据关系和允许的基本操作，不规定这些操作必须采用哪一种存储结构或代码实现。</p>
 </blockquote>
 <p>可把 ADT 概括为三元组：</p>
-<p>$$
+<div class="math-display">$$
 ADT=(D,S,P)
-$$</p>
+$$</div>
 <p>其中 $D$ 是数据对象，$S$ 是 $D$ 上的关系集合，$P$ 是基本操作集合。例如“栈”规定后进先出以及入栈、出栈、读栈顶等操作，但既可用顺序栈实现，也可用链栈实现。</p>
 <h3 id="section-29">易错边界</h3>
 <ul>
@@ -603,10 +615,10 @@ $$</p>
 <li>算法解决“问题如何求解”。</li>
 <li>程序是数据结构和算法在计算机中的具体实现。</li>
 </ul>
-<p><strong>常用助记表达</strong>
-$$
+<p><strong>常用助记表达</strong></p>
+<div class="math-display">$$
 \text{数据结构}+\text{算法}=\text{程序}
-$$</p>
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>这是一句强调“数据组织方式与处理步骤共同决定程序”的助记表达，不是严格的数学恒等式；完整程序还包含输入输出、控制逻辑、错误处理等组成部分。</li>
@@ -640,10 +652,10 @@ $$</p>
 <li>程序是软件的组成部分之一，是实现软件功能的主要动力。</li>
 <li>程序是软件的必要元素，但软件不等于程序。</li>
 </ul>
-<p><strong>关系式</strong>
-$$
+<p><strong>关系式</strong></p>
+<div class="math-display">$$
 \text{软件}=\text{程序}+\text{数据}+\text{文档}
-$$</p>
+$$</div>
 <ul>
 <li>其中，程序负责实现功能，数据是程序处理或依赖的内容，文档用于说明需求、设计、使用与维护。</li>
 <li>“数据结构＋算法＝程序”可用于理解程序的核心，但不能据此省略软件中的数据，也不能把两条助记式机械相加。</li>

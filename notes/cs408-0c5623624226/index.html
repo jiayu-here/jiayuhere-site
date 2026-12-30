@@ -152,9 +152,9 @@
 <ul>
 <li>无论初始序列是否有序，均需在未排序区寻找最小值，比较次数固定为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 (n-1)+(n-2)+\cdots+1=\frac{n(n-1)}{2}=O(n^2)
-$$</p>
+$$</div>
 <ul>
 <li>额外空间为 $O(1)$，交换次数最多为 $n-1$，记录移动次数通常少于冒泡排序。</li>
 <li>简单选择排序不稳定：若最小元素与首元素交换，可能跨过中间相等关键字记录。</li>
@@ -168,16 +168,16 @@ $$</p>
 <p>描述：堆是用顺序表存储的完全二叉树。大根堆中每个父结点关键字不小于孩子，小根堆中每个父结点关键字不大于孩子。</p>
 </blockquote>
 <p>对于下标从 $1$ 开始的顺序表，结点 $i$ 的关系为：</p>
-<p>$$
+<div class="math-display">$$
 \text{left}(i)=2i,\quad
 \text{right}(i)=2i+1,\quad
 \text{parent}(i)=\left\lfloor\frac{i}{2}\right\rfloor
-$$</p>
+$$</div>
 <p>大根堆满足：</p>
-<p>$$
-A[i]\ge A[2i]\quad(2i\le n),\qquad
-A[i]\ge A[2i+1]\quad(2i+1\le n)
-$$</p>
+<div class="math-display">$$
+ A[i]\ge A[2i]\quad(2i\le n),\qquad
+ A[i]\ge A[2i+1]\quad(2i+1\le n)
+$$</div>
 <ul>
 <li>
 <p>右孩子只在 $2i+1\le n$ 时存在；当结点总数为偶数时，最后一个非叶结点可能只有左孩子，不能无条件访问 <code>A[2i+1]</code>。</p>
@@ -220,13 +220,13 @@ void BuildMaxHeap(int A[], int len) {
 <li>逐个插入建堆可达 $O(n\log n)$；上述自底向上建堆总时间为 <strong>$O(n)$</strong>，是重要结论。</li>
 </ul>
 <p>建堆不是“$n/2$ 个结点各做 $O(\log n)$”的简单乘法。靠近叶子的结点数量多但最多下坠很少层，靠近根的结点数量少；按结点可下坠高度 $h$ 汇总：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-\sum_{h\ge0}O!\left(\frac{n}{2^{h+1}}\right)\cdot O(h)
-&amp;=O(n)\sum_{h\ge0}\frac{h}{2^{h+1}}\
+\sum_{h\ge0}O\!\left(\frac{n}{2^{h+1}}\right)\cdot O(h)
+&amp;=O(n)\sum_{h\ge0}\frac{h}{2^{h+1}}\\
 &amp;=O(n)
 \end{aligned}
-$$</p>
+$$</div>
 <h3 id="section-9">32.2.3 堆排序、插入与删除</h3>
 <h4 id="section-10"><strong>堆排序</strong>：</h4>
 <ol>

@@ -171,9 +171,9 @@
 </tbody>
 </table></div>
 <p>若页面大小为 $2^p$ B，则虚拟地址和物理地址都可拆成：</p>
-<p>$$
+<div class="math-display">$$
 VA=[VPN\mid VPO],\qquad PA=[PPN\mid PPO]
-$$</p>
+$$</div>
 <ul>
 <li>$VPN$ 是虚拟页号，$PPN$ 是物理页框号；页内偏移分别记作 $VPO$、$PPO$。</li>
 <li>页面装入任意页框时，页内相对位置不变，所以 <strong>$VPO=PPO$</strong>。地址转换只替换页号，不改变低 $p$ 位页内偏移。</li>
@@ -181,9 +181,9 @@ $$</p>
 </ul>
 <h2 id="section-2">3.2 页表与页表项</h2>
 <p>页表存放在主存中，CPU/MMU 用页表基址寄存器（PTBR，名称依体系结构而异）定位当前进程的页表根。单级页表可抽象为：</p>
-<p>$$
-PTE_addr=PTBR+VPN\times\text{PTE 大小}
-$$</p>
+<div class="math-display">$$
+PTE\_addr=PTBR+VPN\times\text{PTE 大小}
+$$</div>
 <p>典型页表项 PTE 不只保存 PPN，还包含控制信息：</p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -225,9 +225,9 @@ $$</p>
 </blockquote>
 <h3 id="section-3">3.2.1 单级页表容量</h3>
 <p>虚拟地址 $v$ 位、页面大小 $2^p$ B 时，虚拟页数为 $2^{v-p}$。若每个 PTE 占 $e$ B，则单级页表大小为：</p>
-<p>$$
+<div class="math-display">$$
 2^{v-p}\times e\ \text{B}
-$$</p>
+$$</div>
 <p>例如 32 位虚拟地址、4 KiB 页面、PTE 为 4 B：页内偏移 12 位，VPN 为 20 位，共 $2^{20}$ 个 PTE；单个进程完整单级页表需 $2^{20}\times4=4$ MiB。</p>
 <h3 id="section-4">3.2.2 多级页表</h3>
 <p>多级页表把 VPN 再拆成多段。高层表项指向下一级页表，只有被实际使用的虚拟地址区域才分配下级表，适合稀疏地址空间。</p>
@@ -286,12 +286,12 @@ $$</p>
 </ul>
 <h3 id="section-7">3.3.2 有效访问时间</h3>
 <p>设 TLB 查询时间为 $t_T$、一次主存访问时间为 $t_M$、TLB 命中率为 $h$。在“TLB 与主存串行、单级页表、忽略 Cache 和缺页”的简化模型中：</p>
-<p>$$
+<div class="math-display">$$
 EAT=h(t_T+t_M)+(1-h)(t_T+2t_M)
-$$</p>
+$$</div>
 <p>命中时查 TLB 后访问一次数据；未命中时还要多访问一次主存页表。若题目允许 TLB 查询与 Cache/页表访问并行，或采用多级页表，必须按给定时序重列路径，不能直接套此式。</p>
-<p>例：$h=98%$、$t_T=10,ns$、$t_M=100,ns$，则</p>
-<p>$$EAT=0.98\times110+0.02\times210=112,ns$$</p>
+<p>例：$h=98\%$、$t_T=10\,ns$、$t_M=100\,ns$，则</p>
+<div class="math-display">$$EAT=0.98\times110+0.02\times210=112\,ns$$</div>
 <p>缺页需访问辅存，代价通常比纳秒级主存访问大许多数量级；若题目给缺页率，应把缺页服务时间按概率另行计入，不能把缺页当作普通 TLB 未命中。</p>
 <h2 id="section-8">3.4 TLB、页表与 Cache 的整机路径</h2>
 <p>在 408 常见的“物理地址访问 Cache”模型中，访问链为：</p>
@@ -396,13 +396,13 @@ TLB 缓存的是<strong>地址翻译</strong>，Cache 缓存的是<strong>指令
 </table></div>
 <h3 id="section-12">3.6.2 段页式虚拟存储器</h3>
 <p>段页式先按逻辑分段，再把每段划成固定大小的页。虚拟地址通常为：</p>
-<p>$$VA=[\text{段号}\mid\text{段内页号}\mid\text{页内偏移}]$$</p>
+<div class="math-display">$$VA=[\text{段号}\mid\text{段内页号}\mid\text{页内偏移}]$$</div>
 <p>地址转换先由段表项得到该段页表的基址和段界限，再由段内页号查页表得到物理页框号，最后与页内偏移拼接。它兼有分段的逻辑保护/共享和分页的离散装入能力，但地址转换层次、表项和硬件控制更复杂。</p>
 <h2 id="section-13">3.7 典型题型与计算顺序</h2>
 <h3 id="section-14">题型：<a class="note-concept-tag" href="/notes/?tag=%23%E8%99%9A%E6%8B%9F%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2">#虚拟地址转换</a></h3>
 <p>给定 32 位虚拟地址、30 位物理地址、页面大小 4 KiB：</p>
 <ul>
-<li>页内偏移为 $\log_2 4,KiB=12$ 位；</li>
+<li>页内偏移为 $\log_2 4\,KiB=12$ 位；</li>
 <li>VPN 为 $32-12=20$ 位；</li>
 <li>PPN 为 $30-12=18$ 位；</li>
 <li>转换只把高 20 位 VPN 查成 18 位 PPN，低 12 位原样保留。</li>

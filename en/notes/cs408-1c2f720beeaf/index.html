@@ -179,7 +179,7 @@
 <li>对最终 16 位和按位取反，得到校验和。</li>
 </ol>
 <p>可写成：</p>
-<p>$$Checksum=\operatorname{NOT}\left(\operatorname{ones_complement_sum}(word_1,word_2,\ldots)\right)$$</p>
+<div class="math-display">$$Checksum=\operatorname{NOT}\left(\operatorname{ones\_complement\_sum}(word_1,word_2,\ldots)\right)$$</div>
 <p>接收端把收到的所有 16 位字连同校验和一起做反码求和。无差错时结果应为全 1，即 <code>0xFFFF</code>；若不是全 1，则检测到错误。</p>
 <h3 id="section-4">6.2.2 2024 年 UDP 校验和真题</h3>
 <p>已知中间结果为：</p>
@@ -387,7 +387,7 @@
 </ul>
 <h3 id="section-13">6.5.3 海明校验</h3>
 <p>若数据位数为 $m$，校验位数为 $r$，为使每个单比特错误位置及“无错”状态都有唯一综合征，需满足：</p>
-<p>$$2^r\ge m+r+1$$</p>
+<div class="math-display">$$2^r\ge m+r+1$$</div>
 <p>校验位通常放在编号为 $1,2,4,8,\ldots$ 的位置。接收端重新计算各校验组，综合征的二进制值指出出错位，可纠正单比特错误。若需要可靠地区分双比特错误，通常还要使用扩展海明码的总奇偶校验位。</p>
 <h2 id="section-14">6.6 易错点</h2>
 <ul>

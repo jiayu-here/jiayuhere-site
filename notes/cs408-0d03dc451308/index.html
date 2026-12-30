@@ -184,11 +184,11 @@
 <p>其中 $m$ 为帧序号位数，序号空间大小为 $2^m$。</p>
 <h3 id="section-2">1.1.1 窗口与序号空间</h3>
 <p>GBN 使用累计确认且接收窗口为 1，为避免新旧帧混淆：</p>
-<p>$$W_S\le2^m-1$$</p>
+<div class="math-display">$$W_S\le2^m-1$$</div>
 <p>SR 的接收方会缓存失序帧，发送与接收窗口不能在循环序号空间中重叠：</p>
-<p>$$W_S+W_R\le2^m$$</p>
+<div class="math-display">$$W_S+W_R\le2^m$$</div>
 <p>若 SR 的发送窗口和接收窗口相等，则：</p>
-<p>$$W_S=W_R\le2^{m-1}$$</p>
+<div class="math-display">$$W_S=W_R\le2^{m-1}$$</div>
 <h2 id="section-3">1.2 判断重传范围</h2>
 <h3 id="section-4">1.2.1 GBN：看最高累计确认</h3>
 <p><code>ACK i</code> 的编号语义必须先服从题目约定：有的教材用它表示“帧 $i$ 及以前均已确认”，也有协议用它表示“下一帧期待编号为 $i$”，此时实际累计确认到 $i-1$。本题采用前一种约定，因此 GBN 的 <code>ACK i</code> 表示截至帧 $i$ 的数据均已按序收到。即使发送方没有分别收到较早的 ACK，只要收到了更大的累计 ACK，较早帧也视为已确认。</p>

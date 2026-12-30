@@ -296,10 +296,10 @@
 <li>对下方七结点树递归套用 NLR、LNR、LRN，分别得到 <code>A B D E C F G</code>、<code>D B E A F C G</code>、<code>D E B F G C A</code>。</li>
 </ul>
 <h3 id="section-4">17.1.2 表达式树与三种遍历</h3>
-<p>PDF 给出的算术表达式为：
-$$
+<p>PDF 给出的算术表达式为：</p>
+<div class="math-display">$$
 a+b*(c-d)-e/f
-$$</p>
+$$</div>
 <p>其表达式树可以理解为：</p>
 <pre><code class="language-text">             -
            /   \
@@ -382,10 +382,10 @@ $$</p>
 <li>每个结点在递归遍历的路线中会被路过多次，但真正访问只有一次。</li>
 </ul>
 <p><strong>空间复杂度</strong>
-递归遍历需要递归工作栈，空间复杂度为：
-$$
+递归遍历需要递归工作栈，空间复杂度为：</p>
+<div class="math-display">$$
 O(h)
-$$</p>
+$$</div>
 <p>其中 $h$ 为二叉树高度。</p>
 <h4 id="section-8">先序遍历代码</h4>
 <pre><code class="language-c">typedef struct BiTNode {
@@ -504,15 +504,17 @@ void PreOrder(BiTree T) {
 <ul>
 <li>都利用二叉树的递归定义。</li>
 <li>都会访问每个结点一次。</li>
-<li>时间复杂度均为：
-$$
-O(n)
-$$</li>
-<li>递归空间复杂度均为：
-$$
-O(h)
-$$</li>
+<li>时间复杂度均为：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
+<ul>
+<li>递归空间复杂度均为：</li>
+</ul>
+<div class="math-display">$$
+O(h)
+$$</div>
 <h2 id="section-16">17.3 二叉树的层次遍历</h2>
 <h3 id="section-17">17.3.1 基础概念</h3>
 <h4 id="section-18"><strong>定义</strong>：<a class="note-concept-tag" href="/en/notes/?tag=%23%E5%B1%82%E6%AC%A1%E9%81%8D%E5%8E%86">#层次遍历</a></h4>
@@ -1158,11 +1160,11 @@ void CreatePreThread(ThreadTree T) {
 <p><strong>空间复杂度</strong></p>
 <ul>
 <li>利用线索遍历不需要递归调用栈。</li>
-<li>额外空间复杂度为：
-$$
-O(1)
-$$</li>
+<li>额外空间复杂度为：</li>
 </ul>
+<div class="math-display">$$
+O(1)
+$$</div>
 <p><a class="note-image-link" href="/assets/408/images/85cb62904a7f.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L17-中序后继.png"><img class="note-image" src="/assets/408/images/85cb62904a7f.png" alt="DS-L17-中序后继.png" width="1230" height="650" loading="lazy" decoding="async"></a></p>
 <p><strong>读图说明</strong></p>
 <ul>
@@ -1403,10 +1405,10 @@ $$</li>
 <li>中缀表达式可能需要补括号。</li>
 </ol>
 <h4 id="section-65">第二部分：典型例题</h4>
-<p>对表达式：
-$$
+<p>对表达式：</p>
+<div class="math-display">$$
 a+b*(c-d)-e/f
-$$</p>
+$$</div>
 <p><strong>前缀表达式</strong></p>
 <pre><code class="language-text">-+a*b-cd/ef
 </code></pre>

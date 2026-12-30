@@ -295,9 +295,9 @@ Need_i       -= Request_i
 </ol>
 <h3 id="section-15">5.5.5 银行家算法完整例题</h3>
 <p>设系统有三类资源 $A、B、C$，当前可利用资源向量为：</p>
-<p>$$
+<div class="math-display">$$
 Available=(3,3,2)
-$$</p>
+$$</div>
 <p>各进程的最大需求、已分配资源和剩余需求如下。<code>Need</code> 由 <code>Max-Allocation</code> 逐项相减得到。</p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -342,9 +342,9 @@ $$</p>
 </tbody>
 </table></div>
 <p>从 <code>Work=(3,3,2)</code> 开始执行安全性算法，可以得到一条安全序列：</p>
-<p>$$
+<div class="math-display">$$
 \langle P_1,P_3,P_0,P_2,P_4\rangle
-$$</p>
+$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -395,30 +395,30 @@ $$</p>
 </table></div>
 <p>五个进程都能完成，所以当前状态安全。安全序列不唯一；只要每一步都满足 <code>Need &lt;= Work</code>，并最终能让全部进程完成，就是合法安全序列。</p>
 <p>现在 $P_0$ 发出请求：</p>
-<p>$$
+<div class="math-display">$$
 Request_0=(2,1,1)
-$$</p>
+$$</div>
 <p>先做两项前置检查：</p>
-<p>$$
+<div class="math-display">$$
 Request_0=(2,1,1)\le Need_0=(7,4,3)
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 Request_0=(2,1,1)\le Available=(3,3,2)
-$$</p>
+$$</div>
 <p>两项均满足，可以试探分配。试探后的关键数据为：</p>
-<p>$$
+<div class="math-display">$$
 Available'=(3,3,2)-(2,1,1)=(1,2,1)
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 Allocation'_0=(0,1,0)+(2,1,1)=(2,2,1)
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 Need'_0=(7,4,3)-(2,1,1)=(5,3,2)
-$$</p>
+$$</div>
 <p>对试探后的状态重新执行安全性算法，可取安全序列：</p>
-<p>$$
+<div class="math-display">$$
 \langle P_3,P_1,P_0,P_2,P_4\rangle
-$$</p>
+$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>

@@ -276,7 +276,7 @@
 <li>数据中心可扩展服务器能力，但服务器上行带宽和处理能力可能成为瓶颈。</li>
 </ul>
 <p>设要向 $N$ 个客户分发大小为 $F$ 的文件，服务器上传速率为 $u_s$，最慢客户端下载速率为 $d_{min}$，理想 C/S 分发时间至少为：</p>
-<p>$$D_{CS}\ge\max\left(\frac{NF}{u_s},\frac{F}{d_{min}}\right)$$</p>
+<div class="math-display">$$D_{CS}\ge\max\left(\frac{NF}{u_s},\frac{F}{d_{min}}\right)$$</div>
 <h3 id="section-5">6.2.2 对等 P2P</h3>
 <ul>
 <li>对等方既是客户端又是服务器，可直接交换数据，具有自扩展性。</li>
@@ -284,7 +284,7 @@
 <li>总上传能力随加入的对等方增加，适合大规模内容分发。</li>
 </ul>
 <p>若第 $i$ 个对等方上传速率为 $u_i$，理想 P2P 分发时间至少为：</p>
-<p>$$D_{P2P}\ge\max\left(\frac{F}{u_s},\frac{F}{d_{min}},\frac{NF}{u_s+\sum_{i=1}^{N}u_i}\right)$$</p>
+<div class="math-display">$$D_{P2P}\ge\max\left(\frac{F}{u_s},\frac{F}{d_{min}},\frac{NF}{u_s+\sum_{i=1}^{N}u_i}\right)$$</div>
 <h2 id="section-6">6.3 DHCP</h2>
 <p>DHCP 为主机动态分配 IP 地址，并可下发子网掩码、默认网关、DNS 服务器和租期等参数。客户端使用 UDP 68，服务器使用 UDP 67。</p>
 <h3 id="section-7">6.3.1 DORA 四步</h3>

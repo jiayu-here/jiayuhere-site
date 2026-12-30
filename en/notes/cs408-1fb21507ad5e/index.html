@@ -138,9 +138,9 @@
 <blockquote>
 <p>描述：二叉排序树（Binary Search Tree，BST）是一棵空树，或满足以下性质的二叉树：任一结点的左子树关键字均小于该结点关键字，右子树关键字均大于该结点关键字，左右子树也分别是 BST。</p>
 </blockquote>
-<p>$$
+<div class="math-display">$$
 \text{key}(\text{左子树})&lt;\text{key}(\text{根})&lt;\text{key}(\text{右子树})
-$$</p>
+$$</div>
 <ul>
 <li>本笔记按“关键字互异”的 408 常规处理。若允许重复关键字，必须额外规定相等键放在哪侧或在结点中计数，不能沿用上式后再随意插入。</li>
 <li>对 BST 做<strong>中序遍历</strong>会得到严格递增序列；这是判断一棵树是否满足 BST 关键字次序的直接方法。</li>
@@ -249,9 +249,9 @@ void Create_BST(BSTree *T, KeyType keys[], int n) {
 <li>含 $n$ 个结点的 BST，按一次三路关键字比较（小于、等于、大于）计，某次成功查找的比较次数等于目标结点所在层数，最坏为树高 $h$。</li>
 <li>最理想时树接近完全二叉树：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 h_{\min}=\lfloor\log_2n\rfloor+1
-$$</p>
+$$</div>
 <p>此时查找的量级为 $O(\log n)$。</p>
 <ul>
 <li>最坏时每个结点只有一个孩子，BST 退化为链表，$h=n$，查找、插入和删除都为 $O(n)$。</li>
@@ -261,26 +261,26 @@ $$</p>
 <ul>
 <li>成功查找按内部结点层数统计。图示 8 个关键字的层数分布为 $1,2,4,1$，故：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
 ASL_{\text{成功}}
-&amp;=\frac{1\times1+2\times2+3\times4+4\times1}{8}\
+&amp;=\frac{1\times1+2\times2+3\times4+4\times1}{8}\\
 &amp;=\frac{21}{8}=2.625
 \end{aligned}
-$$</p>
+$$</div>
 <ul>
 <li>含 $n$ 个内部结点的二叉树有 $n+1$ 个空指针位置，每个位置对应一个失败区间。</li>
 <li>失败结果画成外部结点时，真正发生的关键字比较停在其父结点，所以失败查找长度等于<strong>父结点层数</strong>；若把根深度记为 $0$，则等于外部结点深度。</li>
 </ul>
 <p><a class="note-image-link" href="/assets/408/images/90824a2b9261.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-BST失败ASL.png"><img class="note-image" src="/assets/408/images/90824a2b9261.png" alt="DS-L26-BST失败ASL.png" width="791" height="597" loading="lazy" decoding="async"></a></p>
 <p>图中 9 个失败区间里，7 个需比较 $3$ 次，2 个需比较 $4$ 次。若各失败区间等概率被查找，则：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
 ASL_{\text{失败}}
-&amp;=\frac{3\times7+4\times2}{9}\
+&amp;=\frac{3\times7+4\times2}{9}\\
 &amp;=\frac{29}{9}\approx3.22
 \end{aligned}
-$$</p>
+$$</div>
 <hr>
 <h2 id="section-12">26.2 平衡二叉树（AVL）</h2>
 <h3 id="section-13">26.2.1 定义与高度</h3>
@@ -289,22 +289,22 @@ $$</p>
 <p>描述：AVL 树是一棵 BST，且任一结点左右子树高度之差的绝对值不超过 $1$。</p>
 </blockquote>
 <p>定义结点的平衡因子：</p>
-<p>$$
+<div class="math-display">$$
 BF= h_{\text{左}}-h_{\text{右}}
-$$</p>
+$$</div>
 <p>AVL 树中任一结点都有：</p>
-<p>$$
-BF\in{-1,0,1}
-$$</p>
+<div class="math-display">$$
+BF\in\{-1,0,1\}
+$$</div>
 <ul>
 <li>它首先是 BST，因此仍保留中序有序和按大小分支的查找性质。</li>
 <li>它又限制高度差，避免连续插入有序关键字时退化成链表。</li>
 <li>若规定空树高度为 $0$、单结点树高度为 $1$，高度为 $h$ 的 AVL 树最少结点数满足：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 N_0=0,\quad N_1=1,\quad
 N_h=N_{h-1}+N_{h-2}+1\ (h\ge2)
-$$</p>
+$$</div>
 <p>因此 $N_h=F_{h+2}-1$，AVL 树高度为 $O(\log n)$，查找、插入、删除的时间复杂度均为 $O(\log n)$。</p>
 <p><a class="note-image-link" href="/assets/408/images/c78d81b0fc90.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-AVL平衡因子.png"><img class="note-image" src="/assets/408/images/c78d81b0fc90.png" alt="DS-L26-AVL平衡因子.png" width="675" height="560" loading="lazy" decoding="async"></a></p>
 <blockquote>
@@ -381,7 +381,7 @@ $$</p>
 <li>按 BST 比较规则把新关键字插入，不要先凭肉眼猜旋转。</li>
 <li>从插入点向上找第一个失衡结点 $A$。</li>
 <li>记录从 $A$ 到新结点的前两步方向：左左为 LL，右右为 RR，左右为 LR，右左为 RL。</li>
-<li>完成对应旋转后，检查中序遍历仍递增，并检查各结点 $BF\in{-1,0,1}$。</li>
+<li>完成对应旋转后，检查中序遍历仍递增，并检查各结点 $BF\in\{-1,0,1\}$。</li>
 </ol>
 <h4 id="section-21">第二部分：易错点</h4>
 <ul>
@@ -553,9 +553,9 @@ typedef struct RBNode {
 <li>由于红结点不能相邻，根到叶的任一路径上红结点数不超过黑结点数，因此最长内部路径至多约为最短路径的 $2$ 倍。</li>
 <li>若有 $n$ 个内部结点，则红黑树高度满足：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 h\le2\log_2(n+1)
-$$</p>
+$$</div>
 <p>所以查找、插入和删除的最坏时间均为 $O(\log n)$。</p>
 <p><a class="note-image-link" href="/assets/408/images/2041b8998db4.png" target="_blank" rel="noreferrer" aria-label="Open original image: DS-L26-红黑树高度界.png"><img class="note-image" src="/assets/408/images/2041b8998db4.png" alt="DS-L26-红黑树高度界.png" width="1654" height="884" loading="lazy" decoding="async"></a></p>
 <hr>
@@ -756,7 +756,7 @@ $$</p>
 <ul>
 <li>BST 的核心是不等式和中序有序；普通 BST 的最坏性能由树高决定，可退化到 $O(n)$。</li>
 <li>删除双孩子 BST 结点时，用直接前驱或直接后继把问题转化为至多一个孩子的删除。</li>
-<li>AVL 是 BST，且每个结点 $BF\in{-1,0,1}$；插入通常一次局部调整结束，删除可能继续向上调整。</li>
+<li>AVL 是 BST，且每个结点 $BF\in\{-1,0,1\}$；插入通常一次局部调整结束，删除可能继续向上调整。</li>
 <li>AVL 的 LL、RR 用单旋，LR、RL 用双旋；旋转后一定要复核中序次序和高度。</li>
 <li>红黑树的四句核心是“根叶黑、不红红、黑路同”，高度满足 $h\le2\log_2(n+1)$。</li>
 <li>红黑树插入先染红：红叔染色上移，黑叔按 LL/RR/LR/RL 旋转染色；删除黑结点时要处理黑高亏欠。</li>

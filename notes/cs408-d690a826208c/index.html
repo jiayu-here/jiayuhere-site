@@ -283,9 +283,9 @@ bool hasEulerTrail(const AdjMatrixGraph&amp; graph) {
 </code></pre>
 <h3 id="section-7">题 3：BFS 求无权图最短距离</h3>
 <p><code>distance[v]</code> 表示源点到 $v$ 的最少边数，<code>-1</code> 表示不可达。首次发现邻点时：</p>
-<p>$$
+<div class="math-display">$$
 distance[next]=distance[vertex]+1.
-$$</p>
+$$</div>
 <pre><code class="language-cpp">std::vector&lt;int&gt; unweightedDistances(const AdjListGraph&amp; graph,
                                      int source) {
     checkVertex(graph.adjacent.size(), source);
@@ -360,9 +360,9 @@ bool hasPath(const AdjListGraph&amp; graph, int from, int to) {
 </code></pre>
 <h3 id="section-11">题 6：判断无向图是否为树</h3>
 <p>非空无向图是树，当且仅当它连通且</p>
-<p>$$
+<div class="math-display">$$
 |E|=|V|-1.
-$$</p>
+$$</div>
 <pre><code class="language-cpp">bool isUndirectedTree(const AdjListGraph&amp; graph) {
     const std::size_t n = graph.adjacent.size();
     if (graph.directed || n == 0 || graph.edgeCount != n - 1) {
@@ -656,7 +656,7 @@ std::vector&lt;int&gt; depthFirstOrderIterative(
 <tr>
 <td>判树</td>
 <td>指针对象混用，返回分支矛盾</td>
-<td>严格检查非空、无向、连通和 $</td>
+<td>严格检查非空、无向、连通和 $\lvert E\rvert=\lvert V\rvert-1$</td>
 </tr>
 <tr>
 <td>最远顶点</td>

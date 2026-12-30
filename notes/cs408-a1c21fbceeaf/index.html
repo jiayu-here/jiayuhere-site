@@ -139,18 +139,18 @@
 <p>描述：对于一个<strong>带权连通无向图</strong> $G=(V,E)$，它的生成树中，边权值之和最小的那一棵称为最小生成树（Minimum Spanning Tree，MST）。</p>
 </blockquote>
 <p>设 $T$ 是 $G$ 的一棵生成树，则其总权值为：</p>
-<p>$$
+<div class="math-display">$$
 w(T)=\sum_{e\in T}w(e)
-$$</p>
+$$</div>
 <p>若对任意生成树 $T'$ 都有 $w(T)\le w(T')$，则 $T$ 是 $G$ 的最小生成树。</p>
 <h4 id="section-4"><strong>前提与性质</strong>：</h4>
 <ul>
 <li>MST 的对象是<strong>带权、连通、无向图</strong>；无向图不连通时只有生成森林，没有覆盖全图的一棵生成树。</li>
 <li>含 $n=\lvert V\rvert$ 个顶点的任意生成树都恰有：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 \lvert E_T\rvert=n-1
-$$</p>
+$$</div>
 <ul>
 <li>因此 MST 也有 $n-1$ 条边。课件“顶点数 $+1$”是排版笔误，不能照写。</li>
 <li>删去树中任一边，树会不连通；在树中增加任一非树边，必产生唯一回路。</li>
@@ -194,7 +194,7 @@ GENERIC_MST(G) {
 </blockquote>
 <h4 id="section-10"><strong>过程</strong>：</h4>
 <ol>
-<li>任选起点 $s$，令 $U={s}$。</li>
+<li>任选起点 $s$，令 $U=\{s\}$。</li>
 <li>在所有一端属于 $U$、另一端不属于 $U$ 的边中，选权值最小的一条 $(u,v)$。</li>
 <li>把 $v$ 和边 $(u,v)$ 加入生成树，更新 $U$。</li>
 <li>重复，直到 $\lvert U\rvert=n$。</li>
@@ -253,9 +253,9 @@ GENERIC_MST(G) {
 }
 </code></pre>
 <h4 id="section-13"><strong>复杂度与适用场景</strong>：</h4>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert^2)
-$$</p>
+$$</div>
 <ul>
 <li>每轮在线性表中找最小 <code>lowcost</code> 需 $O(\lvert V\rvert)$；代码共取出 $n$ 个顶点，其中起点不对应新增树边，其余 $n-1$ 轮各加入一条边。</li>
 <li>复杂度主要与顶点数有关；采用邻接矩阵时适合<strong>稠密图</strong>。</li>
@@ -304,9 +304,9 @@ if (count != n - 1)
 <li>选满 $n-1$ 条边时，应已经把全部顶点连成一棵树；若仍未选满，原图不连通。</li>
 </ul>
 <h4 id="section-18"><strong>复杂度与适用场景</strong>：</h4>
-<p>$$
+<div class="math-display">$$
 O(\lvert E\rvert\log\lvert E\rvert)
-$$</p>
+$$</div>
 <ul>
 <li>排序是主要开销；优化并查集的查询和合并接近常数时间。</li>
 <li>使用路径压缩和按秩（或按大小）合并后，单次并查集操作的均摊复杂度为 $O(\alpha(\lvert V\rvert))$，其中 $\alpha$ 是增长极慢的反阿克曼函数。</li>
@@ -371,9 +371,9 @@ $$</p>
 <li>无权图通常以路径经过的<strong>边数</strong>作为长度。</li>
 <li>带权图的一条路径 $P$ 的长度为边权之和：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 w(P)=\sum_{e\in P}w(e)
-$$</p>
+$$</div>
 <ul>
 <li>不可达顶点的距离记作 $\infty$；不要把它当成一个可参与普通加法的有限数。</li>
 </ul>
@@ -478,9 +478,9 @@ $$</p>
 </table></div>
 <h4 id="section-29"><strong>松弛条件</strong>：</h4>
 <p>若已选定顶点 $u$，且经过 $u$ 到 $v$ 更短，则更新：</p>
-<p>$$
+<div class="math-display">$$
 \text{dist}[u]+w(u,v)&lt;\text{dist}[v]
-$$</p>
+$$</div>
 <pre><code class="language-c">void Dijkstra(MGraph G, int s) {
     for (int v = 0; v &lt; G.vexnum; ++v) {
         final[v] = FALSE;
@@ -510,9 +510,9 @@ $$</p>
 }
 </code></pre>
 <h4 id="section-30"><strong>复杂度与限制</strong>：</h4>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert^2)
-$$</p>
+$$</div>
 <ul>
 <li>上述邻接矩阵实现每轮线性选最小值并扫描一整行。</li>
 <li>采用邻接表和二叉最小堆时，复杂度为 $O((\lvert V\rvert+\lvert E\rvert)\log\lvert V\rvert)$；仅在 $\lvert E\rvert=\Omega(\lvert V\rvert)$ 等条件下，才可简写为 $O(\lvert E\rvert\log\lvert V\rvert)$。对于稀疏且含大量孤立顶点的图，不能省掉 $\lvert V\rvert$ 项。</li>
@@ -532,9 +532,9 @@ $$</p>
 <p>描述：Floyd 算法使用动态规划求任意两顶点之间的最短路径。它按顶点编号逐个开放中转点，逐步允许更大的中转点集合。</p>
 </blockquote>
 <p>令 $A^{(k)}[i][j]$ 表示只允许顶点 $V_0,\ldots,V_k$ 作为中转点时，$V_i$ 到 $V_j$ 的最短距离，则：</p>
-<p>$$
+<div class="math-display">$$
 A^{(k)}[i][j]=\min\left(A^{(k-1)}[i][j],\ A^{(k-1)}[i][k]+A^{(k-1)}[k][j]\right)
-$$</p>
+$$</div>
 <p><a class="note-image-link" href="/assets/408/images/dd5d5b4b01bb.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L23-Floyd矩阵初始化.png"><img class="note-image" src="/assets/408/images/dd5d5b4b01bb.png" alt="DS-L23-Floyd矩阵初始化.png" width="1658" height="301" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>初始距离矩阵直接记录边权：通常主对角线为 $0$，无直接边的位置为 $\infty$。若允许负权自环，须保留该自环的负权值，否则会漏检负权回路。<code>path[i][j]</code> 初始为 $-1$，表示当前路径没有中转点。</p>
@@ -567,10 +567,10 @@ $$</p>
 </code></pre>
 <p>这里的 <code>path[i][j]</code> 存的是<strong>中转点</strong>，不是 Dijkstra、BFS 中的直接前驱，二者不能用同一种回溯方式。</p>
 <h4 id="section-34"><strong>复杂度</strong>：</h4>
-<p>$$
+<div class="math-display">$$
 \text{时间复杂度}=O(\lvert V\rvert^3),\qquad
 \text{空间复杂度}=O(\lvert V\rvert^2)
-$$</p>
+$$</div>
 <h4 id="section-35"><strong>适用范围与易错点</strong>：</h4>
 <ul>
 <li>可以处理负权边；若存在负权回路，则某些顶点对之间不存在有限最短路，因为可以反复绕环使路径权值无限减小。</li>
@@ -581,10 +581,10 @@ $$</p>
 </ul>
 <h4 id="section-36"><strong>三顶点更新示例</strong>：</h4>
 <p>初始有 $V_0\to V_1=1$、$V_0\to V_2=7$、$V_1\to V_2=-5$。当允许 $V_1$ 作为中转点时：</p>
-<p>$$
+<div class="math-display">$$
 A[0][2]=\min(7,\ 1+(-5))=-4,
 \qquad path[0][2]=1
-$$</p>
+$$</div>
 <p>因此 $V_0\to V_2$ 的最短路径从直接边改为 $V_0\to V_1\to V_2$。这正是三重循环每次更新一个矩阵元素的含义。</p>
 <h3 id="section-37">23.2.5 三种最短路算法对比</h3>
 <div class="note-table-scroll"><table>
@@ -654,9 +654,9 @@ $$</p>
 <p>根结点 <code>*</code> 的两个孩子分别是共享的 <code>+</code> 结点和 <code>/</code> 结点；<code>/</code> 的左孩子再次指向同一个 <code>+</code> 结点。图中的共享是“复用同一顶点”，不是把相同子表达式复制两份。</p>
 </blockquote>
 <p>图右侧的完整表达式为：</p>
-<p>$$
+<div class="math-display">$$
 \bigl((a+b)\cdot(b\cdot(c+d))+(c+d)\cdot e\bigr)\cdot\bigl((c+d)\cdot e\bigr)
-$$</p>
+$$</div>
 <p>构图时，三个出现位置的 $(c+d)$ 合并为同一个 <code>+</code> 顶点；两处 $(c+d)\cdot e$ 合并为同一个 <code>*</code> 顶点。最终保留 $a,b,c,d,e$ 五个操作数顶点、三个不同的加法顶点和四个不同的乘法顶点，共 $12$ 个顶点。这里合并的是<strong>运算符及其有序孩子均相同</strong>的子表达式，而不是把所有 <code>+</code> 或所有 <code>*</code> 无条件合并。</p>
 <blockquote>
 <p><strong>WARNING</strong> · 边方向语义不要混淆
@@ -707,9 +707,9 @@ $$</p>
 <li>若 <code>count &lt; G.vexnum</code>，剩余顶点全部存在前驱，说明图中有环，拓扑排序失败。</li>
 <li>邻接表中每个顶点和每条弧至多处理一次：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert+\lvert E\rvert)
-$$</p>
+$$</div>
 <ul>
 <li>若用邻接矩阵扫描出边，复杂度为 $O(\lvert V\rvert^2)$。</li>
 <li>每轮可选的入度为 $0$ 顶点可能不止一个，因此拓扑序一般<strong>不唯一</strong>。</li>
@@ -803,9 +803,9 @@ bool ReverseTopologicalSort(Graph G) {
 | $l(i)$ | 活动 $a_i$ 的最迟开始时间 | 不拖延工期的最晚开工时刻 | $l(i)=vl(k)-w(j,k)$ |
 | $d(i)$ | 活动 $a_i$ 的时间余量 | 可延误但不影响总工期的时间 | $d(i)=l(i)-e(i)$ |</p>
 <h4 id="section-55"><strong>关键活动与关键路径</strong>：</h4>
-<p>$$
+<div class="math-display">$$
 d(i)=0\iff e(i)=l(i)
-$$</p>
+$$</div>
 <ul>
 <li>余量为 $0$ 的活动是<strong>关键活动</strong>，不能延误。</li>
 <li>由关键活动连续构成的源点到汇点路径是<strong>关键路径</strong>。</li>
@@ -818,9 +818,9 @@ $$</p>
 <li>初始令各事件的 $ve=0$，源点自然为 $ve(\text{source})=0$。</li>
 <li>按拓扑序扫描每条活动弧 $\langle v_j,v_k\rangle$：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 ve(k)=\max\bigl(ve(k),\ ve(j)+w(j,k)\bigr)
-$$</p>
+$$</div>
 <ul>
 <li>汇点的 $ve$ 即工程最短完成时间。</li>
 </ul>
@@ -829,18 +829,18 @@ $$</p>
 <li>初始令所有事件的 $vl$ 等于工程总工期，即汇点的 $ve$。</li>
 <li>按逆拓扑序扫描活动弧：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 vl(j)=\min\bigl(vl(j),\ vl(k)-w(j,k)\bigr)
-$$</p>
+$$</div>
 <h4 id="section-59"><strong>第三步：逐活动求 $e,l,d$</strong></h4>
 <p>对每条活动弧 $\langle v_j,v_k\rangle$：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-e(i)&amp;=ve(j)\
-l(i)&amp;=vl(k)-w(j,k)\
+e(i)&amp;=ve(j)\\
+l(i)&amp;=vl(k)-w(j,k)\\
 d(i)&amp;=l(i)-e(i)
 \end{aligned}
-$$</p>
+$$</div>
 <p>最后标记 $d(i)=0$ 的活动，并从源点到汇点连接它们，得到全部关键路径。</p>
 <h4 id="section-60"><strong>数值例题：完整计算 $ve/vl/e/l/d$</strong></h4>
 <pre class="mermaid">flowchart LR
@@ -854,9 +854,9 @@ $$</p>
     linkStyle 1,3,5,6 stroke:#e53935,stroke-width:3px
 </pre>
 <p>正向计算时，例如：</p>
-<p>$$
-ve(3)=\max{ve(1)+2,\ ve(2)+4}=\max{5,6}=6
-$$</p>
+<div class="math-display">$$
+ve(3)=\max\{ve(1)+2,\ ve(2)+4\}=\max\{5,6\}=6
+$$</div>
 <p>最终得到：</p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -883,9 +883,9 @@ $$</p>
 </tbody>
 </table></div>
 <p>工程总工期为 $ve(5)=11$。再令 $vl(5)=11$ 并逆向计算，例如：</p>
-<p>$$
-vl(1)=\min{vl(3)-2,\ vl(4)-3}=\min{4,5}=4
-$$</p>
+<div class="math-display">$$
+vl(1)=\min\{vl(3)-2,\ vl(4)-3\}=\min\{4,5\}=4
+$$</div>
 <div class="note-table-scroll"><table>
 <thead>
 <tr>
@@ -990,10 +990,10 @@ $$</p>
 </tbody>
 </table></div>
 <p>所以关键活动为 $a_2,a_4,a_6,a_7$，关键路径为：</p>
-<p>$$
+<div class="math-display">$$
 v_0\to v_2\to v_3\to v_4\to v_5,
 \qquad 2+4+2+3=11
-$$</p>
+$$</div>
 <h4 id="section-61"><strong>题型：求关键路径</strong></h4>
 <h4 id="section-62">第一部分：解题模板</h4>
 <ol>

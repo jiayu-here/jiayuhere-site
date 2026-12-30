@@ -199,24 +199,24 @@
 <li>光缆铺设成本很高，工程上会在一根光缆放入尽可能多根光纤，并对每根光纤用 DWDM，以提高总容量。</li>
 </ul>
 <p>若一条光缆有 $N$ 根光纤，每根基础速率为 $R$，每根做 $M$ 倍波分复用：</p>
-<p>$$R_{total}=N\times M\times R$$</p>
-<p>例：100 根 $2.5,Gb/s$ 光纤，每根 40 路 DWDM：</p>
-<p>$$100\times40\times2.5,Gb/s=10000,Gb/s=10,Tb/s$$</p>
+<div class="math-display">$$R_{total}=N\times M\times R$$</div>
+<p>例：100 根 $2.5\,Gb/s$ 光纤，每根 40 路 DWDM：</p>
+<div class="math-display">$$100\times40\times2.5\,Gb/s=10000\,Gb/s=10\,Tb/s$$</div>
 <h2 id="section-5">2.5 码分复用 CDM / CDMA</h2>
 <p><strong>码分复用</strong>（CDM）用彼此正交的码片序列分离叠加信号；把这一思想用于多个用户共享介质时称<strong>码分多址</strong>（CDMA）。教材常把二者并称，但严格说 CDMA 是 CDM 思想的多址应用。各用户可在<strong>同一时间、同一频带</strong>传输。</p>
 <p>CDMA 建立在扩频通信思想上，早期用于军用通信，信号频谱呈噪声状且抗干扰能力较强，后来广泛用于民用移动通信。实际系统还需同步、功率控制和相应扩频/解扩处理，不能只靠“看起来像噪声”就自动获得保密性。</p>
 <h3 id="section-6">2.5.1 码片与正交性</h3>
 <p>把一个比特时间划分为 $m$ 个更短的<strong>码片</strong>（chip）；材料说明工程示例中的 $m$ 常取 64 或 128，为便于手算则常取 8。每个用户不仅要分配不同的码片序列，理想教材模型还要求不同用户码彼此正交；实际系统至少需要足够低的互相关，仅“唯一/不同”不能保证可分离。将码片的 <code>0/1</code> 常记为 $-1/+1$ 后，定义规格化相关值：</p>
-<p>$$\rho(\mathbf A,\mathbf B)=\frac{1}{m}\sum_{i=1}^{m}A_iB_i$$</p>
+<div class="math-display">$$\rho(\mathbf A,\mathbf B)=\frac{1}{m}\sum_{i=1}^{m}A_iB_i$$</div>
 <p>不同用户的码满足 $\rho(\mathbf A,\mathbf B)=0$，表示两码正交；同一用户码满足 $\rho(\mathbf A,\mathbf A)=1$，与自身反码满足 $\rho(\mathbf A,-\mathbf A)=-1$。发送 bit <code>1</code> 时发送本用户码片向量，发送 bit <code>0</code> 时发送其反码 $-\mathbf{A}$。</p>
 <p>原页的 8 码片正交示例可逐位验证：A=<code>01011001</code>、B=<code>00110101</code>，按 <code>0→−1、1→+1</code> 转成向量后，8 个分量的乘积依次为 $1,-1,-1,1,-1,-1,1,1$，求和为 0，故 $\rho(\mathbf A,\mathbf B)=0/8=0$。这里仅“码串不同”不足以推出正交，必须实际验算内积。</p>
 <h3 id="section-7">2.5.2 叠加与解码</h3>
 <p>若多用户同时发送，信道中接收到的向量是各用户发送码片向量的线性叠加。要恢复用户 A 的 bit，就与 A 的码片做规格化内积：</p>
-<p>$$\rho(\mathbf R,\mathbf A)=\frac1m\sum_{i=1}^{m}R_iA_i=\begin{cases}
-+1,&amp;\text{A 发送 1}\
--1,&amp;\text{A 发送 0}\
+<div class="math-display">$$\rho(\mathbf R,\mathbf A)=\frac1m\sum_{i=1}^{m}R_iA_i=\begin{cases}
++1,&amp;\text{A 发送 1}\\
+-1,&amp;\text{A 发送 0}\\
 0,&amp;\text{A 未发送}
-\end{cases}$$</p>
+\end{cases}$$</div>
 <p>其他用户因与 A 正交，内积贡献为 0，理论上被消除。</p>
 <h3 id="section-8">题型：<a class="note-concept-tag" href="/en/notes/?tag=%23CDMA">#CDMA</a> 向量计算</h3>
 <h4 id="section-9">第一部分：步骤</h4>
@@ -227,11 +227,11 @@
 </ol>
 <h4 id="section-10">源资料例题</h4>
 <p>2014 年例题给出 A、B、C 的 4 码片序列，并让 C 从收到的 12 个分量中恢复 A 的 3 bit 数据。先按每 4 个分量切分：</p>
-<p>$$\mathbf R_1=(2,0,2,0),\quad\mathbf R_2=(0,-2,0,-2),\quad\mathbf R_3=(0,2,0,2)$$</p>
+<div class="math-display">$$\mathbf R_1=(2,0,2,0),\quad\mathbf R_2=(0,-2,0,-2),\quad\mathbf R_3=(0,2,0,2)$$</div>
 <p>对 A 的码片 $\mathbf A=(1,1,1,1)$ 分别做规格化内积。这里直接展开 $\frac14\sum_i R_{j,i}A_i$，避免把已经规格化的“点积”再次除以码长：</p>
-<p>$$\frac14(2+0+2+0)=1,\qquad
+<div class="math-display">$$\frac14(2+0+2+0)=1,\qquad
 \frac14(0-2+0-2)=-1,\qquad
-\frac14(0+2+0+2)=1$$</p>
+\frac14(0+2+0+2)=1$$</div>
 <p>因此 A 依次发送 <code>1、0、1</code>，答案为 <code>101</code>。关键不是直接观察叠加向量的正负，而是先按码长分组，再与目标用户码片做规格化内积。</p>
 <h4 id="section-11">第二部分：易错点</h4>
 <ul>

@@ -125,7 +125,7 @@
   </header>
 <main id="main" tabindex="-1">
     <article class="article-page">
-      <header class="article-header container"><a class="back-link" href="../index.html" data-notes-back-link>← 返回学习笔记</a><h1>Lecture 21：图的存储及其操作</h1><p class="article-lead">408 学习笔记：Lecture 21：图的存储及其操作。保留原有知识内容、公式与图示；有对应原件时提供查看和下载入口。</p><div class="article-meta"><span class="record-meta"><span class="record-category">408 计算机</span><span class="record-date"><span>记录日期</span><time datetime="2026-07-14">2026-07-14</time></span></span><span>约 22 分钟阅读</span><div class="tag-list" role="list" aria-label="内容标签"><span role="listitem">408</span><span role="listitem">数据结构</span></div></div><div class="button-row note-source-controls">
+      <header class="article-header container"><a class="back-link" href="../index.html" data-notes-back-link>← 返回学习笔记</a><h1>Lecture 21：图的存储及其操作</h1><p class="article-lead">408 学习笔记：Lecture 21：图的存储及其操作。保留原有知识内容、公式与图示；有对应原件时提供查看和下载入口。</p><div class="article-meta"><span class="record-meta"><span class="record-category">408 计算机</span><span class="record-date"><span>记录日期</span><time datetime="2026-07-14">2026-07-14</time></span></span><span>约 23 分钟阅读</span><div class="tag-list" role="list" aria-label="内容标签"><span role="listitem">408</span><span role="listitem">数据结构</span></div></div><div class="button-row note-source-controls">
         <a class="button secondary-button" href="/assets/408/originals/fe50fa713f08.pdf" target="_blank" rel="noreferrer">查看原始 PDF</a>
         <a class="button secondary-button" href="/assets/408/originals/fe50fa713f08.pdf" download="Lecture 21：图的存储及其操作.pdf">下载原件</a>
       </div></header>
@@ -139,13 +139,13 @@
 <p>描述：设图 $G=(V,E)$ 有 $n$ 个顶点，依次编号为 $v_1,v_2,\cdots,v_n$。用一个 $n\times n$ 的二维数组 $A$ 记录任意两个顶点间是否有边，则 $A$ 称为图 $G$ 的邻接矩阵。</p>
 </blockquote>
 <p>对于不带权图：</p>
-<p>$$
+<div class="math-display">$$
 A[i][j]=
 \begin{cases}
-1,&amp;\text{若 }(v_i,v_j)\text{ 或 }\langle v_i,v_j\rangle\in E(G)\
+1,&amp;\text{若 }(v_i,v_j)\text{ 或 }\langle v_i,v_j\rangle\in E(G)\\
 0,&amp;\text{若 }(v_i,v_j)\text{ 或 }\langle v_i,v_j\rangle\notin E(G)
 \end{cases}
-$$</p>
+$$</div>
 <ul>
 <li>无向图的边 $(v_i,v_j)$ 没有方向，因此 $A[i][j]=A[j][i]$。</li>
 <li>有向图的弧 $\langle v_i,v_j\rangle$ 有方向；矩阵第 $i$ 行第 $j$ 列表示从 $v_i$ 指向 $v_j$。</li>
@@ -157,9 +157,9 @@ $$</p>
 <p>图中顶点顺序固定为 $A,B,C,D,E,F$。无向图的矩阵关于主对角线对称；有向图的第 $i$ 行记录从 $v_i$ 发出的弧，因此一般不对称。</p>
 </blockquote>
 <h4 id="section-4"><strong>空间复杂度</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E5%A4%8D%E6%9D%82%E5%BA%A6">#邻接矩阵复杂度</a></h4>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert^2)
-$$</p>
+$$</div>
 <ul>
 <li>数组大小只取决于顶点数 $\lvert V\rvert$，与实际边数 $\lvert E\rvert$ 无关。</li>
 <li>因此邻接矩阵适合<strong>稠密图</strong>；稀疏图会保存大量 $0$，空间浪费明显。</li>
@@ -197,29 +197,29 @@ $$</p>
 </table></div>
 <h3 id="section-6">21.1.2 有向图、无向图与度</h3>
 <h4 id="section-7"><strong>无向图</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E6%97%A0%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#无向图邻接矩阵</a></h4>
-<p>在<strong>无自环的无向图</strong>中，第 $i$ 个顶点的度等于第 $i$ 行（也等于第 $i$ 列）非零元素的个数：</p>
-<p>$$
+<p>以下求和公式使用 $0/1$ 邻接矩阵。在<strong>无自环的无向图</strong>中，第 $i$ 个顶点的度等于第 $i$ 行（也等于第 $i$ 列）中 $1$ 的个数：</p>
+<div class="math-display">$$
 \operatorname{TD}(v_i)=\sum_{j=1}^{n} A[i][j]
-$$</p>
+$$</div>
 <h4 id="section-8"><strong>有向图</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E6%9C%89%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5">#有向图邻接矩阵</a></h4>
 <p>对有向图：</p>
-<p>$$
+<div class="math-display">$$
 \operatorname{OD}(v_i)=\sum_{j=1}^{n} A[i][j]
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 \operatorname{ID}(v_i)=\sum_{j=1}^{n} A[j][i]
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 \operatorname{TD}(v_i)=\operatorname{OD}(v_i)+\operatorname{ID}(v_i)
-$$</p>
+$$</div>
 <ul>
 <li>第 $i$ 行非零元素个数是 $v_i$ 的<strong>出度</strong>。</li>
 <li>第 $i$ 列非零元素个数是 $v_i$ 的<strong>入度</strong>。</li>
 <li>求度、入度或出度都要扫描一行或一列，时间复杂度均为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert)
-$$</p>
+$$</div>
 <blockquote>
 <p><strong>WARNING</strong> · 自环的计数口径
 若题目允许自环，无向自环对顶点的度贡献 $2$，不能只把对角线上的一个非零元素计作 $1$；有向自环则对入度、出度各贡献 $1$。408 题目若未特别说明，通常讨论简单图。</p>
@@ -229,13 +229,13 @@ $$</p>
 <p>描述：带权图（网）的邻接矩阵仍是二维数组，只是将原来的 $1$ 改为边的权值。</p>
 </blockquote>
 <p>在最短路径等算法中通常约定：</p>
-<p>$$
+<div class="math-display">$$
 A[i][j]=
 \begin{cases}
-w_{ij},&amp;\text{若存在从 }v_i\text{ 到 }v_j\text{ 的边，权值为 }w_{ij}\
+w_{ij},&amp;\text{若存在从 }v_i\text{ 到 }v_j\text{ 的边，权值为 }w_{ij}\\
 \infty,&amp;\text{若 }v_i\text{ 到 }v_j\text{ 无边}
 \end{cases}
-$$</p>
+$$</div>
 <ul>
 <li>主对角线通常取 $0$，表示顶点到自身的路径长度为 $0$。</li>
 <li>不能把“不存在的边”也写为 $0$，否则会和权值为 $0$ 的边混淆；因此常使用 $\infty$。</li>
@@ -247,13 +247,13 @@ $$</p>
 <p>描述：设图 $G$ 的邻接矩阵为 $A$，矩阵元素为 $0/1$，则 $A^k$ 的元素 $A^k[i][j]$ 等于从顶点 $i$ 到顶点 $j$ 的、长度为 $k$ 的<strong>游走（walk）数目</strong>。</p>
 </blockquote>
 <p>矩阵乘法展开为：</p>
-<p>$$
+<div class="math-display">$$
 A^2[i][j]=\sum_{r=1}^{n} A[i][r]A[r][j]
-$$</p>
+$$</div>
 <p>其中每一个乘积项 $A[i][r]A[r][j]$ 对应一条：</p>
-<p>$$
+<div class="math-display">$$
 v_i\rightarrow v_r\rightarrow v_j
-$$</p>
+$$</div>
 <p>的长度为 $2$ 的游走。</p>
 <blockquote>
 <p><strong>IMPORTANT</strong> · 路径与游走
@@ -262,9 +262,9 @@ $$</p>
 <p>这里还默认无平行边：$0/1$ 矩阵只记录两点是否相邻。若多重图要把不同平行边看作不同的游走，矩阵元素应记录对应顶点间的边数，而不能仍只写 $0/1$。</p>
 <h4 id="section-12"><strong>课件例子</strong>：</h4>
 <p>若顶点为 $A,B,C,D$，则：</p>
-<p>$$
+<div class="math-display">$$
 A^2[1][4]=a_{1,1}a_{1,4}+a_{1,2}a_{2,4}+a_{1,3}a_{3,4}+a_{1,4}a_{4,4}=1
-$$</p>
+$$</div>
 <p>表示从 $A$ 到 $D$ 恰好有 $1$ 条长度为 $2$ 的游走，即 $A\to B\to D$。本例邻接矩阵为：</p>
 <div class="note-table-scroll"><table>
 <thead>
@@ -391,42 +391,42 @@ typedef struct {
 <li>在 $v_j$ 的边表中写入 $i$。</li>
 </ul>
 <p>所以无向图共有：</p>
-<p>$$
+<div class="math-display">$$
 2\lvert E\rvert
-$$</p>
+$$</div>
 <p>个边表结点，整体空间复杂度为：</p>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert+2\lvert E\rvert)
-$$</p>
+$$</div>
 <p>在渐近意义上也可写为 $O(\lvert V\rvert+\lvert E\rvert)$，但在判断“边表结点数”时必须答 $2\lvert E\rvert$。</p>
 <h4 id="section-22"><strong>求度</strong>：</h4>
 <p>无向图中，顶点 $v_i$ 的边表长度就是其度：</p>
-<p>$$
+<div class="math-display">$$
 \operatorname{TD}(v_i)=\text{第 }i\text{ 条边表的结点个数}
-$$</p>
+$$</div>
 <h3 id="section-23">21.2.3 有向图的邻接表</h3>
 <h4 id="section-24"><strong>存储规则</strong>：<a class="note-concept-tag" href="/notes/?tag=%23%E6%9C%89%E5%90%91%E5%9B%BE%E9%82%BB%E6%8E%A5%E8%A1%A8">#有向图邻接表</a></h4>
 <p>对于有向弧：</p>
-<p>$$
+<div class="math-display">$$
 \langle v_i,v_j\rangle
-$$</p>
+$$</div>
 <p>只在弧尾 $v_i$ 的边表中写入 $j$。因此有向图共有：</p>
-<p>$$
+<div class="math-display">$$
 \lvert E\rvert
-$$</p>
+$$</div>
 <p>个边表结点，空间复杂度为：</p>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert+\lvert E\rvert)
-$$</p>
+$$</div>
 <h4 id="section-25"><strong>度的获取</strong>：</h4>
 <ul>
 <li>顶点 $v_i$ 的边表长度就是其<strong>出度</strong>。</li>
 <li>若只使用普通邻接表，入边分散在其他顶点的边表中；求 $v_i$ 的入度需要访问全部顶点表头并遍历所有边表。</li>
 <li>因而求某个顶点入度的时间复杂度为：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert+\lvert E\rvert)
-$$</p>
+$$</div>
 <p>若另外建立<strong>逆邻接表</strong>，每条弧改为挂在弧头顶点之后，则可直接枚举入边、计算入度，但枚举出边会变得不便；十字链表相当于把两种方向的链同时保留下来。</p>
 <p><a class="note-image-link" href="/assets/408/images/90a61956aedf.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L21-邻接表示例.png"><img class="note-image" src="/assets/408/images/90a61956aedf.png" alt="DS-L21-邻接表示例.png" width="1232" height="739" loading="lazy" decoding="async"></a></p>
 <blockquote>
@@ -573,18 +573,18 @@ typedef struct {
 </tbody>
 </table></div>
 <p>对于弧：</p>
-<p>$$
+<div class="math-display">$$
 \langle v_i,v_j\rangle
-$$</p>
+$$</div>
 <ul>
 <li><code>tailvex=i</code>，<code>headvex=j</code>。</li>
 <li>它通过 <code>tlink</code> 接到 $v_i$ 的出弧链。</li>
 <li>它通过 <code>hlink</code> 接到 $v_j$ 的入弧链。</li>
 </ul>
 <h4 id="section-37"><strong>空间复杂度</strong>：</h4>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert+\lvert E\rvert)
-$$</p>
+$$</div>
 <p><a class="note-image-link" href="/assets/408/images/02d2e31afe45.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L21-十字链表.png"><img class="note-image" src="/assets/408/images/02d2e31afe45.png" alt="DS-L21-十字链表.png" width="1220" height="667" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>读图时从顶点结点的 <code>firstout</code> 沿 <code>tlink</code> 走，可枚举同一弧尾的全部出弧；从 <code>firstin</code> 沿 <code>hlink</code> 走，可枚举同一弧头的全部入弧。一条弧结点同时出现在这两条逻辑链中，但物理上只存一份。</p>
@@ -648,9 +648,9 @@ $$</p>
 </tbody>
 </table></div>
 <h4 id="section-41"><strong>空间复杂度</strong>：</h4>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert+\lvert E\rvert)
-$$</p>
+$$</div>
 <h4 id="section-42"><strong>优势与限制</strong>：</h4>
 <ul>
 <li>每条无向边只保存一次，不再像普通无向邻接表那样保存两份边表结点。</li>
@@ -777,18 +777,18 @@ $$</p>
 <h3 id="section-48">21.4.2 判断邻接：<code>Adjacent(G, x, y)</code></h3>
 <h4 id="section-49"><strong>邻接矩阵</strong>：</h4>
 <p>直接检查矩阵元素：</p>
-<p>$$
+<div class="math-display">$$
 A[x][y]
-$$</p>
+$$</div>
 <p>故无论有向图还是无向图，时间复杂度均为：</p>
-<p>$$
+<div class="math-display">$$
 O(1)
-$$</p>
+$$</div>
 <h4 id="section-50"><strong>邻接表</strong>：</h4>
 <p>在顶点 $x$ 的边表中顺序查找 $y$。有向图检查的是 $x$ 的出边表，复杂度为 $O(\operatorname{OD}(x))$；无向图为 $O(\deg(x))$。最坏情况下课件统一记为：</p>
-<p>$$
+<div class="math-display">$$
 O(\lvert V\rvert)
-$$</p>
+$$</div>
 <p>在简单图中，度或出度最多为 $\lvert V\rvert-1$，所以最坏为 $O(\lvert V\rvert)$。</p>
 <h3 id="section-51">21.4.3 列出邻接边：<code>Neighbors(G, x)</code></h3>
 <div class="note-table-scroll"><table>
@@ -844,9 +844,9 @@ $$</p>
 <li>新增一个顶点表头，将 <code>first</code> 置空即可。</li>
 <li>时间复杂度：</li>
 </ul>
-<p>$$
+<div class="math-display">$$
 O(1)
-$$</p>
+$$</div>
 <p><a class="note-image-link" href="/assets/408/images/96ef2d34822e.png" target="_blank" rel="noreferrer" aria-label="打开原图: DS-L21-插入顶点.png"><img class="note-image" src="/assets/408/images/96ef2d34822e.png" alt="DS-L21-插入顶点.png" width="978" height="760" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>新顶点 $X$ 暂时没有关联边，所以对应的新行和新列都为 $0$；带权图则应填入约定的无边标记，并将对角线按题意设为 $0$。</p>
@@ -954,9 +954,9 @@ $$</p>
 </ul>
 <h4 id="section-65"><strong>题型二：由邻接矩阵求度</strong></h4>
 <ul>
-<li>无自环无向图：数任一行的非零元素；若允许自环，主对角线上的自环对度贡献 $2$。</li>
-<li>有向图：行和为出度，列和为入度，二者和为总度。</li>
-<li>注意权值不为 $0$ 的带权图依旧按“是否有边”计数，而不是把权值相加。</li>
+<li>无自环无向图：在 $0/1$ 矩阵中，数目标顶点所在行的 $1$。若允许自环，每条无向自环对度贡献 $2$。</li>
+<li>有向图：在 $0/1$ 矩阵中，目标顶点的行和为出度，列和为入度，二者之和为总度。</li>
+<li>带权图按实际存在的边计数，零权边也算一条；无边标记不算边，用来表示零长度路径的对角线 $0$ 本身不代表自环。不要对权值求和。</li>
 </ul>
 <h4 id="section-66"><strong>题型三：邻接矩阵幂的含义</strong></h4>
 <ul>
@@ -986,7 +986,7 @@ $$</p>
 </tr>
 <tr>
 <td>无向图矩阵</td>
-<td>固定顶点次序后为对称矩阵；无自环时第 $i$ 行非零数等于 $v_i$ 的度</td>
+<td>固定顶点次序后为对称矩阵；在无自环的 $0/1$ 矩阵中，第 $i$ 行中 $1$ 的个数等于 $v_i$ 的度</td>
 </tr>
 <tr>
 <td>有向图矩阵</td>

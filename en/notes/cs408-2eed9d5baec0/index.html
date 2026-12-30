@@ -324,38 +324,42 @@ int Index_KMP(SString S, SString T) {
 </ul>
 <p><strong>返回值</strong></p>
 <ul>
-<li>若：
-$$
-j&gt;T.length
-$$
-说明模式串匹配完成。</li>
-<li>匹配开始位置为：
-$$
-i-T.length
-$$</li>
-<li>若没有匹配成功，返回：
-$$
-0
-$$</li>
+<li>若：</li>
 </ul>
+<div class="math-display">$$
+j&gt;T.length
+$$</div>
+<p>说明模式串匹配完成。</p>
+<ul>
+<li>匹配开始位置为：</li>
+</ul>
+<div class="math-display">$$
+i-T.length
+$$</div>
+<ul>
+<li>若没有匹配成功，返回：</li>
+</ul>
+<div class="math-display">$$
+0
+$$</div>
 <h3 id="section-12">14.3.3 算法性能</h3>
 <p>设：</p>
 <ul>
 <li>主串长度为 $n$；</li>
 <li>模式串长度为 $m$。</li>
 </ul>
-<p>求 <code>next</code> 数组的时间复杂度：
-$$
+<p>求 <code>next</code> 数组的时间复杂度：</p>
+<div class="math-display">$$
 O(m)
-$$</p>
-<p>模式匹配过程最坏时间复杂度：
-$$
+$$</div>
+<p>模式匹配过程最坏时间复杂度：</p>
+<div class="math-display">$$
 O(n)
-$$</p>
-<p>KMP 总时间复杂度：
-$$
+$$</div>
+<p>KMP 总时间复杂度：</p>
+<div class="math-display">$$
 O(n+m)
-$$</p>
+$$</div>
 <p><strong>注意</strong></p>
 <ul>
 <li>KMP 主要用于解决主串与模式串的匹配问题。</li>
@@ -386,10 +390,10 @@ $$</p>
 <p>最长相等非空真前缀与真后缀为：</p>
 <pre><code class="language-text">ab
 </code></pre>
-<p>长度为：
-$$
+<p>长度为：</p>
+<div class="math-display">$$
 2
-$$</p>
+$$</div>
 <h3 id="section-17">14.4.2 next 的本质</h3>
 <p>求 <code>next</code> 数组的本质：</p>
 <ul>
@@ -398,25 +402,27 @@ $$</p>
 <li>找这个子串的最长相等非空真前缀与真后缀；</li>
 <li><code>next[j]</code> 等于该最长相等真前后缀的长度加 $1$；若不存在，则把长度视为 $0$。</li>
 </ul>
-<p>公式：
-$$
+<p>公式：</p>
+<div class="math-display">$$
 next[j]=\text{最长相等非空真前缀与真后缀长度}+1
-$$</p>
-<p>特别地：
-$$
+$$</div>
+<p>特别地：</p>
+<div class="math-display">$$
 next[1]=0
-$$</p>
+$$</div>
 <p><strong>固定规则</strong></p>
 <ul>
-<li>对任意非空模式串，第 $1$ 个字符不匹配时，只能匹配下一个子串：
-$$
-next[1]=0
-$$</li>
-<li>当模式串长度至少为 $2$ 时，第 $2$ 个字符不匹配后应尝试匹配模式串第 $1$ 个字符：
-$$
-next[2]=1
-$$</li>
+<li>对任意非空模式串，第 $1$ 个字符不匹配时，只能匹配下一个子串：</li>
 </ul>
+<div class="math-display">$$
+next[1]=0
+$$</div>
+<ul>
+<li>当模式串长度至少为 $2$ 时，第 $2$ 个字符不匹配后应尝试匹配模式串第 $1$ 个字符：</li>
+</ul>
+<div class="math-display">$$
+next[2]=1
+$$</div>
 <h3 id="section-18">14.4.3 手算方法</h3>
 <h3 id="section-19">题型：<a class="note-concept-tag" href="/en/notes/?tag=%23%E6%B1%82next%E6%95%B0%E7%BB%84">#求next数组</a></h3>
 <h4 id="section-20">第一部分：解题方法</h4>
@@ -563,10 +569,12 @@ $$</li>
 </ul>
 <p><strong>规则</strong></p>
 <ul>
-<li><code>nextval[1]</code> 直接写：
-$$
+<li><code>nextval[1]</code> 直接写：</li>
+</ul>
+<div class="math-display">$$
 0
-$$</li>
+$$</div>
+<ul>
 <li>从第 $2$ 个位置开始：
 <ul>
 <li>若 <code>T.ch[next[j]] == T.ch[j]</code>，则：</li>
@@ -700,11 +708,11 @@ for (int j = 2; j &lt;= T.length; j++) {
 <li>朴素匹配失败后，主串指针可能回退。</li>
 <li>KMP 利用模式串的 <code>next</code> 数组，让主串指针不回退。</li>
 <li>已匹配成功的主串前缀不随主串指针回退而整段重比；当前失配位置仍可能与回退后的另一个模式串字符继续比较。</li>
-<li>因此匹配过程最坏时间复杂度降为：
-$$
-O(n)
-$$</li>
+<li>因此匹配过程最坏时间复杂度降为：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <h4 id="section-36">第三部分：知识点复盘</h4>
 <ul>
 <li>KMP 的核心不是换了比较方式，而是换了失败后的回退方式。</li>
@@ -746,10 +754,12 @@ $$</li>
 <li><code>next</code> 数组只和模式串有关。</li>
 <li>对非空模式串，<code>next[1]=0</code>；当模式串长度至少为 $2$ 时，<code>next[2]=1</code>。</li>
 <li><code>next[j]</code> 等于前 $j-1$ 个字符组成子串的最长相等非空真前缀与真后缀长度加 $1$；不存在时长度按 $0$ 计。</li>
-<li>KMP 总时间复杂度：
-$$
+<li>KMP 总时间复杂度：</li>
+</ul>
+<div class="math-display">$$
 O(n+m)
-$$</li>
+$$</div>
+<ul>
 <li><code>nextval</code> 用来避免回退后再次比较必然失败的字符。</li>
 </ul>
 <p><strong>易错点</strong></p>

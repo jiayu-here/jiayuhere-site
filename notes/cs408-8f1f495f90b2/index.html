@@ -134,13 +134,13 @@
 </blockquote>
 <h2 id="section-1">5.1 不良关系模式的问题</h2>
 <p>课件把学生、系、系主任、课程和成绩放在一个关系中：</p>
-<p>$$
+<div class="math-display">$$
 \operatorname{Teaching}(
 \text{学号},\text{姓名},\text{年龄},
 \text{系名},\text{系主任},
 \text{课程名},\text{成绩}
 ).
-$$</p>
+$$</div>
 <p>同一学生选多门课时，姓名、年龄、系名和系主任会重复出现。</p>
 <h3 id="section-2">5.1.1 数据冗余</h3>
 <p>同一事实存储多次，例如每条选课记录都重复学生和院系信息。</p>
@@ -153,21 +153,21 @@ $$</p>
 <p>这些异常的根源不是“表太宽”本身，而是多个不同语义的函数依赖被混放在同一关系模式中。</p>
 <h2 id="section-6">5.2 函数依赖</h2>
 <p>设关系模式：</p>
-<p>$$
+<div class="math-display">$$
 R(U),
-$$</p>
+$$</div>
 <p>$X,Y\subseteq U$。若对 $R$ 的任何合法关系实例，任意两个元组在 $X$ 上取值相同，就必然在 $Y$ 上取值相同，则称 $X$ 函数决定 $Y$：</p>
-<p>$$
+<div class="math-display">$$
 X\rightarrow Y.
-$$</p>
+$$</div>
 <p>也称 $Y$ 函数依赖于 $X$。</p>
 <p>例如：</p>
-<p>$$
+<div class="math-display">$$
 \text{Sno}\rightarrow\text{Sname},
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 \text{Sno}\rightarrow\text{Sdept}.
-$$</p>
+$$</div>
 <p>含义是同一学号不能对应两个不同姓名或院系。</p>
 <blockquote>
 <p><strong>WARNING</strong>
@@ -176,91 +176,91 @@ $$</p>
 <h2 id="section-7">5.3 平凡与非平凡函数依赖</h2>
 <h3 id="section-8">5.3.1 平凡函数依赖</h3>
 <p>若：</p>
-<p>$$
+<div class="math-display">$$
 Y\subseteq X,
-$$</p>
+$$</div>
 <p>则：</p>
-<p>$$
+<div class="math-display">$$
 X\rightarrow Y
-$$</p>
+$$</div>
 <p>是平凡函数依赖，总是成立。</p>
 <p>例如：</p>
-<p>$$
-{\text{StudentID},\text{Name}}
+<div class="math-display">$$
+\{\text{StudentID},\text{Name}\}
 \rightarrow
-{\text{Name}}.
-$$</p>
+\{\text{Name}\}.
+$$</div>
 <h3 id="section-9">5.3.2 非平凡函数依赖</h3>
 <p>若：</p>
-<p>$$
+<div class="math-display">$$
 Y\nsubseteq X,
-$$</p>
+$$</div>
 <p>则 $X\rightarrow Y$ 是非平凡函数依赖。</p>
 <p>若还有：</p>
-<p>$$
+<div class="math-display">$$
 X\cap Y=\varnothing,
-$$</p>
+$$</div>
 <p>则称完全非平凡依赖。</p>
 <p>规范化判定主要关注非平凡函数依赖。</p>
 <h2 id="section-10">5.4 完全与部分函数依赖</h2>
 <h3 id="section-11">5.4.1 完全函数依赖</h3>
 <p>若 $X\rightarrow Y$，且对 $X$ 的任何真子集 $X'$ 都有：</p>
-<p>$$
+<div class="math-display">$$
 X'\nrightarrow Y,
-$$</p>
+$$</div>
 <p>则 $Y$ 完全函数依赖于 $X$，记作：</p>
-<p>$$
+<div class="math-display">$$
 X\xrightarrow{F}Y.
-$$</p>
+$$</div>
 <h3 id="section-12">5.4.2 部分函数依赖</h3>
 <p>若 $X\rightarrow Y$，但存在真子集 $X'\subset X$ 使：</p>
-<p>$$
+<div class="math-display">$$
 X'\rightarrow Y,
-$$</p>
+$$</div>
 <p>则 $Y$ 部分函数依赖于 $X$，记作：</p>
-<p>$$
+<div class="math-display">$$
 X\xrightarrow{P}Y.
-$$</p>
+$$</div>
 <p>例如选课关系的候选码为：</p>
-<p>$$
+<div class="math-display">$$
 (\text{StudentID},\text{CourseID}),
-$$</p>
+$$</div>
 <p>而：</p>
-<p>$$
+<div class="math-display">$$
 \text{StudentID}\rightarrow\text{StudentName},
-$$</p>
+$$</div>
 <p>所以 <code>StudentName</code> 对复合码是部分依赖。</p>
 <p>单属性候选码没有非空真子集，因此不会产生针对该码的部分依赖。</p>
 <h2 id="section-13">5.5 传递函数依赖</h2>
 <p>若：</p>
-<p>$$
+<div class="math-display">$$
 X\rightarrow Y,
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 Y\rightarrow Z,
-$$</p>
+$$</div>
 <p>且 $Y\nrightarrow X$，$Z\nsubseteq Y$，则称 $Z$ 对 $X$ 传递函数依赖：</p>
-<p>$$
+<div class="math-display">$$
 X\xrightarrow{T}Z.
-$$</p>
+$$</div>
 <p>课件例子：</p>
-<p>$$
+<div class="math-display">$$
 \text{学号}\rightarrow\text{系名},
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 \text{系名}\rightarrow\text{系主任名字},
-$$</p>
+$$</div>
 <p>所以：</p>
-<p>$$
+<div class="math-display">$$
 \text{学号}\xrightarrow{T}\text{系主任名字}.
-$$</p>
+$$</div>
 <p>传递依赖会让系主任信息在每个学生元组中重复。</p>
 <h2 id="section-14">5.6 候选码与属性闭包</h2>
 <p>给定函数依赖集 $F$，属性集 $X$ 关于 $F$ 的闭包 $X_F^+$ 是由 $X$ 能函数决定的全部属性。</p>
 <p>若：</p>
-<p>$$
+<div class="math-display">$$
 X_F^+=U,
-$$</p>
+$$</div>
 <p>则 $X$ 是超码；若 $X$ 还没有能决定 $U$ 的真子集，则 $X$ 是候选码。</p>
 <p>闭包计算：</p>
 <ol>
@@ -272,7 +272,7 @@ $$</p>
 <h2 id="section-15">5.7 范式与规范化</h2>
 <p>范式（Normal Form）是评价关系模式规范化程度的理论标准。</p>
 <p>常见层次：</p>
-<p>$$
+<div class="math-display">$$
 \text{1NF}
 \supset
 \text{2NF}
@@ -280,7 +280,7 @@ $$</p>
 \text{3NF}
 \supset
 \text{BCNF}.
-$$</p>
+$$</div>
 <p>更高阶还有 4NF、5NF，分别处理多值依赖和连接依赖。</p>
 <p>规范化是把低级范式的关系模式分解为更高级范式的过程，目标是减少冗余和更新异常。</p>
 <blockquote>
@@ -326,14 +326,14 @@ $$</p>
 );
 </code></pre>
 <p>函数依赖：</p>
-<p>$$
+<div class="math-display">$$
 (\text{StudentID},\text{CourseID})
 \rightarrow\text{StudentName},
-$$</p>
+$$</div>
 <p>同时：</p>
-<p>$$
+<div class="math-display">$$
 \text{StudentID}\rightarrow\text{StudentName}.
-$$</p>
+$$</div>
 <p>所以 <code>StudentName</code> 只依赖复合码的一部分，不符合 2NF。</p>
 <p>分解为：</p>
 <pre><code class="language-sql">CREATE TABLE Students (
@@ -358,9 +358,9 @@ CREATE TABLE StudentCourses (
 </code></pre>
 <h3 id="section-25">5.10.2 正式判定</h3>
 <p>对函数依赖集 $F^+$ 中每个非平凡依赖：</p>
-<p>$$
+<div class="math-display">$$
 X\rightarrow A,
-$$</p>
+$$</div>
 <p>至少满足一项：</p>
 <ol>
 <li>$X$ 是超码；</li>
@@ -377,12 +377,12 @@ $$</p>
 );
 </code></pre>
 <p>存在：</p>
-<p>$$
+<div class="math-display">$$
 \text{StudentID}\rightarrow\text{ClassID},
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 \text{ClassID}\rightarrow\text{ClassName}.
-$$</p>
+$$</div>
 <p>所以 <code>ClassName</code> 传递依赖于 <code>StudentID</code>，不符合 3NF。</p>
 <p>分解为：</p>
 <pre><code class="language-sql">CREATE TABLE Classes (
@@ -403,9 +403,9 @@ CREATE TABLE Students (
 <h2 id="section-28">5.11 BCNF</h2>
 <h3 id="section-29">5.11.1 定义</h3>
 <p>关系模式 $R$ 属于 BCNF，当且仅当对 $F^+$ 中每个非平凡函数依赖：</p>
-<p>$$
+<div class="math-display">$$
 X\rightarrow Y,
-$$</p>
+$$</div>
 <p>$X$ 都是超码。</p>
 <p>口诀：</p>
 <pre><code class="language-text">BCNF：每个非平凡函数依赖的决定因素都是超码
@@ -421,9 +421,9 @@ $$</p>
 );
 </code></pre>
 <p>业务规定每门课程只有一名教师：</p>
-<p>$$
+<div class="math-display">$$
 \text{CourseID}\rightarrow\text{TeacherID}.
-$$</p>
+$$</div>
 <p><code>CourseID</code> 不是超码，所以违反 BCNF。</p>
 <p>可分解为：</p>
 <pre><code class="language-sql">CREATE TABLE Courses (
@@ -445,20 +445,20 @@ CREATE TABLE StudentCourses (
 </blockquote>
 <h3 id="section-31">5.11.3 3NF 但不满足 BCNF 的严格例子</h3>
 <p>设：</p>
-<p>$$
+<div class="math-display">$$
 R(S,C,T),
-$$</p>
+$$</div>
 <p>函数依赖：</p>
-<p>$$
+<div class="math-display">$$
 SC\rightarrow T,
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 T\rightarrow C.
-$$</p>
+$$</div>
 <p>候选码为：</p>
-<p>$$
+<div class="math-display">$$
 SC, ST.
-$$</p>
+$$</div>
 <p>在 $T\rightarrow C$ 中：</p>
 <ul>
 <li>$T$ 不是超码，所以违反 BCNF。</li>
@@ -512,13 +512,13 @@ $$</p>
 <h3 id="section-34">5.13.1 无损连接</h3>
 <p>分解后自然连接应能恢复原关系，不能产生伪元组或丢失合法信息。</p>
 <p>二元分解 $R\to R_1,R_2$ 对函数依赖集 $F$ 无损的常用判据是：</p>
-<p>$$
+<div class="math-display">$$
 (R_1\cap R_2)\rightarrow R_1
-$$</p>
+$$</div>
 <p>或：</p>
-<p>$$
+<div class="math-display">$$
 (R_1\cap R_2)\rightarrow R_2
-$$</p>
+$$</div>
 <p>能由 $F^+$ 推出。</p>
 <h3 id="section-35">5.13.2 依赖保持</h3>
 <p>原函数依赖应尽量能在各子关系内部检查，而不必每次连接多个关系。</p>

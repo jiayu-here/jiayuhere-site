@@ -2,6 +2,19 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { conceptTagsFor408, headingAnchorFor408, render408Markdown } from "./render-408.mjs";
 
+test("408 TeX survives Markdown without introducing headings or links", () => {
+  const matrix = ["$$", "M", "=", "\\begin{bmatrix}a & b\\\\", "c & d\\end{bmatrix}", "$$"].join("\n");
+  const inline = "$a^{[l](i)}=\\|w\\|\\,x_1$";
+  for (const locale of ["zh", "en"]) {
+    const { html, headings } = render408Markdown(["+ Matrix:", matrix, "", "> $$", "> x^2", "> $$", "", "## Result", inline, "", "~~~tex", matrix, "~~~"].join("\n"), locale);
+    assert.deepEqual(headings.map(({ id, text }) => [id, text]), [["section-1", "Result"]]);
+    assert.ok(html.includes('<div class="math-display">' + matrix.replaceAll("&", "&amp;") + "</div>"));
+    assert.ok(html.includes('<blockquote>\n<div class="math-display">$$\nx^2\n$$</div>'));
+    assert.ok(html.includes(inline));
+    assert.ok(html.includes('<code class="language-tex">$$'));
+  }
+});
+
 test("collapsed Obsidian callout keeps its content and closed state", () => {
   const body = "> [!note]- 原始知识网（点击展开）\n> [下载原件](/source.md)\n";
   const html = render408Markdown(body).html;

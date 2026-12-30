@@ -147,11 +147,11 @@
 <ul>
 <li>若线性表第一个元素的存放地址为 $LOC(L)$；</li>
 <li>每个数据元素占用空间大小为 $sizeof(ElemType)$；</li>
-<li>第 $n$ 个元素的存储地址为：
-$$
-LOC(a_n)=LOC(L)+(n-1)\times sizeof(ElemType)
-$$</li>
+<li>第 $n$ 个元素的存储地址为：</li>
 </ul>
+<div class="math-display">$$
+LOC(a_n)=LOC(L)+(n-1)\times sizeof(ElemType)
+$$</div>
 <p><strong>注意</strong></p>
 <ul>
 <li>PDF 中写法类似 <code>LOC(L)+n*数据元素的大小</code>，更严格时要看 $n$ 表示位序还是偏移量：
@@ -412,15 +412,17 @@ void InitList(SeqList &amp;L) {
 </blockquote>
 <p><strong>合法条件</strong></p>
 <ul>
-<li>插入位序必须合法：
-$$
-1\le i\le L.length+1
-$$</li>
-<li>顺序表不能已满：
-$$
-L.length&lt;MaxSize
-$$</li>
+<li>插入位序必须合法：</li>
 </ul>
+<div class="math-display">$$
+1\le i\le L.length+1
+$$</div>
+<ul>
+<li>顺序表不能已满：</li>
+</ul>
+<div class="math-display">$$
+L.length&lt;MaxSize
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>$i=1$：在表头插入。</li>
@@ -484,38 +486,46 @@ bool ListInsert(SqList &amp;L, int i, int e) {
 <h4 id="section-28">第二部分：典型分析</h4>
 <p><strong>最好情况</strong></p>
 <ul>
-<li>在表尾插入：
-$$
-i=n+1
-$$</li>
-<li>不需要移动元素。</li>
-<li>时间复杂度：
-$$
-O(1)
-$$</li>
+<li>在表尾插入：</li>
 </ul>
+<div class="math-display">$$
+i=n+1
+$$</div>
+<ul>
+<li>不需要移动元素。</li>
+<li>时间复杂度：</li>
+</ul>
+<div class="math-display">$$
+O(1)
+$$</div>
 <p><strong>最坏情况</strong></p>
 <ul>
-<li>在表头插入：
-$$
-i=1
-$$</li>
-<li>需要移动 $n$ 个元素。</li>
-<li>时间复杂度：
-$$
-O(n)
-$$</li>
+<li>在表头插入：</li>
 </ul>
+<div class="math-display">$$
+i=1
+$$</div>
+<ul>
+<li>需要移动 $n$ 个元素。</li>
+<li>时间复杂度：</li>
+</ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <p><strong>平均情况</strong></p>
 <ul>
-<li>插入位置可能为：
-$$
+<li>插入位置可能为：</li>
+</ul>
+<div class="math-display">$$
 i=1,2,3,\cdots,n+1
-$$</li>
-<li>假设插入到任意位置的概率相同：
-$$
+$$</div>
+<ul>
+<li>假设插入到任意位置的概率相同：</li>
+</ul>
+<div class="math-display">$$
 p=\frac{1}{n+1}
-$$</li>
+$$</div>
+<ul>
 <li>各位置需要移动元素个数：
 <ul>
 <li>$i=1$：移动 $n$ 次；</li>
@@ -525,21 +535,23 @@ $$</li>
 <li>$i=n+1$：移动 $0$ 次。</li>
 </ul>
 </li>
-<li>平均移动次数：
-$$
+<li>平均移动次数：</li>
+</ul>
+<div class="math-display">$$
 \begin{aligned}
 E
-&amp;=n\cdot\frac{1}{n+1}+(n-1)\cdot\frac{1}{n+1}+\cdots+1\cdot\frac{1}{n+1}+0\cdot\frac{1}{n+1}\
-&amp;=\frac{n+(n-1)+\cdots+1+0}{n+1}\
-&amp;=\frac{\frac{n(n+1)}{2}}{n+1}\
+&amp;=n\cdot\frac{1}{n+1}+(n-1)\cdot\frac{1}{n+1}+\cdots+1\cdot\frac{1}{n+1}+0\cdot\frac{1}{n+1}\\
+&amp;=\frac{n+(n-1)+\cdots+1+0}{n+1}\\
+&amp;=\frac{\frac{n(n+1)}{2}}{n+1}\\
 &amp;=\frac{n}{2}
 \end{aligned}
-$$</li>
-<li>因此平均时间复杂度：
-$$
-O(n)
-$$</li>
+$$</div>
+<ul>
+<li>因此平均时间复杂度：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <h4 id="section-29">第三部分：知识点复盘</h4>
 <ul>
 <li>顺序表插入的核心成本是移动元素。</li>
@@ -556,11 +568,11 @@ $$</li>
 </blockquote>
 <p><strong>合法条件</strong></p>
 <ul>
-<li>删除位序必须合法：
-$$
-1\le i\le L.length
-$$</li>
+<li>删除位序必须合法：</li>
 </ul>
+<div class="math-display">$$
+1\le i\le L.length
+$$</div>
 <p><strong>解释</strong></p>
 <ul>
 <li>删除的是已有元素，所以 $i$ 不能等于 $L.length+1$。</li>
@@ -633,38 +645,46 @@ $$</li>
 <h4 id="section-38">第二部分：典型分析</h4>
 <p><strong>最好情况</strong></p>
 <ul>
-<li>删除表尾元素：
-$$
-i=n
-$$</li>
-<li>不需要移动元素。</li>
-<li>时间复杂度：
-$$
-O(1)
-$$</li>
+<li>删除表尾元素：</li>
 </ul>
+<div class="math-display">$$
+i=n
+$$</div>
+<ul>
+<li>不需要移动元素。</li>
+<li>时间复杂度：</li>
+</ul>
+<div class="math-display">$$
+O(1)
+$$</div>
 <p><strong>最坏情况</strong></p>
 <ul>
-<li>删除表头元素：
-$$
-i=1
-$$</li>
-<li>需要移动 $n-1$ 个元素。</li>
-<li>时间复杂度：
-$$
-O(n)
-$$</li>
+<li>删除表头元素：</li>
 </ul>
+<div class="math-display">$$
+i=1
+$$</div>
+<ul>
+<li>需要移动 $n-1$ 个元素。</li>
+<li>时间复杂度：</li>
+</ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <p><strong>平均情况</strong></p>
 <ul>
-<li>删除位置可能为：
-$$
+<li>删除位置可能为：</li>
+</ul>
+<div class="math-display">$$
 i=1,2,3,\cdots,n
-$$</li>
-<li>假设删除任意位置的概率相同：
-$$
+$$</div>
+<ul>
+<li>假设删除任意位置的概率相同：</li>
+</ul>
+<div class="math-display">$$
 p=\frac{1}{n}
-$$</li>
+$$</div>
+<ul>
 <li>各位置移动次数：
 <ul>
 <li>$i=1$：移动 $n-1$ 次；</li>
@@ -673,21 +693,23 @@ $$</li>
 <li>$i=n$：移动 $0$ 次。</li>
 </ul>
 </li>
-<li>平均移动次数：
-$$
+<li>平均移动次数：</li>
+</ul>
+<div class="math-display">$$
 \begin{aligned}
 E
-&amp;=(n-1)\cdot\frac{1}{n}+(n-2)\cdot\frac{1}{n}+\cdots+1\cdot\frac{1}{n}+0\cdot\frac{1}{n}\
-&amp;=\frac{(n-1)+(n-2)+\cdots+1+0}{n}\
-&amp;=\frac{\frac{n(n-1)}{2}}{n}\
+&amp;=(n-1)\cdot\frac{1}{n}+(n-2)\cdot\frac{1}{n}+\cdots+1\cdot\frac{1}{n}+0\cdot\frac{1}{n}\\
+&amp;=\frac{(n-1)+(n-2)+\cdots+1+0}{n}\\
+&amp;=\frac{\frac{n(n-1)}{2}}{n}\\
 &amp;=\frac{n-1}{2}
 \end{aligned}
-$$</li>
-<li>因此平均时间复杂度：
-$$
-O(n)
-$$</li>
+$$</div>
+<ul>
+<li>因此平均时间复杂度：</li>
 </ul>
+<div class="math-display">$$
+O(n)
+$$</div>
 <h4 id="section-39">第三部分：知识点复盘</h4>
 <ul>
 <li>顺序表删除的核心成本是移动元素。</li>
@@ -743,28 +765,36 @@ $$</li>
 <p><strong>必须掌握</strong></p>
 <ul>
 <li>顺序表是线性表的顺序存储实现。</li>
-<li>顺序表支持随机访问：
-$$
+<li>顺序表支持随机访问：</li>
+</ul>
+<div class="math-display">$$
 O(1)
-$$</li>
-<li>顺序表插入、删除通常需要移动元素：
-$$
+$$</div>
+<ul>
+<li>顺序表插入、删除通常需要移动元素：</li>
+</ul>
+<div class="math-display">$$
 O(n)
-$$</li>
+$$</div>
+<ul>
 <li>静态分配容量固定。</li>
 <li>动态分配可以扩容，但扩容成本较高。</li>
 </ul>
 <p><strong>易错点</strong></p>
 <ul>
 <li>第 $i$ 个元素对应数组下标 $i-1$。</li>
-<li>插入合法范围：
-$$
+<li>插入合法范围：</li>
+</ul>
+<div class="math-display">$$
 1\le i\le L.length+1
-$$</li>
-<li>删除合法范围：
-$$
+$$</div>
+<ul>
+<li>删除合法范围：</li>
+</ul>
+<div class="math-display">$$
 1\le i\le L.length
-$$</li>
+$$</div>
+<ul>
 <li>插入时从后往前移动，防止覆盖元素。</li>
 <li>删除时从前往后移动，覆盖被删除元素的位置。</li>
 </ul>

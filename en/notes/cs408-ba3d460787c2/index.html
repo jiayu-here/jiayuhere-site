@@ -162,34 +162,34 @@
 </tbody>
 </table></div>
 <p>$n=1$ 时三者都需 $3t$；当 $n$ 较大时，二次重叠才趋近于每 $t$ 完成一条。这里的“重叠”只提高多条指令的总体吞吐率，不把单条指令的三段执行时间缩短。</p>
-<p>$$T_{clk}=\max(\text{各流水段组合逻辑延迟})+\text{流水段寄存器延迟}$$</p>
+<div class="math-display">$$T_{clk}=\max(\text{各流水段组合逻辑延迟})+\text{流水段寄存器延迟}$$</div>
 <ul>
 <li>例如五段逻辑延迟为 80、50、50、70、50，段寄存器延迟 20，则时钟周期至少为 $80+20=100$。</li>
 <li>有利于流水：指令长度和格式规整、指令/数据对齐、源寄存器字段位置固定、采用 Load/Store 风格（仅 Load/Store 访问内存）。</li>
 </ul>
 <h3 id="section-2">5.1.1 吞吐率、加速比、效率</h3>
 <p>设 $k$ 段理想均衡流水线，段周期为 $\Delta t$，完成 $n$ 个任务：</p>
-<p>$$
+<div class="math-display">$$
 \begin{aligned}
-T_n&amp;=(k+n-1)\Delta t\
-TP&amp;=\frac{n}{(k+n-1)\Delta t},\quad TP_{max}=\frac{1}{\Delta t}\
-S&amp;=\frac{kn\Delta t}{(k+n-1)\Delta t}=\frac{kn}{k+n-1}\
+T_n&amp;=(k+n-1)\Delta t\\
+TP&amp;=\frac{n}{(k+n-1)\Delta t},\quad TP_{max}=\frac{1}{\Delta t}\\
+S&amp;=\frac{kn\Delta t}{(k+n-1)\Delta t}=\frac{kn}{k+n-1}\\
 E&amp;=\frac{n}{k+n-1}
 \end{aligned}
-$$</p>
+$$</div>
 <ul>
 <li>$n\to\infty$ 时理想吞吐趋于每周期一项、加速比趋于 $k$、效率趋于 1；短任务会受装入和排空时间明显影响。</li>
 <li>无阻塞基本流水线稳态 $CPI=1$。若主频 $f$、执行 $n$ 条指令共 $k+n-1$ 周期，实际吞吐为 $f\times n/(k+n-1)$。</li>
 </ul>
 <p><strong>例：4 级流水线的实际吞吐率。</strong> 某 4 级流水线主频为 $1.03\ \text{GHz}$，连续执行 100 条指令且无任何阻塞。装入第一条指令需 4 个周期，随后每周期完成 1 条，因此</p>
-<p>$$
+<div class="math-display">$$
 N_{cycle}=4+(100-1)=103
-$$</p>
-<p>$$
+$$</div>
+<div class="math-display">$$
 TP=\frac{100}{103/(1.03\times10^9)}
 =1.03\times10^9\times\frac{100}{103}
 =1.0\times10^9\ \text{条指令/s}
-$$</p>
+$$</div>
 <p>这里不能直接把主频 $1.03\ \text{GHz}$ 当作这 100 条指令的平均吞吐率，因为有限指令序列仍有装入和排空开销。</p>
 <h2 id="section-3">5.2 五段式 RISC 流水线</h2>
 <div class="note-table-scroll"><table>
@@ -544,7 +544,7 @@ I4: store s2, 0(t2)    # M[t2] ← s2
 </tr>
 <tr>
 <td>超流水</td>
-<td>把一个时钟周期再细分，在不同时间点发射多条，功能部件一个周期可多次使用</td>
+<td>将流水段细分以缩短时钟周期；单发射流水线在每个新周期仍至多发射一条，不等于同一拍多发</td>
 </tr>
 <tr>
 <td>VLIW</td>
@@ -571,7 +571,7 @@ I4: store s2, 0(t2)    # M[t2] ← s2
 <li>流水线通过阶段重叠提升吞吐，理想总时间 $(k+n-1)\Delta t$，长期 $CPI\to1$。</li>
 <li>五段为 IF、ID、EX、M、WB；运算类、Load、Store、分支在 M/WB 的工作不同。</li>
 <li>结构冒险靠停顿或资源复制，数据冒险靠 stall/nop、旁路、编译调度，控制冒险靠停顿、提前判断、预测/预取。</li>
-<li>时钟周期由最慢段和段寄存器延迟决定；浮点/处理机级/处理机间均可形成流水，超标量、超流水、VLIW 是提高并行发射的不同路径。</li>
+<li>时钟周期由最慢段和段寄存器延迟决定。超标量在同一周期发射多条独立指令，VLIW 将多个并行操作编入同一指令字；超流水则通过细分流水段缩短周期。</li>
 </ul>
 </div><nav class="article-pagination" aria-label="Adjacent content">
     <a rel="prev" href="../cs408-b9c8f13ec3e6/index.html"><span>← Previous item</span><strong>3 题型 - DNS与HTTP综合</strong></a>
