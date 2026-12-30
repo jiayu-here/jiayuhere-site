@@ -9,7 +9,7 @@ tags: [STM32, FreeRTOS, PID, Encoder, Bluetooth]
 repository: https://github.com/jiayu-here/stm32f103-freertos-smartcar
 ---
 ## 项目简介
-这是面向 STM32F103C8T6 和 RCT6 的双轮智能小车固件。工程包含 HAL、CMSIS、FreeRTOS、启动文件、链接脚本、应用源码、预编译镜像、接线表、BOM、主机测试和操作文档，可直接构建并继续上板标定。
+这是面向 [STM32F103C8T6](https://datasheets.pro/part/stm32f103) 和 RCT6 的双轮智能小车固件。工程包含 HAL、CMSIS、FreeRTOS、启动文件、链接脚本、应用源码、预编译镜像、接线表、BOM、主机测试和操作文档，可直接构建并继续上板标定。
 
 ## 项目目标
 - 在资源较小的 C8T6 上实现可调度、可诊断的多任务小车控制。
