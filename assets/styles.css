@@ -371,6 +371,9 @@ h1, h2, h3 { margin-top: 0; line-height: 1.18; letter-spacing: -0.035em; }
 .section-anchor svg { width: 15px; height: 15px; fill: currentColor; }
 .prose h3 { margin: 34px 0 12px; font-size: 22px; }
 .prose h4 { margin: 26px 0 10px; font-size: 18px; }
+@media screen {
+  .prose :is(h2, h3, h4, h5, h6)[id]:target { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 4px; }
+}
 .prose p { margin: 0 0 18px; }
 .prose ul, .prose ol { margin: 0 0 22px; padding-left: 24px; }
 .prose li { margin-bottom: 8px; }
@@ -439,6 +442,7 @@ h1, h2, h3 { margin-top: 0; line-height: 1.18; letter-spacing: -0.035em; }
 .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 18px; }
 .tool-card { align-self: start; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .tool-card h2 { font-size: 22px; }
+.tool-form[data-base-form] .tool-result { overflow-wrap: anywhere; }
 .tool-card > p { color: var(--muted); }
 .tool-card-toggle { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: var(--ink); cursor: pointer; font-weight: 750; transition: border-color .18s ease, background .18s ease, color .18s ease; }
 .tool-card-toggle:hover { border-color: var(--accent); background: var(--surface); color: var(--accent-dark); }
@@ -816,6 +820,10 @@ h1, h2, h3 { margin-top: 0; line-height: 1.18; letter-spacing: -0.035em; }
   .prose pre, .prose blockquote, .system-flow, .prose .note-image, .prose .math-display { break-inside: avoid; }
   .prose pre { overflow: visible; border: 1px solid #b6b6b6; background: #f6f8fa !important; color: #111 !important; white-space: pre-wrap; }
   .prose code { background: #f6f8fa !important; color: #111 !important; }
+  .prose .note-table-scroll { overflow: visible; }
+  .prose .note-table-scroll table { min-width: 0; overflow-wrap: anywhere; }
+  .prose .note-table-scroll th, .prose .note-table-scroll td { padding: 3pt 5pt; }
+  .prose .note-table-scroll .note-concept-tag { white-space: normal; }
   .code-block pre { padding-top: 22px; }
   .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; font-weight: 400; overflow-wrap: anywhere; }
 }

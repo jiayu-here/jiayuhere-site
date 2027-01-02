@@ -197,6 +197,8 @@ const dialogStatus = searchDialog.querySelector(".search-dialog-status");
 const dialogResults = searchDialog.querySelector(".search-results");
 let searchIndexPromise;
 let searchRequest = 0;
+let renderedSearchQuery = "";
+let composingSearch = false;
 const debounce = (callback, delay = 120) => {
   let timer;
   return (...args) => {
@@ -223,10 +225,11 @@ const loadSearchIndex = () => {
 };
 
 const renderSearchResults = async () => {
-  if (!dialogInput || !dialogStatus || !dialogResults) return;
+  if (composingSearch || !dialogInput || !dialogStatus || !dialogResults) return;
   const request = ++searchRequest;
   const query = normalizeSearch(dialogInput.value).trim();
-  const isCurrentRequest = () => request === searchRequest && normalizeSearch(dialogInput.value).trim() === query;
+  const isCurrentRequest = () => !composingSearch && request === searchRequest && normalizeSearch(dialogInput.value).trim() === query;
+  renderedSearchQuery = "";
   dialogResults.replaceChildren();
   if (!query) {
     dialogResults.setAttribute("aria-busy", "false");
@@ -285,6 +288,7 @@ const renderSearchResults = async () => {
       link.append(meta, title, description);
       dialogResults.append(link);
     });
+    renderedSearchQuery = query;
   } catch {
     if (!isCurrentRequest()) return;
     dialogStatus.classList.add("is-error");
@@ -365,6 +369,27 @@ searchDialog.addEventListener("click", (event) => {
   if (result && result.hash && result.pathname === location.pathname && result.search === location.search) closeSearch();
 });
 searchDialog.addEventListener("keydown", (event) => {
+  if (composingSearch || event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && event.key !== "Tab")) return;
+  if (event.target === dialogInput || event.target instanceof Element && event.target.matches(".search-result")) {
+    const links = [...dialogResults.querySelectorAll(".search-result")];
+    const focusedResult = links.indexOf(event.target);
+    const currentResults = links.length && renderedSearchQuery === normalizeSearch(dialogInput.value).trim();
+    if (currentResults && event.key === "ArrowDown") {
+      event.preventDefault();
+      links[Math.min(focusedResult + 1, links.length - 1)].focus();
+      return;
+    }
+    if (currentResults && event.key === "ArrowUp" && focusedResult !== -1) {
+      event.preventDefault();
+      (links[focusedResult - 1] || dialogInput).focus();
+      return;
+    }
+    if (currentResults && event.key === "Enter" && event.target === dialogInput) {
+      event.preventDefault();
+      links[0].click();
+      return;
+    }
+  }
   if (event.key !== "Tab") return;
   const focusable = Array.from(searchDialog.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex='-1'])"));
   const first = focusable[0];
@@ -378,8 +403,17 @@ searchDialog.addEventListener("keydown", (event) => {
     first.focus();
   }
 });
-dialogInput?.addEventListener("input", debounce(renderSearchResults));
+const scheduleSearch = debounce(renderSearchResults);
+dialogInput?.addEventListener("input", (event) => {
+  if (!event.isComposing) scheduleSearch();
+});
+dialogInput?.addEventListener("compositionstart", () => { composingSearch = true; });
+dialogInput?.addEventListener("compositionend", () => {
+  composingSearch = false;
+  scheduleSearch();
+});
 window.addEventListener("keydown", (event) => {
+  if (composingSearch || event.isComposing || event.keyCode === 229) return;
   if (event.key === "Escape" && !searchDialog.hidden) closeSearch();
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
@@ -453,6 +487,17 @@ noteTables.forEach((element, index) => {
     label: t(
       `表格 ${index + 1}/${noteTables.length}，可横向滚动`,
       `Table ${index + 1} of ${noteTables.length}, horizontally scrollable`
+    )
+  });
+});
+
+const mermaidDiagrams = document.querySelectorAll(".prose pre.mermaid");
+mermaidDiagrams.forEach((element, index) => {
+  horizontalScrollAreas.push({
+    element,
+    label: t(
+      `图表 ${index + 1}/${mermaidDiagrams.length}，可横向滚动`,
+      `Diagram ${index + 1} of ${mermaidDiagrams.length}, horizontally scrollable`
     )
   });
 });
@@ -604,13 +649,14 @@ const closeAutoOpenedNoteGroups = () => {
 const updateContentList = ({ autoExpandMatchingNotes = false, expandAllMatchingNotes = false } = {}) => {
   if (!contentCards.length && !resourceItems.length) return;
   const query = normalizeSearch(searchInput?.value).trim();
+  const terms = query.split(/\s+/).filter(Boolean);
+  const matchesQuery = (text) => terms.every((term) => text.includes(term));
   let visibleCount = 0;
 
   contentCards.forEach((card) => {
     const matchesFilter = activeFilter === "all" || card.dataset.category === activeFilter;
     const searchableText = normalizeSearch(card.dataset.search || card.textContent);
-    const matchesQuery = !query || searchableText.includes(query);
-    const visible = matchesFilter && matchesQuery;
+    const visible = matchesFilter && matchesQuery(searchableText);
     card.classList.toggle("is-hidden", !visible);
     if (visible) visibleCount += 1;
   });
@@ -620,7 +666,7 @@ const updateContentList = ({ autoExpandMatchingNotes = false, expandAllMatchingN
     const groupName = group?.querySelector("h2")?.textContent || "";
     const link = item.querySelector("a");
     const searchableText = normalizeSearch(`${groupName} ${item.textContent || ""} ${link?.href || ""}`);
-    const visible = !query || searchableText.includes(query);
+    const visible = matchesQuery(searchableText);
     item.classList.toggle("is-hidden", !visible);
     if (visible) visibleCount += 1;
   });
@@ -769,14 +815,26 @@ document.querySelector("[data-base-form]")?.addEventListener("submit", (event) =
   const input = form.querySelector("[name='baseValue']");
   const sourceBase = Number(form.querySelector("[name='sourceBase']")?.value);
   const result = form.querySelector("[data-tool-result]");
-  const rawValue = input?.value.trim() || "";
-  const patterns = { 2: /^-?[01]+$/, 8: /^-?[0-7]+$/, 10: /^-?\d+$/, 16: /^-?[\da-f]+$/i };
-  const decimal = patterns[sourceBase]?.test(rawValue) ? Number.parseInt(rawValue, sourceBase) : Number.NaN;
   if (!result) return;
-  if (!Number.isFinite(decimal)) {
+  const rawValue = normalizeSearch(input?.value).trim();
+  const digits = rawValue.replace(/^[+-]/, "");
+  const formats = {
+    2: [/^[01]+$/, "0b"],
+    8: [/^[0-7]+$/, "0o"],
+    10: [/^\d+$/, ""],
+    16: [/^[\da-f]+$/, "0x"]
+  };
+  const format = formats[sourceBase];
+  if (digits.length > 1024) {
+    result.textContent = t("请输入不超过 1024 位的整数。", "Enter an integer with at most 1024 digits.");
+    return;
+  }
+  if (!format?.[0].test(digits)) {
     result.textContent = t("请输入与当前进制匹配的有效整数。", "Enter a valid integer for the selected base.");
     return;
   }
+  const magnitude = BigInt(format[1] + digits);
+  const decimal = rawValue.startsWith("-") ? -magnitude : magnitude;
   result.textContent = `BIN  ${decimal.toString(2)}\nDEC  ${decimal}\nHEX  ${decimal.toString(16).toUpperCase()}\nOCT  ${decimal.toString(8)}`;
 });
 
@@ -1002,15 +1060,16 @@ const renderMarkdownPreview = (source) => {
       continue;
     }
     const unordered = line.match(/^[-*]\s+(.+)$/);
-    const ordered = line.match(/^\d+\.\s+(.+)$/);
+    const ordered = line.match(/^(\d{1,9})\.\s+(.+)$/);
     if (unordered || ordered) {
       const nextType = unordered ? "ul" : "ol";
       if (listType !== nextType) {
         closeList();
         listType = nextType;
-        html.push(`<${listType}>`);
+        const start = ordered ? Number(ordered[1]) : 1;
+        html.push(ordered && start !== 1 ? `<ol start="${start}">` : `<${listType}>`);
       }
-      html.push(`<li>${renderMarkdownInline((unordered || ordered)[1])}</li>`);
+      html.push(`<li>${renderMarkdownInline(unordered ? unordered[1] : ordered[2])}</li>`);
       continue;
     }
     closeList();
@@ -1068,29 +1127,40 @@ document.querySelector("[data-formula-form]")?.addEventListener("submit", (event
 
 let mathJaxPromise;
 const loadMathJax = () => {
-  if (window.MathJax?.tex2svgPromise) return Promise.resolve(window.MathJax);
   if (mathJaxPromise) return mathJaxPromise;
+  if (window.MathJax?.tex2svgPromise) return Promise.resolve(window.MathJax);
   window.MathJax = { svg: { fontCache: "global" } };
+  const script = document.createElement("script");
   mathJaxPromise = new Promise((resolve, reject) => {
-    const script = document.createElement("script");
     script.src = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js";
     script.async = true;
     script.addEventListener("load", () => {
       const ready = window.MathJax?.startup?.promise || Promise.resolve();
-      ready.then(() => resolve(window.MathJax), reject);
-    });
-    script.addEventListener("error", () => reject(new Error("MathJax load failed")));
+      ready.then(() => {
+        const mathJax = window.MathJax;
+        if (typeof mathJax?.tex2svgPromise === "function") resolve(mathJax);
+        else reject(new Error("MathJax did not initialize"));
+      }, reject);
+    }, { once: true });
+    script.addEventListener("error", () => reject(new Error("MathJax load failed")), { once: true });
     document.head.append(script);
+  }).catch((error) => {
+    script.remove();
+    delete window.MathJax;
+    mathJaxPromise = undefined;
+    throw error;
   });
   return mathJaxPromise;
 };
 
+let latexRequest = 0;
 document.querySelector("[data-latex-form]")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const latex = form.querySelector("[name='latex']")?.value.trim() || "";
   const result = form.querySelector("[data-latex-result]");
   if (!result) return;
+  const request = ++latexRequest;
   if (!latex) {
     result.textContent = t("请输入 LaTeX 公式。", "Enter a LaTeX expression.");
     return;
@@ -1099,9 +1169,11 @@ document.querySelector("[data-latex-form]")?.addEventListener("submit", async (e
   try {
     const mathJax = await loadMathJax();
     const rendered = await mathJax.tex2svgPromise(latex, { display: true });
-    result.replaceChildren(rendered);
+    if (request === latexRequest) result.replaceChildren(rendered);
   } catch {
-    result.textContent = t("公式渲染失败，请检查 LaTeX 语法或网络连接。", "Formula rendering failed. Check the LaTeX syntax or network connection.");
+    if (request === latexRequest) {
+      result.textContent = t("公式渲染失败，请检查 LaTeX 语法或网络连接后重试。", "Formula rendering failed. Check the LaTeX syntax or connection and try again.");
+    }
   }
 });
 
@@ -1142,7 +1214,6 @@ if ("serviceWorker" in navigator && ["http:", "https:"].includes(window.location
   });
 }
 
-const mermaidDiagrams = document.querySelectorAll("pre.mermaid");
 if (mermaidDiagrams.length) {
   import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs")
     .then(({ default: mermaid }) => {
@@ -1151,5 +1222,6 @@ if (mermaidDiagrams.length) {
     })
     .catch(() => {
       // The readable diagram source remains visible when the CDN is unavailable.
-    });
+    })
+    .finally(syncHorizontalScrollAccess);
 }

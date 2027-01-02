@@ -7,6 +7,7 @@
     "build": "node scripts/build-content.mjs",
     "check": "node --check assets/script.js && node --check scripts/build-content.mjs && node --check scripts/import-408.mjs && node --check scripts/render-408.mjs && node --check scripts/serve.mjs && node --check scripts/check-cache-version.mjs && node --check sw.js && node --test scripts/render-408.test.mjs && node scripts/check-cache-version.mjs",
     "check:408": "node scripts/check-408.mjs",
+    "check:site": "python scripts/check-site.py",
     "optimize:notes": "node scripts/build-note-previews.mjs",
     "preview": "node scripts/serve.mjs"
   },
