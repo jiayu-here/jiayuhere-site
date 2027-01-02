@@ -32,12 +32,18 @@ const setNavOpen = (open) => {
   navToggle.setAttribute("aria-label", open ? t("关闭导航", "Close navigation") : t("打开导航", "Open navigation"));
 };
 
-navToggle?.addEventListener("click", () => setNavOpen(!siteNav?.classList.contains("is-open")));
+const isNavOpen = () => siteNav?.classList.contains("is-open");
+navToggle?.addEventListener("click", () => setNavOpen(!isNavOpen()));
 siteNav?.addEventListener("click", (event) => {
   if (event.target instanceof HTMLAnchorElement) setNavOpen(false);
 });
+const dismissNavOutsideHeader = (event) => {
+  if (isNavOpen() && siteHeader && !siteHeader.contains(event.target)) setNavOpen(false);
+};
+document.addEventListener("pointerdown", dismissNavOutsideHeader);
+document.addEventListener("focusin", dismissNavOutsideHeader);
 window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && siteNav?.classList.contains("is-open")) {
+  if (event.key === "Escape" && isNavOpen()) {
     setNavOpen(false);
     navToggle?.focus();
   }
@@ -67,7 +73,8 @@ if (articleSections.length) {
   let articleTocFramePending = false;
   const syncActiveArticleSection = () => {
     articleTocFramePending = false;
-    const readingLine = Math.min(180, window.innerHeight * 0.28);
+    const fragmentOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const readingLine = Math.max(fragmentOffset + 2, Math.min(180, window.innerHeight * 0.28));
     let activeSection = articleSections[0];
     articleSections.forEach((entry) => {
       if (entry.section.getBoundingClientRect().top <= readingLine) activeSection = entry;
@@ -327,9 +334,8 @@ const setSearchBackgroundInert = (inert) => {
 const openSearch = () => {
   if (searchDialog.hidden) {
     const activeElement = document.activeElement;
-    searchReturnFocus = activeElement instanceof HTMLElement && activeElement !== document.body && activeElement.isConnected
-      ? activeElement
-      : searchTrigger;
+    const opener = isNavOpen() && siteNav.contains(activeElement) ? navToggle : activeElement;
+    searchReturnFocus = opener instanceof HTMLElement && opener !== document.body && opener.isConnected ? opener : searchTrigger;
     setSearchBackgroundInert(true);
   }
   setNavOpen(false);
@@ -347,12 +353,16 @@ const closeSearch = () => {
   const returnFocus = searchReturnFocus.isConnected ? searchReturnFocus : searchTrigger;
   searchReturnFocus = searchTrigger;
   returnFocus.focus();
+  if (document.activeElement !== returnFocus) searchTrigger.focus();
 };
 
 searchTrigger.addEventListener("click", openSearch);
 searchDialog.querySelector(".search-close")?.addEventListener("click", closeSearch);
 searchDialog.addEventListener("click", (event) => {
   if (event.target === searchDialog) closeSearch();
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const result = event.target instanceof Element && event.target.closest(".search-result");
+  if (result && result.hash && result.pathname === location.pathname && result.search === location.search) closeSearch();
 });
 searchDialog.addEventListener("keydown", (event) => {
   if (event.key !== "Tab") return;
@@ -378,54 +388,60 @@ window.addEventListener("keydown", (event) => {
 });
 
 const horizontalScrollAreas = [];
-const codeBlocks = document.querySelectorAll(".prose pre");
-codeBlocks.forEach((pre, index) => {
-  const code = pre.querySelector("code");
-  if (!code) return;
+const codeBlocks = document.querySelectorAll(".prose pre > code");
+codeBlocks.forEach((code, index) => {
+  const pre = code.parentElement;
   const wrapper = document.createElement("div");
   wrapper.className = "code-block";
   const button = document.createElement("button");
   button.type = "button";
   button.className = "copy-code";
-  button.textContent = t("复制代码", "Copy code");
+  const language = Array.from(code.classList).find((name) => name.startsWith("language-"))?.slice(9).toUpperCase();
+  const block = t(`${language ? `${language} ` : ""}代码块 ${index + 1}/${codeBlocks.length}`,
+    `${language ? `${language} ` : ""}code block ${index + 1} of ${codeBlocks.length}`);
+  const idleLabel = t("复制代码", "Copy code");
+  const setCopyLabel = (label) => {
+    button.textContent = label;
+    button.setAttribute("aria-label", `${label}${t("：", ": ")}${block}`);
+  };
+  setCopyLabel(idleLabel);
   const status = document.createElement("span");
   status.className = "visually-hidden";
   status.setAttribute("role", "status");
   status.setAttribute("aria-atomic", "true");
+  let resetTimer;
+  let copyRequest = 0;
   button.addEventListener("click", async () => {
+    const request = ++copyRequest;
+    window.clearTimeout(resetTimer);
+    status.textContent = "";
+    let copied = false;
     try {
       await navigator.clipboard.writeText(code.textContent || "");
-      button.textContent = t("已复制", "Copied");
-      status.textContent = t("代码已复制到剪贴板。", "Code copied to clipboard.");
-      window.setTimeout(() => {
-        button.textContent = t("复制代码", "Copy code");
-        status.textContent = "";
-      }, 1600);
+      copied = true;
     } catch {
-      button.textContent = t("复制失败", "Copy failed");
-      status.textContent = t("代码复制失败。", "Code could not be copied.");
+      // The button remains available for another attempt.
     }
+    if (request !== copyRequest) return;
+    setCopyLabel(copied ? t("已复制", "Copied") : t("复制失败", "Copy failed"));
+    status.textContent = copied ? t("代码已复制到剪贴板。", "Code copied to clipboard.")
+      : t("代码复制失败。", "Code could not be copied.");
+    resetTimer = window.setTimeout(() => {
+      setCopyLabel(idleLabel);
+      status.textContent = "";
+    }, 1600);
   });
-  const language = Array.from(code.classList).find((name) => name.startsWith("language-"))?.slice(9);
   if (language) {
     const label = document.createElement("span");
     label.className = "code-language";
-    label.textContent = language.toUpperCase();
+    label.textContent = language;
     wrapper.append(label);
   }
   pre.before(wrapper);
   wrapper.append(button, status, pre);
   horizontalScrollAreas.push({
     element: pre,
-    label: language
-      ? t(
-        `${language.toUpperCase()} 代码块 ${index + 1}/${codeBlocks.length}，可横向滚动`,
-        `${language.toUpperCase()} code block ${index + 1} of ${codeBlocks.length}, horizontally scrollable`
-      )
-      : t(
-        `代码块 ${index + 1}/${codeBlocks.length}，可横向滚动`,
-        `Code block ${index + 1} of ${codeBlocks.length}, horizontally scrollable`
-      )
+    label: `${block}${t("，可横向滚动", ", horizontally scrollable")}`
   });
 });
 
@@ -697,6 +713,7 @@ notesIndex?.addEventListener("click", (event) => {
   saveNoteIndexState();
 });
 
+const toolPanels = new Map();
 document.querySelectorAll(".tool-card").forEach((card, index) => {
   const form = card.querySelector(".tool-form");
   if (!form) return;
@@ -728,12 +745,18 @@ document.querySelectorAll(".tool-card").forEach((card, index) => {
   };
 
   setToolOpen(false);
+  if (card.id) toolPanels.set(`#${card.id}`, setToolOpen);
   toggle.addEventListener("click", () => {
     setToolOpen(toggle.getAttribute("aria-expanded") !== "true");
   });
 
   form.before(toggle);
 });
+if (toolPanels.size) {
+  const openLinkedTool = () => toolPanels.get(window.location.hash)?.(true);
+  openLinkedTool();
+  window.addEventListener("hashchange", openLinkedTool);
+}
 
 const toNumber = (value) => {
   const number = Number(value);

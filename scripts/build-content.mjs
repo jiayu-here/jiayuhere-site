@@ -18,7 +18,7 @@ const socialImageUrl = `${siteUrl}/assets/images/og.png`;
 const socialImageType = "image/png";
 const socialImageWidth = 1200;
 const socialImageHeight = 630;
-const assetVersion = "20261220a";
+const assetVersion = "20270102a";
 const lightThemeColor = "#f7f8fb";
 const darkThemeColor = "#0d1117";
 const githubUser = "jiayu-here";
@@ -958,7 +958,7 @@ const ensureEarlyCharset = (html) => {
 const ensureSharedPageShell = (html, url) => {
   const isEnglish = url.startsWith("en/");
   const locale = isEnglish ? "en" : "zh";
-  const prefix = pagePrefixForUrl(url);
+  const prefix = url.endsWith("404.html") ? "/" : pagePrefixForUrl(url);
   const privacyHref = `${prefix}${localeConfig[locale].routeRoot}privacy/index.html`;
   const footerNavOpening = `<nav class="footer-links" aria-label="${localeConfig[locale].strings.footerNavLabel}">`;
   html = html.replace(
@@ -1387,6 +1387,8 @@ const buildDetail = async (section, item, index, items, catalog, locale) => {
     ? render408Markdown(item.body, locale, noteImageManifest)
     : markdownToHtml(item.body, locale);
   const toc = rendered.headings.filter((heading) => heading.sourceLevel <= 2).map((heading) => `<a href="#${heading.id}">${escapeHtml(heading.text)}</a>`).join("");
+  const tocLabel = isEnglish ? "On this page" : "本页目录";
+  const tocMarkup = toc ? `<details class="article-toc" open><summary>${tocLabel}</summary><nav aria-label="${tocLabel}"${item.meta.contentLanguage ? ` lang="${escapeHtml(item.meta.contentLanguage)}"` : ""}>${toc}</nav></details>` : "";
   const recordDate = recordDateFor(item);
   const recordDateLabel = item.meta.updated
     ? (isEnglish ? "Updated" : "更新")
@@ -1433,7 +1435,7 @@ ${next ? `    <a class="article-pagination-next" rel="next" href="../${escapeHtm
   const content = `
     <article class="article-page">
       <header class="article-header container">${backLink}<h1${item.meta.contentLanguage ? ` lang="${escapeHtml(item.meta.contentLanguage)}"` : ""}>${escapeHtml(item.meta.title)}</h1><p class="article-lead">${escapeHtml(item.meta.description)}</p><div class="article-meta">${recordMeta ? `<span class="record-meta">${recordMeta}</span>` : ""}<span>${isEnglish ? `${readingMinutes(item.body)} min read` : `约 ${readingMinutes(item.body)} 分钟阅读`}</span>${tagList(item.meta.tags || [], locale)}</div>${repository}${sourceControls}</header>
-      <div class="article-layout container"><details class="article-toc" open><summary>${isEnglish ? "On this page" : "本页目录"}</summary><nav aria-label="${isEnglish ? "On this page" : "本页目录"}"${item.meta.contentLanguage ? ` lang="${escapeHtml(item.meta.contentLanguage)}"` : ""}>${toc}</nav></details><div class="prose">${languageNotice}${canvasPreview}${item.meta.contentLanguage ? `<div lang="${escapeHtml(item.meta.contentLanguage)}">${rendered.html}</div>` : rendered.html}${pagination}</div></div>
+      <div class="article-layout container${toc ? "" : " article-layout--without-toc"}">${tocMarkup}<div class="prose">${languageNotice}${canvasPreview}${item.meta.contentLanguage ? `<div lang="${escapeHtml(item.meta.contentLanguage)}">${rendered.html}</div>` : rendered.html}${pagination}</div></div>
 ${relatedContentFor(item, section, catalog, locale)}
     </article>`;
   const output = path.join(root, localeConfig[locale].routeRoot, config.output, item.meta.slug);
@@ -1811,7 +1813,12 @@ const build = async () => {
   }
   for (const url of ["404.html", "en/404.html"]) {
     const htmlPath = path.join(root, url);
-    const html = ensureEarlyCharset(ensureDeferredAnalytics(ensureSharedPageShell(await readFile(htmlPath, "utf8"), url)));
+    const source = (await readFile(htmlPath, "utf8")).replace(/\b(href|src)="([^"#:/][^"]*)"/g, (attribute, name, value) => {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return attribute;
+      const { pathname, search, hash } = new URL(value, `${siteUrl}/${url}`);
+      return `${name}="${pathname}${search}${hash}"`;
+    });
+    const html = ensureEarlyCharset(ensureDeferredAnalytics(ensureSharedPageShell(source, url)));
     await writeFile(htmlPath, html);
   }
   const sitemapEntries = [...sitemapByUrl].map(([url, lastmod]) => {
